@@ -1,0 +1,4 @@
+pymupdf>=1.24
+genanki==0.13.1
+pypinyin>=0.53
+pytest>=8

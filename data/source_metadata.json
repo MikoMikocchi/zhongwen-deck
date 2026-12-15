@@ -1,0 +1,16 @@
+{
+  "source_url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf",
+  "syllabus_page": "https://www.chinesetest.cn/syllabus",
+  "source_sha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "source_pages": "80-87",
+  "edition": "2025-11",
+  "implementation_date": "2026-07-01",
+  "count": 300,
+  "notes": [
+    "Extracted directly from the official PDF table (columns: 序号/等级/词语/拼音/词性).",
+    "Trailing sense digits were stripped from word_raw (本1 -> 本, 点1 -> 点, 和1 -> 和, 会1 -> 会, 两1 -> 两, 喂1 -> 喂).",
+    "Pinyin apostrophe normalized (nǚ’ér -> nǚ'ér); 谁 uses the primary reading shéi (the syllabus lists shéi/shuí).",
+    "The official level column also records later levels in parentheses, e.g. 1（4）; every row is introduced at HSK 1.",
+    "Part of speech is empty where the official table leaves it empty."
+  ]
+}
