@@ -4,17 +4,34 @@ import json
 import re
 import sqlite3
 import zipfile
+from pathlib import Path
+from unittest import mock
 
 import pytest
 
 from zhongwen_deck import build as build_mod
+from zhongwen_deck import tts as tts_mod
 from zhongwen_deck.core import analyze_sentence, load_cards, load_official, strip_non_hanzi
 
 
 @pytest.fixture(scope="module")
 def built_package(tmp_path_factory):
     out = tmp_path_factory.mktemp("dist") / "deck.apkg"
-    result = build_mod.build_deck(output_path=out)
+    audio_dir = tmp_path_factory.mktemp("audio")
+
+    # No network in tests: write a small dummy mp3 for every requested text.
+    def fake_generate_audio(jobs, audio_dir=audio_dir, voice=tts_mod.VOICE):
+        audio_dir = Path(audio_dir)
+        audio_dir.mkdir(parents=True, exist_ok=True)
+        result = {}
+        for text, rate in dict.fromkeys(jobs):
+            path = audio_dir / tts_mod.audio_filename(text, voice, rate)
+            path.write_bytes(b"MP3" + text.encode("utf-8"))
+            result[(text, rate)] = path
+        return result
+
+    with mock.patch.object(tts_mod, "generate_audio", side_effect=fake_generate_audio):
+        result = build_mod.build_deck(output_path=out, audio_dir=audio_dir)
     return result, out
 
 
@@ -46,9 +63,12 @@ def test_build_result_and_zip_entries(built_package):
     assert result.deck_name == "中文"
     assert result.subdeck_name == "中文::HSK1 词汇"
     pkg = read_apkg(out)
-    assert len(pkg["entries"]) == 2
-    assert set(pkg["entries"]) == {"collection.anki2", "media"}
-    assert pkg["media"] == {}
+    assert {"collection.anki2", "media"} <= set(pkg["entries"])
+    assert result.audio_file_count == 601
+    # 300 words + 300 sentences + one silent pause file, plus 300 pictures.
+    assert result.image_file_count == 300
+    assert len(pkg["media"]) == 601 + 300
+    assert len(pkg["entries"]) == 2 + 601 + 300
 
 
 def test_deck_hierarchy(built_package):
@@ -96,7 +116,7 @@ def test_model_fields_and_front_template_are_minimal(built_package):
     assert template["qfmt"] == "{{Hanzi}}"
     assert strip_non_hanzi(template["qfmt"]) == ""  # template contains no literal hanzi
     assert template["qfmt"].strip() == "{{Hanzi}}"
-    # Only the hanzi field appears on the front; no extra text, signs or hints.
+    # Only the hanzi appears on the front; no audio and no extra text.
     assert re.sub(r"\{\{[^}]+\}\}", "", template["qfmt"]) == ""
 
 
@@ -105,13 +125,30 @@ def test_back_template_has_all_required_elements_and_hides_helpers(built_package
     pkg = read_apkg(out)
     model = next(iter(pkg["models"].values()))
     afmt = model["tmpls"][0]["afmt"]
-    for field in ("Hanzi", "Pinyin", "Translation", "SentenceHTML", "SentencePinyin", "SentenceTranslation"):
+    for field in (
+        "Hanzi",
+        "Pinyin",
+        "Translation",
+        "SentenceHTML",
+        "SentencePinyin",
+        "SentenceTranslation",
+        "AudioSentence",
+        "Image",
+    ):
         assert "{{" + field + "}}" in afmt
     for hidden in ("SentencePlain", "Rank"):
         assert "{{" + hidden + "}}" not in afmt
     assert afmt.index("{{Pinyin}}") < afmt.index("{{Translation}}") < afmt.index("{{SentenceHTML}}")
     assert afmt.index("{{SentenceHTML}}") < afmt.index("{{SentencePinyin}}") < afmt.index("{{SentenceTranslation}}")
-    # No images, audio, video or scripts in either template.
+    # On the back: word sound, silent pause, then sentence sound.
+    assert "[sound:tts_silence.mp3]" in afmt
+    assert afmt.index("{{AudioWord}}[sound:tts_silence.mp3]{{AudioSentence}}") > afmt.index(
+        "{{SentenceTranslation}}"
+    )
+    assert afmt.count("[sound:") == 1
+    # The picture sits after the translation and before the divider.
+    assert afmt.index("{{Translation}}") < afmt.index("{{Image}}") < afmt.index("<hr")
+    # No literal images, audio, video or scripts in either template.
     for html in (model["tmpls"][0]["qfmt"], afmt):
         for forbidden in ("<img", "<audio", "<video", "<script", "<iframe", "url("):
             assert forbidden not in html.lower()
@@ -139,8 +176,8 @@ def test_every_note_contains_highlighted_sentence_and_translations(built_package
     for idx, (card, note) in enumerate(zip(cards, pkg["notes"])):
         allowed.add(card.word)
         fields = note["flds"].split("\x1f")
-        assert len(fields) == len(build_mod.FIELD_NAMES) == 8
-        hanzi, pinyin, translation, sentence_html, sentence_pinyin, sentence_ru, sentence_plain, rank = fields
+        assert len(fields) == len(build_mod.FIELD_NAMES) == 11
+        hanzi, pinyin, translation, sentence_html, sentence_pinyin, sentence_ru, sentence_plain, rank, audio_word, audio_sentence, image = fields
         assert hanzi == card.word
         assert pinyin == card.pinyin
         assert translation == card.translation_ru
@@ -148,6 +185,11 @@ def test_every_note_contains_highlighted_sentence_and_translations(built_package
         assert sentence_ru == card.sentence_ru
         assert sentence_plain == card.sentence
         assert rank == f"{card.rank:03d}"
+        assert audio_word == f"[sound:{tts_mod.audio_filename(card.word, tts_mod.VOICE, tts_mod.WORD_RATE)}]"
+        assert audio_sentence == (
+            f"[sound:{tts_mod.audio_filename(card.sentence, tts_mod.VOICE, tts_mod.SENTENCE_RATE)}]"
+        )
+        assert image == f'<img class="card-image" src="zhongwen_{card.rank:04d}.png">'
         info = analyze_sentence(card.sentence, card.word, allowed, vocab)
         assert info["unknown"] == []
         hl_texts = re.findall(r'<span class="hl">(.*?)</span>', sentence_html)
@@ -196,6 +238,56 @@ def test_build_is_reproducible(tmp_path):
 
     assert stable_model(pa) == stable_model(pb)
     assert stable_decks(pa) == stable_decks(pb)
+
+
+def test_audio_media_files_are_in_package_and_non_empty(built_package):
+    _, out = built_package
+    with zipfile.ZipFile(out) as zf:
+        pkg_media = json.loads(zf.read("media").decode("utf-8"))
+        names = set(pkg_media.values())
+        assert len(names) == 601 + 300
+        assert "tts_silence.mp3" in names
+        for zip_name in pkg_media:
+            assert len(zf.read(zip_name)) > 0
+    pkg = read_apkg(out)
+    referenced = set()
+    for note in pkg["notes"]:
+        for field in note["flds"].split("\x1f"):
+            referenced.update(re.findall(r"\[sound:([^\]]+)\]", field))
+    images = {n for n in names if n.endswith(".png")}
+    audio = names - images
+    assert images == {f"zhongwen_{i:04d}.png" for i in range(1, 301)}
+    # Every picture is referenced by exactly the card with the same rank.
+    for note in pkg["notes"]:
+        fields = note["flds"].split("\x1f")
+        srcs = re.findall(r'src="([^"]+)"', fields[10])
+        assert len(srcs) == 1 and srcs[0] in images
+        referenced.update(srcs)
+    assert referenced | {"tts_silence.mp3"} == names
+    assert all(re.fullmatch(r"tts_[0-9a-f]{16}\.mp3", n) for n in audio - {"tts_silence.mp3"})
+    assert "[sound:tts_silence.mp3]" in next(iter(pkg["models"].values()))["tmpls"][0]["afmt"]
+
+
+def test_audio_can_be_disabled(tmp_path):
+    out = tmp_path / "no_audio.apkg"
+    result = build_mod.build_deck(output_path=out, audio=False)
+    assert result.audio_file_count == 0
+    assert result.image_file_count == 300
+    pkg = read_apkg(out)
+    assert len(pkg["media"]) == 300
+    assert all(name.endswith(".png") for name in pkg["media"].values())
+    assert len(pkg["entries"]) == 2 + 300
+    assert all("[sound:" not in n["flds"] for n in pkg["notes"])
+    assert "[sound:" not in next(iter(pkg["models"].values()))["tmpls"][0]["afmt"]
+
+
+def test_tts_cache_reuses_existing_files(tmp_path):
+    name = tts_mod.audio_filename("你好", tts_mod.VOICE, tts_mod.WORD_RATE)
+    (tmp_path / name).write_bytes(b"cached")
+    # A cached file must be returned without calling the network.
+    with mock.patch.object(tts_mod, "_synthesize", side_effect=AssertionError("network called")):
+        paths = tts_mod.generate_audio([("你好", tts_mod.WORD_RATE)], audio_dir=tmp_path)
+    assert paths[("你好", tts_mod.WORD_RATE)] == tmp_path / name
 
 
 def test_build_refuses_invalid_cards(tmp_path):

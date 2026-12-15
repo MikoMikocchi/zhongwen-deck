@@ -27,6 +27,7 @@ def main() -> int:
     parser.add_argument("--official", type=Path, default=OFFICIAL_TSV)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--skip-validation", action="store_true", help="Only for debugging; not recommended")
+    parser.add_argument("--no-audio", action="store_true", help="Skip TTS audio (word and sentence)")
     args = parser.parse_args()
 
     try:
@@ -35,6 +36,7 @@ def main() -> int:
             official_path=args.official,
             output_path=args.out,
             run_validation=not args.skip_validation,
+            audio=not args.no_audio,
         )
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -44,6 +46,8 @@ def main() -> int:
     print(f"Deck:     {result.deck_name} -> {result.subdeck_name}")
     print(f"Notes:    {result.note_count}")
     print(f"Cards:    {result.card_count}")
+    print(f"Audio:    {result.audio_file_count} file(s)")
+    print(f"Images:   {result.image_file_count} file(s)")
     print(f"Size:     {result.output_path.stat().st_size} bytes")
     return 0
 

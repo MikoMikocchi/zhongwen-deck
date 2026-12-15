@@ -1,4 +1,6 @@
 pymupdf>=1.24
 genanki==0.13.1
+edge-tts>=7
+soundfile>=0.13
 pypinyin>=0.53
 pytest>=8

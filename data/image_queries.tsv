@@ -1,0 +1,301 @@
+rank	word	query	fallbacks
+1	你好	Person saying hello	
+2	吗	question	question mark; thinking
+3	老师	teacher	school teacher
+4	爸爸	father	 dad; family
+5	是	Yes and no text	
+6	我	Self-introduction (boy)	
+7	学生	student	schoolboy
+8	你	Pointing Index Finger	
+9	他	Self-introduction (man)	
+10	她	Self-introduction (woman)	
+11	的	holding hands	family; my
+12	不	no	cross mark; refuse
+13	谁	who	question mark; thinking person
+14	这	Pointing hand	
+15	书	Hardcover book	
+16	那	that	pointing; pointing finger
+17	什么	Question mark	
+18	有	Holding gift box (woman)	
+19	本	Various books and booklets	
+20	一	one	number one; finger
+21	妹妹	little sister	sister
+22	个	counting	numbers; abacus
+23	朋友	friends	friendship
+24	们	group of people	group; friends
+25	好	good	thumbs up; ok
+26	我们	we	group of friends; friends
+27	同学	classmate	classmates; students
+28	你们	Pointing finger mark	
+29	他们	Three brothers	
+30	她们	group of women	women; girls
+31	它	cat	dog; animal
+32	都	everyone	all; group
+33	也	Twin girls	
+34	和	handshake	friends holding hands; together
+35	妈妈	mother	mom
+36	弟弟	Older brother and younger brother	
+37	哥哥	Older brother cherishing siblings	
+38	两	two	number two
+39	孩子	children	child
+40	儿子	son	boy
+41	女儿	daughter	girl
+42	人	person	people
+43	四	four	number four
+44	家	house	family; home
+45	口	mouth	face
+46	很	very	surprised; strong
+47	大	Woman wearing oversized clothes	
+48	姐姐	big sister	older sister
+49	大学生	university student	college student
+50	大学	university	college
+51	小学	elementary school	primary school
+52	小学生	elementary school student	schoolchild
+53	中学	junior high school	middle school
+54	中学生	junior high school student	middle school student
+55	医生	doctor	hospital
+56	在	Map pin	
+57	医院	Hospital building (medical)	
+58	叫	Video call	
+59	名字	Cat with name tag	
+60	高兴	happy	joy
+61	认识	handshake	meeting; acquaintance
+62	喜欢	Heart +1 Mark	
+63	爱	love	heart
+64	这个	pointing	choice; pointing finger
+65	那个	pointing	choice; pointing finger
+66	男	Self-introduction (man)	
+67	女	Self-introduction (woman)	
+68	男朋友	Couple holding hands	
+69	女朋友	Couple linking arms	
+70	先生	Man handing business card	
+71	女士	Woman in party dress	
+72	小朋友	Boy with balloon	
+73	猫	cat	kitten
+74	只	cat	bird; animal
+75	狗	Dog from various angles	
+76	它们	cat and dog	animals; dog and cat
+77	小	small	mouse; little
+78	多	many	crowd; lots
+79	少	Small bag of rice	
+80	学校	School building	
+81	谢谢	thank you	bowing; gratitude
+82	不客气	Woman bowing	
+83	对不起	sorry	apology; bowing
+84	没关系	Message card 大丈夫	
+85	没事	Happy female office worker (suit)	
+86	吧	proposal	talking; suggestion
+87	呢	question	question mark
+88	去	walking	go; running
+89	来	waving	come; greeting
+90	回	going home	house; return
+91	了	「済」 (completed) text	
+92	到	arrival	bus stop; arrive
+93	看	looking	eyes; watching
+94	请	「お願いします」 (please) text	
+95	坐	Sitting properly on chair (girl)	
+96	这儿	pointing down	here; map pin
+97	苹果	apple	apples
+98	吃	eating	eat
+99	茶	tea	tea cup
+100	喝	Man drinking black tea	
+101	水	water	glass of water
+102	买	Shopping - Woman shopping	
+103	菜	vegetables	vegetable
+104	做	cooking	cook
+105	好吃	Woman eating seriously	
+106	想	thinking	heart; miss
+107	米饭	Rice - heaping bowl	
+108	面包	bread	bakery
+109	鸡蛋	Fried egg	
+110	饺子	Disk gyoza	
+111	面条儿	Yakisoba noodles	
+112	牛奶	Milk carton	
+113	水果	Fruit basket	
+114	杯子	cup	mug
+115	新	new	shiny; brand new
+116	桌子	table	desk
+117	上	Various arrows	
+118	椅子	chair	seating
+119	下	Various arrows	
+120	房间	room	bedroom
+121	里	Messy bag (inside)	
+122	电视	Man watching sports on TV	
+123	电脑	computer	laptop
+124	手机	smartphone	mobile phone
+125	电影	Man watching a movie	
+126	电影院	movie theater	cinema
+127	东西	Backpack	
+128	听	Man listening to radio	
+129	歌	Girl with microphone	
+130	好听	Singing bird couple	
+131	唱	Woman singing karaoke	
+132	写	writing	pencil; notebook
+133	怎么	confused	thinking; how
+134	读	Woman reading book	
+135	字	calligraphy	chinese character; kanji
+136	学	studying	study
+137	学习	studying	study; learning
+138	汉语	Studying Chinese (male)	
+139	课	Elementary school class	
+140	读书	Man reading book	
+141	书店	bookstore	book shop
+142	问题	question	question mark
+143	问	asking	question
+144	请问	Man wearing question mark hat	
+145	说	Woman giving speech	
+146	正在	Cuckoo clock (bird inside)	
+147	说话	Chatty woman	
+148	打电话	phone call	telephone
+149	多少	Girl counting on fingers	
+150	电话	telephone	phone
+151	今天	Calendar with schedule	
+152	几	Boy counting on fingers	
+153	现在	Clock with hands	
+154	点	Desk clock	
+155	号	Desk calendar	
+156	忙	busy	busy person
+157	月	moon	month
+158	日	Tear-off calendar	
+159	十	ten	number ten
+160	二	two	number two
+161	年	Wall calendar	
+162	今年	Man looking at calendar	
+163	半	half	half circle
+164	三	three	number three
+165	岁	birthday cake	birthday
+166	出租车	taxi	car
+167	分钟	Alarm clock	
+168	分	Pocket watch	
+169	上课	Classroom	
+170	八	eight	number eight
+171	下课	School gate	
+172	九	nine	number nine
+173	上班	commuting	going to work
+174	下班	commuting	leaving work
+175	五	five	number five
+176	上学	going to school	school
+177	玩	Children playing handheld game (boy)	
+178	休息	resting	rest; break
+179	星期日	Woman looking at calendar	
+180	星期	Blank calendar	
+181	星期天	Calendar template	
+182	六	six	number six
+183	七	seven	number seven
+184	早上	Morning	
+185	起床	waking up	getting up
+186	早饭	breakfast
+187	包子	steamed bun	baozi
+188	饭	meal	meals
+189	做饭	cooking	cook
+190	中午	Daytime	
+191	午饭	lunch
+192	上午	Morning	
+193	下午	Afternoon tea	
+194	晚上	Night	
+195	晚饭	Family fine dining	
+196	公司	Office building	
+197	白天	Daytime	
+198	工作	working	work
+199	还	Woman with two smartphones	
+200	早	Morning	
+201	晚	Evening	
+202	时候	Cuckoo clock (bird out)	
+203	时间	Checking watch (male employee)	
+204	小时	Various wristwatches	
+205	昨天	Woman panicking at calendar	
+206	汉字	Kanji numerals	
+207	中文	Studying Chinese (female)	
+208	中国	Panda family	
+209	国	world map	country; map
+210	去年	Man looking at calendar anxiously	
+211	开	Open blank book	
+212	开车	Couple driving sports car	
+213	明年	Woman looking at calendar anxiously	
+214	车	Car character - Front, back, side	
+215	火车	Trains in various colors	
+216	飞机	Airplane after landing	
+217	钱	Envelope with money (dollar)	
+218	元	Yuan Mark (various)	
+219	块	Various coins	
+220	太	surprised	exaggeration
+221	贵	expensive	price
+222	便宜	cheap	sale
+223	百	money	banknotes
+224	千	money	banknotes
+225	真	surprised	really
+226	衣服	Trying on clothes	
+227	件	Dress shirt	
+228	冷	Woman feeling cold	
+229	穿	Boy changing clothes	
+230	天	sky	weather
+231	天气	weather	sun
+232	怎么样	thumbs up	question; how
+233	雨	Rain and umbrella	
+234	见	meeting	handshake
+235	明天	Man panicking at calendar	
+236	会	thumbs up	skill; can
+237	下雨	Person with umbrella walking	
+238	雪	Snowy landscape	
+239	非常	very	surprised
+240	有点儿	Half a measuring spoonful	
+241	热	Sun	
+242	好看	Woman with shiny hair	
+243	好玩儿	Amusement park - castle, coaster, ferris wheel	
+244	漂亮	Woman in party dress	
+245	哪	question	question mark
+246	哪儿	Map pin	
+247	哪里	World map	
+248	这里	map pin	here
+249	那里	map pin	there
+250	这边	Pointing hand	
+251	那边	Pointing Index Finger	
+252	哪个	choice	question; which
+253	哪些	choice	question; which
+254	这些	group	these
+255	那些	group	those
+256	那儿	Map pin	
+257	外边	Outdoor party gathering	
+258	外	Outdoor party gathering	
+259	边	Various arrows	
+260	超市	supermarket	shopping
+261	一点儿	Half a measuring spoonful	
+262	前	Man running front view	
+263	后	Woman rear view (pose)	
+264	住	house	living
+265	能	thumbs up	muscle; can
+266	可以	ok	ok sign
+267	要	wanting	want
+268	给	giving	present
+269	对	check mark	correct
+270	知道	light bulb	idea
+271	觉得	thinking	think
+272	找	Man looking in bag	
+273	看见	looking	eyes
+274	听见	ear	listening
+275	看病	medical examination	doctor
+276	生病	Person feeling unwell (man)	
+277	病	Person with fever	
+278	睡	sleeping	sleep
+279	睡觉	sleeping	sleep
+280	饭店	restaurant
+281	商店	shop	store
+282	店	shop	store
+283	卖	selling	store clerk
+284	事	To-do list template (office)	
+285	家人	family	parents
+286	没有	Empty envelope	
+287	不要	Prohibition marks variety	
+288	一下	Person resting	
+289	再	Boy doing repeated side jumps	
+290	再见	goodbye	bye-bye
+291	些	Various amounts of rice	
+292	一半	half	half circle
+293	一些	Various fruits in baskets	
+294	有的	Various people eating with chopsticks	
+295	有些	Various amounts of rice	
+296	零	zero	number zero
+297	大家	Group of People Holding Smartphones	
+298	您	Male office worker bowing deeply (side view)	
+299	喂	telephone	hello; phone
+300	第	ordinal prefix and counter	
