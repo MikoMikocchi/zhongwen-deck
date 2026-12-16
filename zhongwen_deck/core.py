@@ -14,14 +14,17 @@ OFFICIAL_TSV = DATA_DIR / "hsk1_official.tsv"
 CARDS_TSV = DATA_DIR / "cards.tsv"
 HSK2_OFFICIAL_TSV = DATA_DIR / "hsk2_official.tsv"
 HSK2_CARDS_TSV = DATA_DIR / "hsk2_cards.tsv"
+HSK3_OFFICIAL_TSV = DATA_DIR / "hsk3_official.tsv"
+HSK3_CARDS_TSV = DATA_DIR / "hsk3_cards.tsv"
 
 WORD_RE = re.compile(r"[\u3400-\u9fff]")
 CJK_PUNCT = "，。！？、；：“”‘’（）《》…—·"
 
-# Bound morphemes that are introduced as cards before the words built from
-# them (e.g. 我 + 们 -> 我们, 上 + 面 -> 上面).  When such a suffix is the
-# target, only the suffix is highlighted inside an otherwise-allowed word.
-BOUND_SUFFIXES = {"们", "面"}
+# Bound morphemes that have their own card inside a longer word (e.g. 我 + 们
+# -> 我们, 上 + 面 -> 上面, 桌 + 子 -> 桌子, 运动 + 员 -> 运动员).  When such
+# a suffix or prefix is the target, only the bound part is highlighted.
+BOUND_SUFFIXES = {"们", "面", "子", "员", "室", "园"}
+BOUND_PREFIXES = {"老"}
 
 
 @dataclass(frozen=True)
@@ -157,15 +160,23 @@ def analyze_sentence(
             target in BOUND_SUFFIXES
             and len(token) > len(target)
             and token.endswith(target)
-            and token[: -len(target)] in allowed
+            and (token[: -len(target)] in allowed or token in vocabulary)
         )
-        if not is_allowed and not special_suffix:
+        special_prefix = (
+            target in BOUND_PREFIXES
+            and len(token) > len(target)
+            and token.startswith(target)
+            and token in vocabulary
+        )
+        if not is_allowed and not special_suffix and not special_prefix:
             unknown.append(token)
         if token == target:
             target_spans.append((start, end))
         elif special_suffix:
             # Highlight only the suffix character(s), e.g. 们 in 我们.
             target_spans.append((end - len(target), end))
+        elif special_prefix:
+            target_spans.append((start, start + len(target)))
 
     return {
         "tokens": tokens,

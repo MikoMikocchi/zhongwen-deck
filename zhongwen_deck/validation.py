@@ -10,6 +10,8 @@ from .core import (
     CARDS_TSV,
     HSK2_CARDS_TSV,
     HSK2_OFFICIAL_TSV,
+    HSK3_CARDS_TSV,
+    HSK3_OFFICIAL_TSV,
     OFFICIAL_TSV,
     analyze_sentence,
     highlight_sentence,
@@ -20,6 +22,7 @@ from .core import (
 
 EXPECTED_COUNT = 300
 HSK2_EXPECTED_COUNT = 200
+HSK3_EXPECTED_COUNT = 500
 PUNCT_ENDINGS = ("。", "？", "！", "…")
 
 
@@ -32,6 +35,7 @@ def validate(
     level_label: str = "HSK 1",
     base_official_path: Path | None = None,
     allow_official_duplicates: bool = False,
+    base_official_paths: tuple[Path, ...] | None = None,
 ) -> dict:
     """Check completeness, official pinyin, strict N+1 closure and highlighting.
 
@@ -49,8 +53,13 @@ def validate(
         official_by_word.setdefault(word.word, []).append(word)
 
     base_words: set[str] = set()
+    bases: list[Path] = []
     if base_official_path is not None:
-        base_words = {w.word for w in load_official(base_official_path)}
+        bases.append(base_official_path)
+    if base_official_paths:
+        bases.extend(base_official_paths)
+    for base_path in bases:
+        base_words |= {w.word for w in load_official(base_path)}
     vocabulary = base_words | set(official_by_word)
 
     errors: list[str] = []
@@ -226,5 +235,22 @@ def validate_hsk2(
         expected_count=HSK2_EXPECTED_COUNT,
         level_label="HSK 2",
         base_official_path=OFFICIAL_TSV,
+        allow_official_duplicates=True,
+    )
+
+
+def validate_hsk3(
+    cards_path: Path = HSK3_CARDS_TSV,
+    official_path: Path = HSK3_OFFICIAL_TSV,
+    draft: bool = False,
+) -> dict:
+    """Validate the HSK 3 subdeck against HSK 1 + HSK 2 + HSK 3 vocabulary."""
+    return validate(
+        cards_path,
+        official_path,
+        draft,
+        expected_count=HSK3_EXPECTED_COUNT,
+        level_label="HSK 3",
+        base_official_paths=(OFFICIAL_TSV, HSK2_OFFICIAL_TSV),
         allow_official_duplicates=True,
     )

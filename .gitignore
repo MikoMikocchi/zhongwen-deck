@@ -138,4 +138,5 @@ desktop.ini
 # Project-specific
 dist/*.apkg
 .freebuff/
-data/generated/
+data/generated/*
+!data/generated/audio/

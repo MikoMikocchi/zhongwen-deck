@@ -1,0 +1,501 @@
+rank	word	query	fallbacks
+1	阿姨	aunt	woman greeting
+2	叔叔	Middle-aged man	Man; father
+3	姐妹	sisters	girls
+4	夫妻	married couple	couple holding hands
+5	爱人	couple holding hands	married couple; lover
+6	男人	man	man in suit
+7	女人	woman	woman in party dress
+8	男生	Boy going to school	Boy; boy student
+9	女生	girl	girl student
+10	邻居	neighbor	houses
+11	客人	customer	visitor; shop clerk
+12	别人	other people	group of people
+13	别的	different things	various things; two choices
+14	咱们	friends	together
+15	老人	elderly person	old man
+16	大人	adults	family
+17	年轻	young woman	young people
+18	胖	fat cat	chubby
+19	瘦	thin person	thin cat
+20	矮	short boy	short person
+21	安静	quiet library	quiet
+22	安全	safety	umbrella
+23	健康	healthy lifestyle	health
+24	开心	happy	smiling woman
+25	热情	friendly	greeting
+26	认真	studying	student writing
+27	聪明	smart student	light bulb
+28	可爱	cute cat	kitten
+29	努力	hard work	studying
+30	容易	easy	ok
+31	简单	Easy	OK sign; easy
+32	干净	clean room	clean
+33	奇怪	strange	confused
+34	难过	sad person	crying
+35	满意	satisfied customer	thumbs up
+36	害怕	scared child	fear
+37	着急	impatient person	thinking
+38	放心	ok sign	thumbs up
+39	担心	worried mother	worry
+40	生气	angry	angry woman
+41	帮助	helping	helping hand
+42	比赛	Marathon	Winner; race
+43	参加	team	marathon; sports festival
+44	锻炼	exercise	running
+45	坚持	persistence	climbing mountain
+46	复习	reviewing	studying
+47	练习	practice	writing
+48	完成	Person crossing finish line (stick figure)	Check mark; finish flag
+49	迟到	late for school	late
+50	请假	taking leave	vacation; resting
+51	搬	Carrying box	Carrying book; moving
+52	搬家	moving house	moving
+53	打扫	cleaning	cleaning room
+54	牙	tooth	teeth
+55	牙刷	toothbrush	dental
+56	刷	brushing teeth	toothbrush
+57	地	floor	ground
+58	扫	sweeping	sweep; broom
+59	放	putting book on table	placing
+60	收	laundry	folding clothes
+61	丢	lost smartphone	lost
+62	借	borrowing book	lending
+63	还	paying money	envelope with money; lending money
+64	换	changing clothes	choosing clothes
+65	带	bringing book	carrying bag
+66	接	greeting	welcome; airport
+67	讲	teacher telling story	telling story
+68	聊	chatting	two women talking
+69	聊天儿	talking friends	chatting
+70	回答	Student answering	Student in class; answer
+71	检查	doctor	medical examination; health checkup
+72	查	searching dictionary	looking up
+73	选	choosing	shopping - woman shopping; fruit basket
+74	选择	choice	choosing
+75	试	trying on clothes	fitting
+76	尝	tasting food	eating
+77	记	notebook	memorizing
+78	忘记	forgetting	confused man
+79	懂得	Light bulb	Idea; thinking
+80	明白	OK sign	Student understanding; light bulb
+81	认得	Handshake hands	Friends meeting; friends
+82	认为	thinking	thinking person
+83	以为	mistake	confused
+84	相信	trust	handshake
+85	同意	agreement	handshake
+86	愿意	helping	volunteer
+87	决定	Crossroads	Boy choosing a snack; which way
+88	打算	planning	thinking
+89	要求	demanding teacher	teacher
+90	需要	Person helping someone from cliff	Help; empty wallet
+91	应该	advice	teacher pointing
+92	房子	house	home
+93	屋子	room	room interior
+94	办公室	office	desk
+95	宾馆	hotel building	hotel
+96	银行	bank	bank building
+97	银行卡	bank card	credit card
+98	信用卡	credit card	card
+99	邮件	email	letter
+100	邮箱	mailbox	email
+101	用	using smartphone	using cup; holding phone
+102	电	electricity	power outage; light bulb
+103	电子书	ebook	reading tablet
+104	电梯	elevator	escalator
+105	相机	camera	photographer
+106	照片	photograph	family photo
+107	拍照	taking photo	photographer
+108	太阳	sun	sunshine
+109	照	Sun	Shining sun; sunlight
+110	照相	taking pictures	photographer
+111	公园	park	walking in park
+112	树	tree	trees
+113	开花	Cherry blossom	Iris flower; flower
+114	草	grass	weed
+115	草地	lawn	grass field
+116	花园	garden	flower garden
+117	山	mountain	mountain climbing
+118	河	river	riverbank
+119	海	Ocean	Family swimming; beach
+120	船	boat	small boat
+121	汽车	car	driving car
+122	骑	riding bicycle	boy on bicycle
+123	自行车	bicycle	bike
+124	马	horse	horse riding
+125	牛	cow	cattle
+126	羊	sheep	sheep flock
+127	鸡	chicken	hen
+128	养	Dog walking	Old dog; pet dog
+129	动物	animals	zoo animals
+130	动物园	zoo	panda
+131	大熊猫	panda	giant panda
+132	蛋糕	cake	birthday cake
+133	冰激凌	ice cream	sundae
+134	蓝	Blue shirt	Blue sky; blue
+135	黄色	yellow clothes	yellow
+136	短	Short hair	Short pencil; short
+137	短裤	shorts	short pants
+138	裙子	skirt	dress
+139	衬衫	shirt	dress shirt
+140	大衣	coat	winter coat
+141	上衣	jacket	cardigan; shirt
+142	鞋	shoes	sneakers
+143	雨衣	raincoat	rain
+144	伞	umbrella	person with umbrella
+145	行李	luggage	suitcase
+146	箱子	box	cardboard box
+147	护照	passport	travel
+148	地图	World map	Map
+149	铅笔	pencil	pencil and paper
+150	纸	paper	blank paper
+151	渴	thirsty	drinking water
+152	饿	hungry	empty stomach
+153	饱	full stomach	after meal
+154	甜	sweet	candy
+155	新鲜	fresh vegetables	fresh fruit
+156	西瓜	watermelon	watermelon slice
+157	香蕉	banana	bananas
+158	糖	sugar	candy
+159	饮料	drinks	bottled drinks
+160	矿泉水	mineral water	water bottle
+161	啤酒	beer	beer mug
+162	酒	Sake	Beer mug; wine
+163	菜单	menu	restaurant menu
+164	筷子	chopsticks	using chopsticks
+165	勺子	spoon	ladle
+166	盘子	plate	dish
+167	碗	bowl	rice bowl
+168	瓶子	Bottle	Water bottle; plastic bottle
+169	冰箱	refrigerator	fridge
+170	空调	air conditioner	aircon
+171	洗衣机	washing machine	laundry
+172	洗澡	shower	bath
+173	沙发	Living room	Sofa; couch
+174	灯	lamp	lamp shade
+175	黑板	blackboard	chalkboard
+176	课文	textbook reading	reading book
+177	课本	textbook	books
+178	笔记	notebook	taking notes
+179	笔记本	notebook	notebook and pen
+180	字典	Kanji dictionary	Dictionary; dictionary book
+181	词典	Open book	Dictionary; thick book
+182	数学	Abacus	Test paper; math
+183	历史	history	old castle
+184	文化	Panda family	New Year gathering; Chinese culture
+185	外语	English class	Foreign language; students
+186	语言	Speech bubble	Chatty woman; talking
+187	工作日	working day	commuting
+188	周末	Desk calendar	Calendar; weekend
+189	学期	semester	school term
+190	年级	school grade	classroom
+191	班级	classroom	class group
+192	校园	school campus	school building
+193	校长	School principal	Teacher (man); principal
+194	初中	junior high school	middle school
+195	图书馆	library	reading room
+196	体育馆	gymnasium	indoor court
+197	体育	Exercising	Sports; physical education
+198	球场	sports field	soccer field
+199	游戏	video game	playing game
+200	晚会	party	evening party
+201	春天	Spring	Flowers; spring season
+202	夏天	Summer	Family swimming; summer beach
+203	秋天	autumn leaves	autumn
+204	凉快	cool breeze	shade
+205	冬天	winter snow	winter
+206	季节	seasons	seasonal scenery
+207	四季	Seasons	Four seasons; season
+208	季	rainy season	season weather
+209	风	wind	strong wind
+210	刮	Wind	Wind blowing; strong wind
+211	冰	ice	cubes
+212	月亮	moon	full moon
+213	北	north	compass north
+214	北方	northern snow	north
+215	南	south	compass south
+216	南方	southern beach	south
+217	西	Compass	Direction arrow; west
+218	东	east	compass east
+219	西北	Compass	Direction arrow; map
+220	东北	northeast	snow mountain
+221	西南	Compass	Direction arrow; map
+222	东南	Compass	Direction arrow; map
+223	东方	east sunrise	sun
+224	西方	Compass	Europe; west
+225	城市	city skyline	city street
+226	市	city hall	shanghai
+227	地方	Map pin	Location pin; place
+228	地点	place map	location pin
+229	方向	direction sign	compass
+230	方法	Idea	Light bulb; method
+231	办法	good idea	idea
+232	层	stairs floor	building floors
+233	楼梯	stairs	staircase
+234	路口	crossroad	intersection
+235	路边	roadside	road
+236	马路	road	street
+237	红绿灯	traffic light	pedestrian crossing
+238	街	Shopping street	Street; town
+239	附近	Neighborhood	Map pin; nearby
+240	小区	apartment complex	residential area
+241	卫生间	restroom	toilet
+242	室	classroom	office room
+243	园	garden	flower garden
+244	子	table	child
+245	服务	service	waiter service
+246	游客	tourist	sightseeing
+247	重要	important	attention
+248	留学	studying abroad	student
+249	留学生	foreign student	students
+250	习惯	habit	morning routine
+251	刚才	clock	just now
+252	刚	running boy	came home
+253	刚刚	clock	just now
+254	不见	lost smartphone	empty pocket
+255	好久	friends meeting	reunion
+256	久	waiting person	long time
+257	一直	Waiting person	Map pin; waiting
+258	以前	Cute grandfather	Old photo; before
+259	以后	road ahead	future
+260	以上	height measurement	tall
+261	以下	Height measurement	Short; below
+262	以外	world map	outside
+263	中间	between two people	center
+264	中	Desk calendar	Calendar; middle
+265	世界	world map	earth
+266	国家	world map	country
+267	外地	train travel	another town
+268	外卖	delivery food	food delivery
+269	方便面	instant noodles	noodle
+270	方便	smartphone	convenience
+271	常用	dictionary	common words
+272	常见	Question mark	Crowd; everyday
+273	常	commuting	routine
+274	常常	late for school	always late
+275	平时	daily routine	calendar
+276	一般	Everyday	Man commuting to school or work in casual clothes; usual
+277	总是	busy man	busy
+278	总	Busy businessman	Tired child (girl); busy
+279	最好	advice	thumbs up
+280	最后	finish line	goal
+281	最近	calendar	recent
+282	马上	running person	hurry
+283	突然	surprised	accident
+284	当然	thumbs up	ok
+285	其实	thinking person	light bulb
+286	几乎	every day calendar	calendar
+287	极	Sun	Hot; good
+288	挺	thumbs up	good
+289	又	repeated	again
+290	才	late clock	waiting
+291	更	Acorn height comparison	Comparison; height
+292	越	cold weather	colder
+293	差	Test paper	Cross; bad grade
+294	差不多	balance scale	similar
+295	大概	maybe	thinking
+296	好像	thinking	seems
+297	一定	promise	check mark
+298	一共	money	total
+299	一块儿	friends eating	together
+300	一样	twins	same
+301	一边	eating while watching tv	multitasking
+302	而且	plus sign	addition; plus
+303	不但	Father and daughter cooking	Addition; more
+304	不同	different people	comparison
+305	不用	no need	ok sign
+306	不行	no way	prohibition sign
+307	不久	soon	clock
+308	为	Giving gift	Present; gift box
+309	为了	Wishing star	Magic lamp; goal
+310	主要	main problem	key
+311	了解	understanding	looking at map
+312	休假	Person resting	Relaxing; vacation
+313	假期	holiday vacation	suitcase
+314	会	meeting	conference room
+315	会议	conference meeting	business meeting
+316	开会	meeting	office meeting
+317	住院	hospital patient	hospital bed
+318	出院	leaving hospital	hospital
+319	作业	homework	writing notebook
+320	信	letter	writing letter
+321	做客	Please come this way (man)	Entrance; visitor
+322	像	Twin girls	Father and daughter cooking; look alike
+323	先	first step	start
+324	公斤	weight scale	measuring weight
+325	斤	Weight scale	Scale; apples
+326	关	closing door	closed door
+327	关机	switching off phone	power off
+328	开机	turning on computer	computer
+329	关于	book about history	open book
+330	关心	caring mother	helping
+331	关注	watching news	telescope
+332	关系	relationship	connected people
+333	感兴趣	Man reading book	Student in class; interested
+334	兴趣	hobby	painting; camera
+335	其他	other people	group of people
+336	出发	Young person traveling	Traveling; airport
+337	出生	baby born	midwife; baby
+338	分开	Couple arguing	Two people back to back; goodbye
+339	到处	Gardening - flower garden	World map; flowers
+340	刻	fifteen minutes	clock hands
+341	前天	two days ago	calendar
+342	前年	two years ago	calendar
+343	后天	calendar future	calendar
+344	后年	calendar future	wall calendar
+345	后来	later	clock
+346	办	Office work	Busy businessman; desk
+347	加	adding sugar	coffee sugar
+348	半天	waiting long	clock
+349	卡	bank card	card insert
+350	双	pair of shoes	shoes
+351	发	sending email	email; smartphone
+352	发现	finding clue	magnifying glass
+353	发生	Accident	Surprised man; event
+354	发展	growing city	growth
+355	发烧	fever	sick person
+356	受	Receiving package	Gift; receive
+357	受到	Receiving package	Gift; receive
+358	变化	Butterfly	Route change; change
+359	变	changing weather	change
+360	变成	butterfly	transformation
+361	句	speaking	speech bubble
+362	句子	Sentence	Chatty woman; writing
+363	只	Apple	One; single
+364	只是	Person helping someone from cliff	Just; shrugging man
+365	只有	only one person	lone person
+366	只要	Condition	Key; promise
+367	只能	can only	locked
+368	可	Checking watch (male employee)	Caution; clock
+369	可是	Shrugging man	But; surprised man
+370	司机	bus driver	driver
+371	合适	fitting clothes	mirror
+372	同事	colleagues	office workers
+373	名人	Boy idol	Fans; star
+374	名单	List	Name list; checklist
+375	号码	phone number	telephone
+376	向	pointing right	direction arrow
+377	听说	Man listening to radio	Women talking at cafe; hearing
+378	哭	crying child	crying
+379	喜爱	Couple holding hands	Heart; like
+380	嘴	mouth	face
+381	耳朵	cat ears	ear
+382	耳机	headphones	earphones
+383	声	Woman singing	Chatty woman; voice
+384	声音	voice	sound wave
+385	大小	box size	measuring box
+386	头发	long hair	hair
+387	好多	many fruits	crowd
+388	如果	if question	thinking
+389	对话	Two people talking	Women talking at cafe; conversation
+390	封	letter	envelope
+391	小心	be careful	caution sign
+392	干	what are you doing	working
+393	张	Tickets	Movie ticket; card
+394	影响	Domino	Butterfly; ripple
+395	得	prize	medal
+396	得分	Winner (boy)	Test paper; score
+397	得到	certificate	award
+398	得	running late	hurry
+399	心里	Thinking male office worker	Heart; thinking
+400	必须	must do homework	homework
+401	把	placing book on table	carrying book
+402	被	cat eating fish	cat and fish
+403	或者	Boy choosing a snack	Choice; two drinks
+404	或	Boy choosing a snack	Choice; two drinks
+405	怕	cold person	scared child
+406	急	hurry	running man
+407	感冒	catching cold	sick person
+408	感到	tired person	thinking
+409	成绩	good grade	test paper
+410	水平	level up	stairs
+411	提高	growing plant	up arrow
+412	报纸	newspaper	reading newspaper
+413	收到	receiving package	gift box
+414	放假	vacation	holiday
+415	放学	leaving school	school gate
+416	故事	storytelling	storyteller
+417	新年	new year celebration	new year
+418	新闻	news	news anchor
+419	旧	old clothes	old shirt
+420	晚点	delayed train	waiting at station
+421	有关	connected puzzle	link
+422	有名	Boy idol	Star; fans
+423	有用	Key	OK sign; tool
+424	机会	Wishing star	Lucky; door
+425	来自	map	airplane
+426	根据	Open book	Document; evidence
+427	检票	ticket check	ticket gate
+428	欢迎	welcome	greeting
+429	段	Open book	Man reading book; text
+430	比如	Speech bubble	Open book; example
+431	比较	Acorn height comparison	Comparison; height
+432	毛	Feather	Hair; fur
+433	米	Height measurement	Ruler; measuring
+434	注意	be careful warning	caution
+435	清楚	OK sign	Thumbs up; clear
+436	然后	then arrow	next step
+437	照顾	taking care of patient	nurse
+438	爬	climbing mountain	mountain
+439	特别	special star	star
+440	环境	Tree	Forest; nature
+441	生活	Happy family	Family life; daily life
+442	画家	painter	painting
+443	病人	patient hospital	sick person
+444	的话	if condition	question
+445	直到	Waiting person	Clock; until
+446	看来	thinking	cloudy sky
+447	礼物	Holding gift box (woman)	Gift; present
+448	离开	leaving	airport departure
+449	经理	businessman	office worker
+450	经过	passing by	walking past
+451	练	Calligraphy tools	Writing; practice
+452	终于	finishing goal	arriving home
+453	结婚	Wedding	Bride and groom; newlywed
+454	结束	finish line	ending
+455	见面	meeting friends	handshake
+456	遇到	Friends (girls)	Handshake hands; meeting
+457	遇见	Friends meeting	Handshake; reunion
+458	该	Boy waving goodbye	Clock; should
+459	请客	Friends eating	Family eating; restaurant
+460	网球	tennis	tennis player
+461	羽毛球	badminton	shuttlecock
+462	网站	website	laptop
+463	音乐	music	listening music
+464	运动会	sports day	relay race
+465	运动员	athlete	runner
+466	员	waiter	service staff
+467	节日	New Year gathering	Festival; lantern
+468	节目	tv program	television
+469	节	classroom lesson	school class
+470	行	ok sign	thumbs up
+471	表演	stage performance	performer
+472	解决	Puzzle	Solution; key
+473	难	Test paper	Puzzle; thinking
+474	难题	hard puzzle	test paper
+475	难听	bad singer	covering ears
+476	难看	ugly sweater	mirror
+477	脏	dirty hands	dirty clothes
+478	脚	foot	bare feet
+479	脸	washing face	face
+480	腿	Running	Boy running; legs
+481	身边	friends around	people together
+482	身高	Height measurement	Measure; tall
+483	辆	car	red car
+484	过去	Cute grandfather	Old photo; old dog
+485	过节	festival celebration	family dinner
+486	怎么办	confused person	question mark
+487	怎样	question mark	thinking woman
+488	种	Various fruits in baskets	Apple; different kinds
+489	站	standing person	standing at door
+490	长	growing child	plant growing
+491	起	sunrise	starting
+492	起飞	Airplane after landing	Airplane; flying
+493	跳	jumping boy	high jump
+494	高铁	Trains in various colors	Train; subway
+495	页	open book	reading page
+496	老	elderly person	old person
+497	角	Triangle ruler	Corner; angle
+498	遍	Woman reading book	Man reading book; reading again
+499	除了	Boy choosing a snack	Choice; except
+500	面前	standing in front	teacher student

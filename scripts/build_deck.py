@@ -5,6 +5,7 @@ Usage:
     python scripts/build_deck.py --level all          # same as default
     python scripts/build_deck.py --level hsk1         # standalone HSK 1 only
     python scripts/build_deck.py --level hsk2         # standalone HSK 2 only
+    python scripts/build_deck.py --level hsk3         # standalone HSK 3 only
     python scripts/build_deck.py --out dist/other.apkg
 """
 
@@ -22,14 +23,18 @@ from zhongwen_deck.build import (  # noqa: E402
     COMBINED_OUTPUT,
     DEFAULT_OUTPUT,
     HSK2_DEFAULT_OUTPUT,
+    HSK3_DEFAULT_OUTPUT,
     build_combined_deck,
     build_deck,
     build_hsk2_deck,
+    build_hsk3_deck,
 )
 from zhongwen_deck.core import (  # noqa: E402
     CARDS_TSV,
     HSK2_CARDS_TSV,
     HSK2_OFFICIAL_TSV,
+    HSK3_CARDS_TSV,
+    HSK3_OFFICIAL_TSV,
     OFFICIAL_TSV,
 )
 
@@ -40,6 +45,14 @@ def _build_one(level: str, args: argparse.Namespace):
             cards_path=args.cards or CARDS_TSV,
             official_path=args.official or OFFICIAL_TSV,
             output_path=args.out or DEFAULT_OUTPUT,
+            run_validation=not args.skip_validation,
+            audio=not args.no_audio,
+        )
+    if level == "hsk3":
+        return build_hsk3_deck(
+            cards_path=args.cards or HSK3_CARDS_TSV,
+            official_path=args.official or HSK3_OFFICIAL_TSV,
+            output_path=args.out or HSK3_DEFAULT_OUTPUT,
             run_validation=not args.skip_validation,
             audio=not args.no_audio,
         )
@@ -56,7 +69,7 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--level", choices=("hsk1", "hsk2", "all"), default="all")
+    parser.add_argument("--level", choices=("hsk1", "hsk2", "hsk3", "all"), default="all")
     parser.add_argument("--cards", type=Path, default=None, help="Defaults to the selected level's TSV")
     parser.add_argument("--official", type=Path, default=None, help="Defaults to the selected level's TSV")
     parser.add_argument("--out", type=Path, default=None, help="Defaults to the selected level's dist path")

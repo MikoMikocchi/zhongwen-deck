@@ -1,14 +1,15 @@
-"""Extract the HSK 1 (300 words) or HSK 2 (200 words) vocabulary from the
+"""Extract the HSK 1 (300), HSK 2 (200) or HSK 3 (500 words) vocabulary from the
 official 2025 Syllabus for the Chinese Proficiency Test PDF (HSK 3.0).
 
 Usage:
     python scripts/extract_official.py
     python scripts/extract_official.py --level hsk2
+    python scripts/extract_official.py --level hsk3
     python scripts/extract_official.py --pdf path/to/syllabus.pdf --check-only
 
 The PDF is downloaded from chinesetest.cn (the official Chinese Tests
-Service Website) and cached in .cache/.  The output is data/hsk1_official.tsv
-or data/hsk2_official.tsv.
+Service Website) and cached in .cache/.  The output is data/hsk1_official.tsv,
+data/hsk2_official.tsv or data/hsk3_official.tsv.
 """
 
 from __future__ import annotations
@@ -35,6 +36,7 @@ SOURCE_EDITION = "2025-11"
 IMPLEMENTATION_DATE = "2026-07-01"
 EXPECTED_COUNT = 300
 HSK2_EXPECTED_COUNT = 200
+HSK3_EXPECTED_COUNT = 500
 
 LEVELS = {
     "hsk1": {
@@ -52,6 +54,14 @@ LEVELS = {
         "signature": ["301", "2", "啊", "a", "助"],
         "out": DATA_DIR / "hsk2_official.tsv",
         "metadata": DATA_DIR / "hsk2_source_metadata.json",
+    },
+    "hsk3": {
+        "level": 3,
+        "first_number": 501,
+        "count": HSK3_EXPECTED_COUNT,
+        "signature": ["501", "3", "阿姨", "āyí", "名"],
+        "out": DATA_DIR / "hsk3_official.tsv",
+        "metadata": DATA_DIR / "hsk3_source_metadata.json",
     },
 }
 
@@ -271,12 +281,20 @@ def main() -> int:
             "The official level column also records later levels in parentheses, e.g. 1（4）; every row is introduced at HSK 1.",
             "Part of speech is empty where the official table leaves it empty.",
         ]
-    else:
+    elif args.level == "hsk2":
         notes = [
             "Extracted directly from the official PDF table (columns: 序号/等级/词语/拼音/词性).",
             "Rows 301-500 are the 200 new words introduced at HSK 2 (HSK 3.0).",
             "Trailing sense digits were stripped from word_raw (别1 -> 别, 打1 -> 打, 等1 -> 等, 点2 -> 点, 花1/花2 -> 花, 面1 -> 面, 站1 -> 站).",
             "The cleaned list intentionally keeps homographs introduced as separate senses at HSK 2: 花 (verb/noun) and 过 (guò verb / guo particle). 点 was already introduced at HSK 1 and gains a second sense at HSK 2.",
+            "Pinyin apostrophe normalized; part of speech is empty where the official table leaves it empty.",
+        ]
+    else:
+        notes = [
+            "Extracted directly from the official PDF table (columns: 序号/等级/词语/拼音/词性).",
+            "Rows 501-1000 are the 500 new words introduced at HSK 3 (HSK 3.0).",
+            "Trailing sense digits were stripped from word_raw (会2 -> 会, 站2 -> 站, 才1 -> 才).",
+            "The cleaned list intentionally keeps homographs introduced as separate senses at HSK 3: 会 (huì noun), 站 (zhàn verb), 长 (zhǎng verb) and 只 (zhǐ adverb), plus 得 (dé/děi), 地 (dì noun), 过去 (guòqù noun) and 还 (huán verb) whose other senses appeared at earlier levels.",
             "Pinyin apostrophe normalized; part of speech is empty where the official table leaves it empty.",
         ]
     meta = {

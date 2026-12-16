@@ -27,6 +27,8 @@ from .core import (
     CARDS_TSV,
     HSK2_CARDS_TSV,
     HSK2_OFFICIAL_TSV,
+    HSK3_CARDS_TSV,
+    HSK3_OFFICIAL_TSV,
     OFFICIAL_TSV,
     ROOT,
     analyze_sentence,
@@ -34,7 +36,7 @@ from .core import (
     load_cards,
     load_official,
 )
-from .validation import EXPECTED_COUNT, HSK2_EXPECTED_COUNT, validate
+from .validation import EXPECTED_COUNT, HSK2_EXPECTED_COUNT, HSK3_EXPECTED_COUNT, validate
 
 # --- Stable identifiers ----------------------------------------------------
 # Never reuse these IDs for a different note type / deck, otherwise Anki would
@@ -63,12 +65,27 @@ HSK2_MODEL_NAME = "中文 HSK2 (HSK 3.0, 200 слов)"
 HSK2_DEFAULT_OUTPUT = ROOT / "dist" / "中文-HSK2词汇.apkg"
 HSK2_GUID_SEED = "zhongwen-hsk2-2025"
 HSK2_TAGS = ("HSK2", "HSK3.0")
+# HSK 3 follows the same pattern: its own subdeck, model and IDs under 中文.
+HSK3_SUBDECK_NAME = "中文::HSK3 词汇"
+HSK3_SUBDECK_ID = 2026070100321
+HSK3_MODEL_ID = 2026070100322
+HSK3_MODEL_NAME = "中文 HSK3 (HSK 3.0, 500 слов)"
+HSK3_DEFAULT_OUTPUT = ROOT / "dist" / "中文-HSK3词汇.apkg"
+HSK3_GUID_SEED = "zhongwen-hsk3-2025"
+HSK3_TAGS = ("HSK3", "HSK3.0")
 COMBINED_OUTPUT = ROOT / "dist" / "中文.apkg"
 HSK2_DECK_DESCRIPTION = (
     "Официальный список HSK 2 (издание 2025-11, вступило в силу 2026-07-01): "
     "200 новых слов (строки 301–500 официального списка). Порядок карточек — "
     "N+1: в предложении встречаются только целевое слово и слова с меньшим "
     "рангом, включая лексику HSK 1."
+)
+
+HSK3_DECK_DESCRIPTION = (
+    "Официальный список HSK 3 (издание 2025-11, вступило в силу 2026-07-01): "
+    "500 новых слов (строки 501–1000 официального списка). Порядок карточек — "
+    "N+1: в предложении встречаются только целевое слово и слова с меньшим "
+    "рангом, включая лексику HSK 1 и HSK 2."
 )
 
 # --- Note fields -----------------------------------------------------------
@@ -446,7 +463,7 @@ class _DeckConfig:
     images_manifest: Path
     expected_count: int
     level_label: str
-    base_official_path: Path | None = None
+    base_official_paths: tuple[Path, ...] = ()
     allow_official_duplicates: bool = False
 
 
@@ -468,7 +485,7 @@ def _prepare_level(
             official_path,
             expected_count=config.expected_count,
             level_label=config.level_label,
-            base_official_path=config.base_official_path,
+            base_official_paths=config.base_official_paths,
             allow_official_duplicates=config.allow_official_duplicates,
         )
         if result["errors"]:
@@ -481,8 +498,8 @@ def _prepare_level(
         official = load_official(official_path)
 
     base_words: set[str] = set()
-    if config.base_official_path is not None:
-        base_words = {w.word for w in load_official(config.base_official_path)}
+    for base_path in config.base_official_paths:
+        base_words |= {w.word for w in load_official(base_path)}
     vocabulary = base_words | {w.word for w in official}
     audio_names: dict[tuple[str, str], str] = {}
     audio_files: set[Path] = set()
@@ -607,7 +624,34 @@ def _hsk2_config(
         images_manifest=images_manifest,
         expected_count=HSK2_EXPECTED_COUNT,
         level_label="HSK 2",
-        base_official_path=OFFICIAL_TSV,
+        base_official_paths=(OFFICIAL_TSV,),
+        allow_official_duplicates=True,
+    )
+
+
+def _hsk3_config(
+    cards_path: Path = HSK3_CARDS_TSV,
+    official_path: Path = HSK3_OFFICIAL_TSV,
+    output_path: Path = HSK3_DEFAULT_OUTPUT,
+    images_manifest: Path = images.HSK3_IMAGES_JSON,
+) -> _DeckConfig:
+    return _DeckConfig(
+        cards_path=cards_path,
+        official_path=official_path,
+        output_path=output_path,
+        deck_name=DECK_NAME,
+        subdeck_name=HSK3_SUBDECK_NAME,
+        parent_deck_id=PARENT_DECK_ID,
+        subdeck_id=HSK3_SUBDECK_ID,
+        model_id=HSK3_MODEL_ID,
+        model_name=HSK3_MODEL_NAME,
+        deck_description=HSK3_DECK_DESCRIPTION,
+        guid_seed=HSK3_GUID_SEED,
+        tags=HSK3_TAGS,
+        images_manifest=images_manifest,
+        expected_count=HSK3_EXPECTED_COUNT,
+        level_label="HSK 3",
+        base_official_paths=(OFFICIAL_TSV, HSK2_OFFICIAL_TSV),
         allow_official_duplicates=True,
     )
 
@@ -659,6 +703,28 @@ def build_hsk2_deck(
     )
 
 
+def build_hsk3_deck(
+    cards_path: Path = HSK3_CARDS_TSV,
+    official_path: Path = HSK3_OFFICIAL_TSV,
+    output_path: Path = HSK3_DEFAULT_OUTPUT,
+    run_validation: bool = True,
+    audio: bool = True,
+    audio_dir: Path = tts.AUDIO_DIR,
+    images_enabled: bool = True,
+    images_dir: Path = images.IMAGES_DIR,
+    images_manifest: Path = images.HSK3_IMAGES_JSON,
+) -> BuildResult:
+    """Validate the sources and write the HSK 3 ``.apkg`` package."""
+    return _build(
+        _hsk3_config(cards_path, official_path, output_path, images_manifest),
+        run_validation=run_validation,
+        audio=audio,
+        audio_dir=audio_dir,
+        images_enabled=images_enabled,
+        images_dir=images_dir,
+    )
+
+
 def build_combined_deck(
     output_path: Path = COMBINED_OUTPUT,
     run_validation: bool = True,
@@ -672,8 +738,11 @@ def build_combined_deck(
     hsk2_cards_path: Path = HSK2_CARDS_TSV,
     hsk2_official_path: Path = HSK2_OFFICIAL_TSV,
     hsk2_images_manifest: Path = images.HSK2_IMAGES_JSON,
+    hsk3_cards_path: Path = HSK3_CARDS_TSV,
+    hsk3_official_path: Path = HSK3_OFFICIAL_TSV,
+    hsk3_images_manifest: Path = images.HSK3_IMAGES_JSON,
 ) -> CombinedBuildResult:
-    """Build one ``.apkg`` with parent 中文 and both HSK subdecks.
+    """Build one ``.apkg`` with parent 中文 and all HSK subdecks.
 
     Raises ValueError if validation fails, so a broken deck is never written.
     """
@@ -684,6 +753,9 @@ def build_combined_deck(
         ),
         _hsk2_config(
             hsk2_cards_path, hsk2_official_path, output_path, hsk2_images_manifest
+        ),
+        _hsk3_config(
+            hsk3_cards_path, hsk3_official_path, output_path, hsk3_images_manifest
         ),
     )
 

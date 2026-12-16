@@ -7,8 +7,23 @@ from collections import Counter
 from pathlib import Path
 
 from scripts.extract_official import source_rows_match
-from zhongwen_deck.core import DATA_DIR, HSK2_CARDS_TSV, HSK2_OFFICIAL_TSV, load_cards
-from zhongwen_deck.validation import EXPECTED_COUNT, HSK2_EXPECTED_COUNT, validate, validate_hsk2
+from zhongwen_deck.core import (
+    DATA_DIR,
+    HSK2_CARDS_TSV,
+    HSK2_OFFICIAL_TSV,
+    HSK3_CARDS_TSV,
+    HSK3_OFFICIAL_TSV,
+    load_cards,
+    load_official,
+)
+from zhongwen_deck.validation import (
+    EXPECTED_COUNT,
+    HSK2_EXPECTED_COUNT,
+    HSK3_EXPECTED_COUNT,
+    validate,
+    validate_hsk2,
+    validate_hsk3,
+)
 
 
 def test_validation_passes_without_errors_or_warnings(validation_result):
@@ -208,15 +223,15 @@ def test_hsk2_grammar_notes_are_optional_but_nonempty_when_present(hsk2_cards):
             assert not (c.grammar_example or c.grammar_example_pinyin or c.grammar_example_ru)
 
 
-def test_grammar_examples_are_new_and_unique(cards, hsk2_cards):
-    all_cards = [*cards, *hsk2_cards]
+def test_grammar_examples_are_new_and_unique(cards, hsk2_cards, hsk3_cards):
+    all_cards = [*cards, *hsk2_cards, *hsk3_cards]
     card_sentences = {c.sentence for c in all_cards}
     examples = [
         c.grammar_example.replace("[[", "").replace("]]", "")
         for c in all_cards
         if c.grammar_note_ru
     ]
-    assert len(examples) == 144
+    assert len(examples) == 406
     assert len(set(examples)) == len(examples)
     assert not (set(examples) & card_sentences)
 
@@ -343,3 +358,162 @@ def test_hsk2_validation_handles_duplicate_senses(tmp_path):
     assert any("expected 200" in e for e in result["errors"])
     assert load_cards(HSK2_CARDS_TSV)
     assert HSK2_OFFICIAL_TSV.exists()
+
+
+# --- HSK 3 ------------------------------------------------------------------
+
+
+def test_hsk3_validation_passes_without_errors_or_warnings(hsk3_validation_result):
+    assert hsk3_validation_result["errors"] == []
+    assert hsk3_validation_result["warnings"] == []
+    assert hsk3_validation_result["official_count"] == HSK3_EXPECTED_COUNT
+    assert hsk3_validation_result["card_count"] == HSK3_EXPECTED_COUNT
+    assert hsk3_validation_result["missing"] == []
+
+
+def test_hsk3_official_list_covers_rows_501_to_1000(hsk3_official):
+    assert len(hsk3_official) == HSK3_EXPECTED_COUNT
+    assert [w.number for w in hsk3_official] == list(range(501, 1001))
+    counts = Counter(w.word for w in hsk3_official)
+    assert set(w for w, n in counts.items() if n > 1) == {"得"}
+    assert counts["得"] == 2
+    pinyins = {}
+    for w in hsk3_official:
+        pinyins.setdefault(w.word, []).append(w.pinyin)
+    assert pinyins["得"] == ["dé", "děi"]
+    words = set(counts)
+    hsk1 = {w.word for w in load_official()}
+    hsk2 = {w.word for w in load_official(HSK2_OFFICIAL_TSV)}
+    assert words & hsk1 == {"会", "只", "还"}
+    assert words & hsk2 == {"地", "得", "站", "过去", "长"}
+
+
+def test_hsk3_deck_words_match_official_multiset(hsk3_cards, hsk3_official):
+    assert len(hsk3_cards) == HSK3_EXPECTED_COUNT
+    assert [c.rank for c in hsk3_cards] == list(range(1, HSK3_EXPECTED_COUNT + 1))
+    assert Counter(c.word for c in hsk3_cards) == Counter(w.word for w in hsk3_official)
+    assert len({c.sentence for c in hsk3_cards}) == HSK3_EXPECTED_COUNT
+
+
+def test_hsk3_cards_contain_russian_and_target(hsk3_cards):
+    cyrillic = re.compile(r"[А-Яа-яЁё]")
+    for c in hsk3_cards:
+        assert cyrillic.search(c.translation_ru), (c.rank, c.word)
+        assert cyrillic.search(c.sentence_ru), (c.rank, c.word)
+        assert "\ufffd" not in c.translation_ru
+        assert c.word in c.sentence, (c.rank, c.word, c.sentence)
+
+
+def test_hsk3_grammar_notes_are_optional_but_nonempty_when_present(hsk3_cards):
+    cyrillic = re.compile(r"[А-Яа-яЁё]")
+    with_notes = [c for c in hsk3_cards if c.grammar_note_ru]
+    assert 0 < len(with_notes) < len(hsk3_cards)
+    assert any(not c.grammar_note_ru for c in hsk3_cards)
+    for c in with_notes:
+        assert cyrillic.search(c.grammar_note_ru), (c.rank, c.word)
+        assert c.grammar_example and c.grammar_example_pinyin and c.grammar_example_ru
+        assert cyrillic.search(c.grammar_example_ru), (c.rank, c.word)
+        assert c.grammar_example.replace("[[", "").replace("]]", "") != c.sentence
+        assert c.grammar_example.count("[[") == c.grammar_example.count("]]") >= 1
+        assert (
+            c.grammar_example_pinyin.count("[[")
+            == c.grammar_example_pinyin.count("]]")
+            == c.grammar_example.count("[[")
+        )
+        for value in (
+            c.grammar_note_ru,
+            c.grammar_example,
+            c.grammar_example_pinyin,
+            c.grammar_example_ru,
+        ):
+            assert "\ufffd" not in value
+            assert "\t" not in value and "\n" not in value
+    for c in hsk3_cards:
+        if not c.grammar_note_ru:
+            assert not (c.grammar_example or c.grammar_example_pinyin or c.grammar_example_ru)
+
+
+def test_hsk3_grammar_notes_cover_key_grammar_cards(hsk3_cards):
+    by_word = {c.word: c for c in hsk3_cards}
+    for word in ("把", "被", "比较", "如果", "除了", "一边", "不但", "刚才", "刚"):
+        assert by_word[word].grammar_note_ru, word
+    assert by_word["阿姨"].grammar_note_ru == ""
+    de_cards = [c for c in hsk3_cards if c.word == "得"]
+    assert [c.rank for c in de_cards] == [395, 398]
+    assert all(c.grammar_note_ru for c in de_cards)
+
+
+def test_hsk3_source_metadata_matches_official_table():
+    meta = json.loads((DATA_DIR / "hsk3_source_metadata.json").read_text(encoding="utf-8"))
+    assert meta["count"] == 500
+    assert meta["first_number"] == 501
+    assert meta["last_number"] == 1000
+    assert meta["edition"] == "2025-11"
+    assert meta["implementation_date"] == "2026-07-01"
+    assert meta["source_pages"] == "92-104"
+    assert len(meta["source_sha256"]) == 64
+    assert "chinesetest.cn" in meta["syllabus_page"]
+
+
+def test_hsk3_image_queries_cover_all_cards(hsk3_cards):
+    path = DATA_DIR / "hsk3_image_queries.tsv"
+    with path.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(rows) == HSK3_EXPECTED_COUNT
+    assert [(int(r["rank"]), r["word"]) for r in rows] == [
+        (c.rank, c.word) for c in hsk3_cards
+    ]
+    assert all(r["query"].strip() for r in rows)
+
+
+def test_hsk3_image_manifest_covers_all_cards(hsk3_cards):
+    manifest = json.loads((DATA_DIR / "hsk3_images.json").read_text(encoding="utf-8"))
+    assert len(manifest) == HSK3_EXPECTED_COUNT
+    assert sorted(int(k) for k in manifest) == list(range(1, 501))
+    for card in hsk3_cards:
+        entry = manifest[str(card.rank)]
+        expected_name = f"zhongwen_hsk3_{card.rank:04d}.png"
+        assert entry["word"] == card.word
+        assert entry["file"] == expected_name
+        assert entry["query"]
+        assert entry["title"]
+        image_path = DATA_DIR / "images" / expected_name
+        assert image_path.exists() and image_path.stat().st_size > 500
+
+
+def test_hsk3_validation_allows_earlier_words_and_catches_future_hsk3_word(tmp_path):
+    source = HSK3_CARDS_TSV
+    lines = source.read_text(encoding="utf-8").splitlines()
+    header, rows = lines[0], lines[1:]
+    cols = rows[0].split("\t")
+    assert cols[1] == "阿姨"
+    cols[4] = "冰箱，你好！"
+    cols[5] = "Bīngxiāng, nǐ hǎo!"
+    rows[0] = "\t".join(cols)
+    bad = tmp_path / "bad_hsk3.tsv"
+    bad.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    result = validate_hsk3(cards_path=bad)
+    assert any(
+        "not-yet-learned tokens" in e and "rank 001" in e and "冰箱" in e
+        for e in result["errors"]
+    )
+
+
+def test_hsk3_validation_handles_duplicate_senses(tmp_path):
+    source = HSK3_CARDS_TSV
+    lines = source.read_text(encoding="utf-8").splitlines()
+    header, rows = lines[0], lines[1:]
+    out = []
+    dropped = False
+    for row in rows:
+        if not dropped and "\t得\t" in row:
+            dropped = True
+            continue
+        out.append(row)
+    bad = tmp_path / "short_hsk3.tsv"
+    bad.write_text("\n".join([header, *out]) + "\n", encoding="utf-8")
+    result = validate_hsk3(cards_path=bad)
+    assert result["missing"] == ["得"]
+    assert any("expected 500" in e for e in result["errors"])
+    assert load_cards(HSK3_CARDS_TSV)
+    assert HSK3_OFFICIAL_TSV.exists()

@@ -13,8 +13,9 @@ Two-step API (https://irasutoya.euiyun.com):
 2.5 s between calls.  ``/api/items`` is not rate limited.
 
 Images are stored as ``data/images/zhongwen_NNNN.png`` for HSK 1 and
-``data/images/zhongwen_hsk2_NNNN.png`` for HSK 2 (NNNN = card rank) and
-recorded in ``data/images.json`` / ``data/hsk2_images.json`` together with the
+``data/images/zhongwen_hsk2_NNNN.png`` for HSK 2 (and ``zhongwen_hsk3_NNNN.png``
+for HSK 3; NNNN = card rank) and recorded in ``data/images.json`` /
+``data/hsk2_images.json`` / ``data/hsk3_images.json`` together with the
 query that found them and the matched illustration title, so every picture can
 be audited.
 """
@@ -43,10 +44,13 @@ QUERIES_TSV = ROOT / "data" / "image_queries.tsv"
 IMAGES_JSON = ROOT / "data" / "images.json"
 HSK2_QUERIES_TSV = ROOT / "data" / "hsk2_image_queries.tsv"
 HSK2_IMAGES_JSON = ROOT / "data" / "hsk2_images.json"
+HSK3_QUERIES_TSV = ROOT / "data" / "hsk3_image_queries.tsv"
+HSK3_IMAGES_JSON = ROOT / "data" / "hsk3_images.json"
 IMAGES_DIR = ROOT / "data" / "images"
 
 IMAGE_PREFIX = "zhongwen_"
 HSK2_IMAGE_PREFIX = "zhongwen_hsk2_"
+HSK3_IMAGE_PREFIX = "zhongwen_hsk3_"
 
 INTERVAL = 2.5  # seconds between /api/semantic calls
 THRESHOLD = 0.55  # minimum title score, same as the Korean deck
