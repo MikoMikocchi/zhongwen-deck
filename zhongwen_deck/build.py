@@ -15,6 +15,7 @@ The layout is deliberately minimal:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 from dataclasses import dataclass
@@ -467,6 +468,34 @@ class _DeckConfig:
     allow_official_duplicates: bool = False
 
 
+def _collect_image_paths(manifests: tuple[Path, ...], images_dir: Path) -> set[Path]:
+    """Return the existing image files referenced by the given manifests."""
+    images_dir = Path(images_dir)
+    paths: set[Path] = set()
+    for manifest in manifests:
+        for entry in images.load_manifest(manifest).values():
+            if entry.get("file"):
+                path = images_dir / entry["file"]
+                if path.exists():
+                    paths.add(path)
+    return paths
+
+
+def _dedupe_images(paths: set[Path]) -> dict[Path, Path]:
+    """Map each image file to the first same-content file by filename.
+
+    Identical illustrations are stored once in the package under one media
+    name, so duplicate bytes are not shipped several times.
+    """
+    canonical_by_hash: dict[str, Path] = {}
+    mapping: dict[Path, Path] = {}
+    for path in sorted(paths, key=lambda p: p.name):
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        canonical = canonical_by_hash.setdefault(digest, path)
+        mapping[path] = canonical
+    return mapping
+
+
 def _prepare_level(
     config: _DeckConfig,
     run_validation: bool,
@@ -474,6 +503,7 @@ def _prepare_level(
     audio_dir: Path,
     images_enabled: bool,
     images_dir: Path,
+    image_map: dict[Path, Path] | None = None,
 ) -> tuple[genanki.Model, genanki.Deck, int, set[Path], set[Path]]:
     """Validate one level and return its model, subdeck, card count and media."""
     cards_path = Path(config.cards_path)
@@ -518,8 +548,9 @@ def _prepare_level(
         for rank, entry in images.load_manifest(config.images_manifest).items():
             path = images_dir / entry.get("file", "")
             if entry.get("file") and path.exists():
-                image_names[rank] = path.name
-                image_files.add(path)
+                canonical = image_map.get(path, path) if image_map is not None else path
+                image_names[rank] = canonical.name
+                image_files.add(canonical)
 
     model = _create_model(config.model_id, config.model_name)
     subdeck = genanki.Deck(
@@ -548,6 +579,11 @@ def _prepare_level(
 def _build(config: _DeckConfig, run_validation: bool, audio: bool, audio_dir: Path,
            images_enabled: bool, images_dir: Path) -> BuildResult:
     output_path = Path(config.output_path)
+    image_map = None
+    if images_enabled:
+        image_map = _dedupe_images(
+            _collect_image_paths((config.images_manifest,), images_dir)
+        )
     _model, subdeck, card_count, audio_files, image_files = _prepare_level(
         config,
         run_validation=run_validation,
@@ -555,6 +591,7 @@ def _build(config: _DeckConfig, run_validation: bool, audio: bool, audio_dir: Pa
         audio_dir=audio_dir,
         images_enabled=images_enabled,
         images_dir=images_dir,
+        image_map=image_map,
     )
     parent = genanki.Deck(config.parent_deck_id, config.deck_name)
 
@@ -767,6 +804,13 @@ def build_combined_deck(
     audio_files: set[Path] = set()
     image_files: set[Path] = set()
     total_notes = 0
+    image_map = None
+    if images_enabled:
+        image_map = _dedupe_images(
+            _collect_image_paths(
+                tuple(config.images_manifest for config in configs), images_dir
+            )
+        )
 
     for config in configs:
         model, subdeck, card_count, level_audio, level_images = _prepare_level(
@@ -776,6 +820,7 @@ def build_combined_deck(
             audio_dir=audio_dir,
             images_enabled=images_enabled,
             images_dir=images_dir,
+            image_map=image_map,
         )
         model_ids.append(config.model_id)
         subdeck_ids.append(config.subdeck_id)
