@@ -1,4 +1,8 @@
-"""Validate data/cards.tsv: source match, strict N+1 closure, highlighting, duplicates.
+"""Validate the deck TSV: source match, strict N+1 closure, highlighting, duplicates.
+
+Usage:
+    python scripts/validate_deck.py                # HSK 1 (default)
+    python scripts/validate_deck.py --level hsk2
 
 Exit code 0 = valid, 1 = problems found.
 """
@@ -13,22 +17,42 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from zhongwen_deck.core import CARDS_TSV, OFFICIAL_TSV  # noqa: E402
-from zhongwen_deck.validation import validate  # noqa: E402
+from zhongwen_deck.core import (  # noqa: E402
+    CARDS_TSV,
+    HSK2_CARDS_TSV,
+    HSK2_OFFICIAL_TSV,
+    OFFICIAL_TSV,
+)
+from zhongwen_deck.validation import validate, validate_hsk2  # noqa: E402
 
 
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cards", type=Path, default=CARDS_TSV)
-    parser.add_argument("--official", type=Path, default=OFFICIAL_TSV)
-    parser.add_argument("--draft", action="store_true", help="Allow fewer than 300 cards (authoring mode)")
+    parser.add_argument("--level", choices=("hsk1", "hsk2"), default="hsk1")
+    parser.add_argument("--cards", type=Path, default=None, help="Defaults to the selected level's TSV")
+    parser.add_argument("--official", type=Path, default=None, help="Defaults to the selected level's TSV")
+    parser.add_argument("--draft", action="store_true", help="Allow fewer cards (authoring mode)")
     parser.add_argument("--verbose", "-v", action="store_true", help="Print all errors, not just the first 40")
     args = parser.parse_args()
 
-    result = validate(args.cards, args.official, draft=args.draft)
-    print(f"Official HSK 1 words: {result['official_count']}")
+    if args.level == "hsk2":
+        result = validate_hsk2(
+            args.cards or HSK2_CARDS_TSV,
+            args.official or HSK2_OFFICIAL_TSV,
+            draft=args.draft,
+        )
+        label = "HSK 2"
+    else:
+        result = validate(
+            args.cards or CARDS_TSV,
+            args.official or OFFICIAL_TSV,
+            draft=args.draft,
+        )
+        label = "HSK 1"
+
+    print(f"Official {label} words: {result['official_count']}")
     print(f"Cards in deck:        {result['card_count']}")
     if result["missing"]:
         print(f"Missing words ({len(result['missing'])}): {', '.join(result['missing'])}")

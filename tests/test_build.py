@@ -11,7 +11,14 @@ import pytest
 
 from zhongwen_deck import build as build_mod
 from zhongwen_deck import tts as tts_mod
-from zhongwen_deck.core import analyze_sentence, load_cards, load_official, strip_non_hanzi
+from zhongwen_deck.core import (
+    HSK2_CARDS_TSV,
+    HSK2_OFFICIAL_TSV,
+    analyze_sentence,
+    load_cards,
+    load_official,
+    strip_non_hanzi,
+)
 
 
 @pytest.fixture(scope="module")
@@ -140,6 +147,12 @@ def test_back_template_has_all_required_elements_and_hides_helpers(built_package
         assert "{{" + hidden + "}}" not in afmt
     assert afmt.index("{{Pinyin}}") < afmt.index("{{Translation}}") < afmt.index("{{SentenceHTML}}")
     assert afmt.index("{{SentenceHTML}}") < afmt.index("{{SentencePinyin}}") < afmt.index("{{SentenceTranslation}}")
+    # Grammar notes are an optional block between the sentence and audio.
+    grammar_block = "{{#GrammarNote}}<div class=\"grammar-note\">"
+    assert grammar_block in afmt
+    assert "{{GrammarNote}}" in afmt and "{{/GrammarNote}}" in afmt
+    assert afmt.index("{{SentenceTranslation}}") < afmt.index("{{#GrammarNote}}")
+    assert afmt.index("{{/GrammarNote}}") < afmt.index("{{AudioWord}} {{AudioSentence}}")
     # On the back: word sound, then sentence sound (Anki plays them in order).
     assert "tts_silence" not in afmt
     assert afmt.index("{{AudioWord}} {{AudioSentence}}") > afmt.index(
@@ -176,8 +189,8 @@ def test_every_note_contains_highlighted_sentence_and_translations(built_package
     for idx, (card, note) in enumerate(zip(cards, pkg["notes"])):
         allowed.add(card.word)
         fields = note["flds"].split("\x1f")
-        assert len(fields) == len(build_mod.FIELD_NAMES) == 11
-        hanzi, pinyin, translation, sentence_html, sentence_pinyin, sentence_ru, sentence_plain, rank, audio_word, audio_sentence, image = fields
+        assert len(fields) == len(build_mod.FIELD_NAMES) == 12
+        hanzi, pinyin, translation, sentence_html, sentence_pinyin, sentence_ru, sentence_plain, rank, audio_word, audio_sentence, image, grammar_note = fields
         assert hanzi == card.word
         assert pinyin == card.pinyin
         assert translation == card.translation_ru
@@ -190,6 +203,7 @@ def test_every_note_contains_highlighted_sentence_and_translations(built_package
             f"[sound:{tts_mod.audio_filename(card.sentence, tts_mod.VOICE, tts_mod.SENTENCE_RATE)}]"
         )
         assert image == f'<img class="card-image" src="zhongwen_{card.rank:04d}.png">'
+        assert grammar_note == card.grammar_note_ru
         info = analyze_sentence(card.sentence, card.word, allowed, vocab)
         assert info["unknown"] == []
         hl_texts = re.findall(r'<span class="hl">(.*?)</span>', sentence_html)
@@ -299,4 +313,250 @@ def test_build_refuses_invalid_cards(tmp_path):
     out = tmp_path / "should_not_exist.apkg"
     with pytest.raises(ValueError, match="validation failed"):
         build_mod.build_deck(cards_path=bad_cards, output_path=out)
+    assert not out.exists()
+
+
+# --- HSK 2 ------------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def built_hsk2_package(tmp_path_factory):
+    out = tmp_path_factory.mktemp("dist_hsk2") / "deck.apkg"
+    audio_dir = tmp_path_factory.mktemp("audio_hsk2")
+
+    def fake_generate_audio(jobs, audio_dir=audio_dir, voice=tts_mod.VOICE):
+        audio_dir = Path(audio_dir)
+        audio_dir.mkdir(parents=True, exist_ok=True)
+        result = {}
+        for text, rate in dict.fromkeys(jobs):
+            path = audio_dir / tts_mod.audio_filename(text, voice, rate)
+            path.write_bytes(b"MP3" + text.encode("utf-8"))
+            result[(text, rate)] = path
+        return result
+
+    with mock.patch.object(tts_mod, "generate_audio", side_effect=fake_generate_audio):
+        result = build_mod.build_hsk2_deck(output_path=out, audio_dir=audio_dir)
+    return result, out
+
+
+def expected_hsk2_audio_count():
+    cards = load_cards(HSK2_CARDS_TSV)
+    keys = {(c.word, tts_mod.WORD_RATE) for c in cards} | {
+        (c.sentence, tts_mod.SENTENCE_RATE) for c in cards
+    }
+    return len(keys)
+
+
+def test_hsk2_build_result_and_ids(built_hsk2_package):
+    result, out = built_hsk2_package
+    assert out.exists() and out.stat().st_size > 0
+    assert result.note_count == 200 and result.card_count == 200
+    assert result.deck_name == "中文"
+    assert result.subdeck_name == "中文::HSK2 词汇"
+    assert result.parent_deck_id == build_mod.PARENT_DECK_ID
+    assert result.subdeck_id == build_mod.HSK2_SUBDECK_ID
+    assert result.model_id == build_mod.HSK2_MODEL_ID
+    assert result.subdeck_id not in (build_mod.SUBDECK_ID, build_mod.MODEL_ID)
+    assert result.model_id not in (build_mod.SUBDECK_ID, build_mod.MODEL_ID)
+    audio_count = expected_hsk2_audio_count()
+    assert result.audio_file_count == audio_count
+    assert result.image_file_count == 200
+    pkg = read_apkg(out)
+    assert {"collection.anki2", "media"} <= set(pkg["entries"])
+    assert len(pkg["media"]) == audio_count + 200
+    assert len(pkg["entries"]) == 2 + audio_count + 200
+
+
+def test_hsk2_deck_hierarchy_and_tags(built_hsk2_package):
+    _, out = built_hsk2_package
+    pkg = read_apkg(out)
+    names = {d["name"] for d in pkg["decks"].values()}
+    assert {"中文", "中文::HSK2 词汇"} <= names
+    subdeck_id = str(build_mod.HSK2_SUBDECK_ID)
+    assert str(pkg["decks"][subdeck_id]["name"]) == "中文::HSK2 词汇"
+    assert all(str(c["did"]) == subdeck_id for c in pkg["cards"])
+    assert len(pkg["notes"]) == 200 and len(pkg["cards"]) == 200
+    assert [c["due"] for c in pkg["cards"]] == list(range(1, 201))
+    assert len({n["guid"] for n in pkg["notes"]}) == 200
+    assert all(n["tags"].split() == ["HSK2", "HSK3.0"] for n in pkg["notes"])
+
+
+def test_hsk2_model_matches_hsk1_layout_but_has_own_identity(built_hsk2_package):
+    _, out = built_hsk2_package
+    pkg = read_apkg(out)
+    assert len(pkg["models"]) == 1
+    model = next(iter(pkg["models"].values()))
+    assert str(model["id"]) == str(build_mod.HSK2_MODEL_ID)
+    assert model["name"] == build_mod.HSK2_MODEL_NAME
+    assert [f["name"] for f in model["flds"]] == list(build_mod.FIELD_NAMES)
+    assert model["sortf"] == build_mod.FIELD_NAMES.index("Rank")
+    template = model["tmpls"][0]
+    assert template["qfmt"] == "{{Hanzi}}"
+    assert "{{Image}}" in template["afmt"]
+    assert model["css"] == build_mod.CSS
+
+
+def test_hsk2_notes_fields_highlights_and_duplicate_senses(built_hsk2_package):
+    _, out = built_hsk2_package
+    pkg = read_apkg(out)
+    cards = load_cards(HSK2_CARDS_TSV)
+    vocab = {w.word for w in load_official()} | {
+        w.word for w in load_official(HSK2_OFFICIAL_TSV)
+    }
+    allowed = {w.word for w in load_official()}
+    assert len(pkg["notes"]) == len(cards) == 200
+    for card, note in zip(cards, pkg["notes"]):
+        allowed.add(card.word)
+        fields = note["flds"].split("\x1f")
+        assert len(fields) == 12
+        hanzi, pinyin, translation, sentence_html, sentence_pinyin, sentence_ru, sentence_plain, rank, audio_word, audio_sentence, image, grammar_note = fields
+        assert hanzi == card.word
+        assert pinyin == card.pinyin
+        assert translation == card.translation_ru
+        assert sentence_pinyin == card.sentence_pinyin
+        assert sentence_ru == card.sentence_ru
+        assert sentence_plain == card.sentence
+        assert rank == f"{card.rank:03d}"
+        assert audio_word == f"[sound:{tts_mod.audio_filename(card.word, tts_mod.VOICE, tts_mod.WORD_RATE)}]"
+        assert audio_sentence == (
+            f"[sound:{tts_mod.audio_filename(card.sentence, tts_mod.VOICE, tts_mod.SENTENCE_RATE)}]"
+        )
+        assert image == f'<img class="card-image" src="zhongwen_hsk2_{card.rank:04d}.png">'
+        assert grammar_note == card.grammar_note_ru
+        info = analyze_sentence(card.sentence, card.word, allowed, vocab)
+        assert info["unknown"] == []
+        hl_texts = re.findall(r'<span class="hl">(.*?)</span>', sentence_html)
+        expected_hl = "面" if card.word == "面" else card.word
+        assert set(hl_texts) == {expected_hl}, (card.rank, sentence_html)
+        assert re.sub(r"<[^>]+>", "", sentence_html) == card.sentence
+
+    # Both senses of the official homographs are present as separate cards.
+    by_word = {}
+    for card in cards:
+        by_word.setdefault(card.word, []).append(card)
+    assert [c.rank for c in by_word["花"]] == [187, 188]
+    assert [c.rank for c in by_word["过"]] == [68, 141]
+    mian = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "面")
+    assert mian["flds"].split("\x1f")[3] == '杯子在桌子上<span class="hl">面</span>。'
+
+
+def test_hsk2_image_and_audio_media(built_hsk2_package):
+    result, out = built_hsk2_package
+    with zipfile.ZipFile(out) as zf:
+        pkg_media = json.loads(zf.read("media").decode("utf-8"))
+        names = set(pkg_media.values())
+        assert len(names) == result.audio_file_count + 200
+        for zip_name in pkg_media:
+            assert len(zf.read(zip_name)) > 0
+    images = {n for n in names if n.endswith(".png")}
+    audio = names - images
+    assert images == {f"zhongwen_hsk2_{i:04d}.png" for i in range(1, 201)}
+    assert all(re.fullmatch(r"tts_[0-9a-f]{16}\.mp3", n) for n in audio)
+
+
+@pytest.fixture(scope="module")
+def built_combined_package(tmp_path_factory):
+    out = tmp_path_factory.mktemp("dist_combined") / "zhongwen.apkg"
+    audio_dir = tmp_path_factory.mktemp("audio_combined")
+
+    def fake_generate_audio(jobs, audio_dir=audio_dir, voice=tts_mod.VOICE):
+        audio_dir = Path(audio_dir)
+        audio_dir.mkdir(parents=True, exist_ok=True)
+        result = {}
+        for text, rate in dict.fromkeys(jobs):
+            path = audio_dir / tts_mod.audio_filename(text, voice, rate)
+            path.write_bytes(b"MP3" + text.encode("utf-8"))
+            result[(text, rate)] = path
+        return result
+
+    with mock.patch.object(tts_mod, "generate_audio", side_effect=fake_generate_audio):
+        result = build_mod.build_combined_deck(output_path=out, audio_dir=audio_dir)
+    return result, out
+
+
+def test_combined_package_contains_parent_and_both_subdecks(built_combined_package):
+    result, out = built_combined_package
+    assert out.exists() and out.stat().st_size > 0
+    assert result.deck_name == "中文"
+    assert result.subdeck_names == ("中文::HSK1 词汇", "中文::HSK2 词汇")
+    assert result.subdeck_ids == (build_mod.SUBDECK_ID, build_mod.HSK2_SUBDECK_ID)
+    assert result.model_ids == (build_mod.MODEL_ID, build_mod.HSK2_MODEL_ID)
+    assert result.parent_deck_id == build_mod.PARENT_DECK_ID
+    assert result.note_count == 500 and result.card_count == 500
+    assert result.image_file_count == 500
+
+    pkg = read_apkg(out)
+    decks = pkg["decks"]
+    names = {d["name"] for d in decks.values()}
+    assert {"中文", "中文::HSK1 词汇", "中文::HSK2 词汇"} <= names
+    # The parent exists once and both subdecks are nested under it by name.
+    parent_ids = [d["id"] for d in decks.values() if d["name"] == "中文"]
+    assert len(parent_ids) == 1
+    assert parent_ids[0] == build_mod.PARENT_DECK_ID
+    assert decks[str(build_mod.SUBDECK_ID)]["name"] == "中文::HSK1 词汇"
+    assert decks[str(build_mod.HSK2_SUBDECK_ID)]["name"] == "中文::HSK2 词汇"
+
+    assert len(pkg["notes"]) == 500 and len(pkg["cards"]) == 500
+    assert len({n["guid"] for n in pkg["notes"]}) == 500
+    assert len(pkg["models"]) == 2
+    assert set(pkg["models"]) == {
+        str(build_mod.MODEL_ID),
+        str(build_mod.HSK2_MODEL_ID),
+    }
+
+    did_counts = {}
+    for card in pkg["cards"]:
+        did_counts[str(card["did"])] = did_counts.get(str(card["did"]), 0) + 1
+    assert did_counts == {
+        str(build_mod.SUBDECK_ID): 300,
+        str(build_mod.HSK2_SUBDECK_ID): 200,
+    }
+
+    mid_counts = {}
+    for note in pkg["notes"]:
+        mid_counts[str(note["mid"])] = mid_counts.get(str(note["mid"]), 0) + 1
+    assert mid_counts == {
+        str(build_mod.MODEL_ID): 300,
+        str(build_mod.HSK2_MODEL_ID): 200,
+    }
+
+
+def test_combined_package_media_is_shared_and_deduplicated(built_combined_package):
+    result, out = built_combined_package
+    cards1 = load_cards()
+    cards2 = load_cards(HSK2_CARDS_TSV)
+    audio_names = {
+        tts_mod.audio_filename(text, tts_mod.VOICE, rate)
+        for cards in (cards1, cards2)
+        for text, rate in (
+            [(c.word, tts_mod.WORD_RATE) for c in cards]
+            + [(c.sentence, tts_mod.SENTENCE_RATE) for c in cards]
+        )
+    }
+    assert result.audio_file_count == len(audio_names)
+    with zipfile.ZipFile(out) as zf:
+        pkg_media = json.loads(zf.read("media").decode("utf-8"))
+        names = set(pkg_media.values())
+        assert len(names) == len(audio_names) + 500
+        for zip_name in pkg_media:
+            assert len(zf.read(zip_name)) > 0
+    images = {n for n in names if n.endswith(".png")}
+    assert images == (
+        {f"zhongwen_{i:04d}.png" for i in range(1, 301)}
+        | {f"zhongwen_hsk2_{i:04d}.png" for i in range(1, 201)}
+    )
+    assert {n for n in names if n.endswith(".mp3")} == audio_names
+
+
+def test_hsk2_build_refuses_invalid_cards(tmp_path):
+    lines = HSK2_CARDS_TSV.read_text(encoding="utf-8").splitlines()
+    header, rows = lines[0], lines[1:]
+    rows[0] = rows[0].replace("今天天气真好", "篮球真好").replace(
+        "Jīntiān tiānqì zhēn hǎo", "Lánqiú zhēn hǎo"
+    )
+    bad = tmp_path / "bad_hsk2.tsv"
+    bad.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    out = tmp_path / "should_not_exist_hsk2.apkg"
+    with pytest.raises(ValueError, match="validation failed"):
+        build_mod.build_hsk2_deck(cards_path=bad, output_path=out, audio=False)
     assert not out.exists()

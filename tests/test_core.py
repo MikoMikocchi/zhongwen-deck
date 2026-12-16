@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from zhongwen_deck.core import (
+    HSK2_OFFICIAL_TSV,
     analyze_sentence,
     highlight_sentence,
     load_official,
@@ -81,4 +82,15 @@ def test_later_pronoun_card_highlights_whole_word():
 def test_highlight_escapes_html_and_keeps_punctuation():
     html = highlight_sentence("A<B & 书。", [(6, 7)])
     assert html == "A&lt;B &amp; <span class=\"hl\">书</span>。"
+
+
+def test_suffix_mian_card_highlights_only_suffix():
+    vocab = {w.word for w in load_official()} | {w.word for w in load_official(HSK2_OFFICIAL_TSV)}
+    allowed = set(vocab) - {"上面", "下面", "前面", "后面", "里面", "外面"}
+    info = analyze_sentence("杯子在桌子上面。", "面", allowed, vocab)
+    assert info["unknown"] == []
+    assert info["tokens"] == ["杯子", "在", "桌子", "上面"]
+    assert info["target_spans"] == [(6, 7)]
+    html = highlight_sentence("杯子在桌子上面。", info["target_spans"])
+    assert html == '杯子在桌子上<span class="hl">面</span>。'
 

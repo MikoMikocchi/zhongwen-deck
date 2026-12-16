@@ -1,0 +1,201 @@
+rank	word	query	fallbacks
+1	啊	Surprised person	surprised; person saying hello
+2	高	Tall man	tall; height measurement
+3	个子	Tall boy	height; tall man
+4	长	Long hair	long scarf; measuring length
+5	条	necktie	belt; tie
+6	裤子	Pants	trousers; jeans
+7	白色	White cat	white; white color
+8	黑色	Black cat	black; black color
+9	红色	Red apple	red; red color
+10	绿色	Green leaf	green; green color
+11	颜色	Color palette	paint colors; crayons
+12	咖啡	Coffee cup	coffee; cafe
+13	奶茶	Bubble tea	milk tea; tapioca drink
+14	红茶	Black tea	tea cup; tea bag
+15	绿茶	Green tea	tea cup; tea
+16	肉	Meat	raw meat; steak
+17	鱼	Fish	fish dish; aquarium fish
+18	鸟	Bird	small bird; birdcage
+19	晴	Sunny weather	sun; weather icons
+20	阴	Cloudy weather	cloudy sky; weather icons
+21	面	Cup on table	above and below; top
+22	上面	Cat on chair	cat on table; top
+23	下面	Dog under table	under table; below
+24	前面	Man running front view	Front view; Walking ahead
+25	后面	Woman rear view	woman rear view (pose); behind
+26	里面	Cat in box	inside box; cat in room
+27	外面	Outdoor party gathering	person walking outside; outside
+28	走	Boy walking	walking; man running
+29	往	Direction arrow	various arrows; map pin
+30	左	Pointing left	Left arrow; Hand pointing left
+31	右	Pointing right	Right arrow; Hand pointing right
+32	左边	Supermarket	Pointing left; left side
+33	右边	Hospital building	Pointing right; right side
+34	旁边	Dog beside chair	dog; low chair
+35	路	Road	street; crossroad
+36	路上	Cars on road	traffic jam; road
+37	车站	Bus stop	train station; bus
+38	地铁	Subway train	train; train station
+39	公交车	Bus	city bus; school bus
+40	打车	Taxi	person hailing taxi; taxi
+41	机场	Airport	airplane after landing; airplane
+42	机票	Airplane ticket	ticket; boarding pass
+43	票	Ticket	movie ticket; ticket gate
+44	门票	Ticket	entrance ticket; movie theater ticket
+45	酒店	Hotel building	hotel; office building
+46	床	Bed	sleeping in bed; person sleeping
+47	舒服	Person resting	relaxing; sleeping
+48	累	Tired man	tired; exhausted businessman
+49	身体	Human body	healthy body; person exercising
+50	药	Medicine	pills; medicine bottle
+51	药店	Pharmacy	drugstore; medicine
+52	洗手间	Restroom	toilet; washroom sign
+53	帮忙	Person helping someone from cliff	Helping hand; Helping people
+54	帮	Helping	helping hand; woman helping
+55	打开	Open book	opening door; open box
+56	门	Door	opening door; front door
+57	门口	Entrance	doorway; front door
+58	进	Entering door	Male office worker entering door; Open door
+59	进来	Please come in	Man entering; Entering room
+60	进去	Entering	person entering door; door
+61	出来	Exiting door	Male office worker exiting door; Person coming out
+62	出去	Person leaving	Young person leaving; Going out
+63	回来	Girl coming home	going home; returning home
+64	回去	Going home	walking home; coming home
+65	过来	Come here	waving hand; beckoning hand
+66	过去	Car passing	car; running
+67	过年	New Year	Chinese New Year; New Year decoration
+68	过	Traveling China	panda family; airplane
+69	教室	Classroom	elementary school class; students in class
+70	出	Exiting door	Exit; Leaving classroom
+71	班	Students in class	classroom; group of students
+72	本子	Notebook	notebook and pen; memo pad
+73	笔	Pencil and pen	pen; pencil
+74	书包	Backpack	school backpack; schoolbag
+75	意思	Question mark	thinking; dictionary
+76	有意思	Man reading book	reading book; happy student
+77	没意思	Bored person	bored; yawning
+78	词	Dictionary	vocabulary book; word card
+79	题	Test paper	exam; math problem
+80	懂	Light bulb	student understanding; thumbs up
+81	记得	Man thinking	memory; thinking male office worker
+82	忘	Forgetful person	confused man; empty head
+83	错	Cross mark	question mark; wrong answer
+84	不错	Thumbs up	ok; good
+85	教	Teacher teaching	teacher; classroom
+86	开始	Starting pistol	start; running
+87	开学	School gate	school building; students going to school
+88	考试	Exam	test paper; student writing on paper
+89	考	Student taking exam	test paper; studying
+90	画	Girl drawing	Drawing picture; Children drawing
+91	姓	Name card	business card; name tag
+92	姓名	Name tag	business card; writing name
+93	名	Students	students talking; group of students
+94	介绍	Self-introduction (man)	handshake; business card
+95	告诉	Two women talking	Women talking at cafe; Woman whispering
+96	等	Waiting person	person waiting at bus stop; clock
+97	跳舞	Dancing	woman dancing; dance group
+98	游泳	Swimming	person swimming; pool
+99	游	Fish swimming	goldfish; fish
+100	跑步	Running	man running; running woman
+101	跑	Boy running	child running; running
+102	打	Punching	boxing; fighting
+103	篮球	Basketball	playing basketball; basketball hoop
+104	球	Ball	soccer ball; baseball
+105	踢	Kicking ball	soccer; boy playing soccer
+106	足球	Soccer	soccer ball; playing soccer
+107	运动	Exercising	running; sports
+108	站	Bus stop	train station; station
+109	商场	Shopping mall	department store; shopping woman
+110	饭馆	Restaurant	Chinese restaurant; chef cooking
+111	手表	Wristwatch	various wristwatches; watch
+112	头	Man head	Head; Human head
+113	疼	Headache	person with fever; pain
+114	手	Hand	holding hands; hands
+115	眼睛	Eyes	eye; face
+116	洗	Washing hands	wash hands; sink
+117	快乐	Happy family	happy; smiling woman
+118	坏	Broken smartphone	broken; damaged phone
+119	慢	Turtle	slow; snail
+120	快	Running fast	fast runner; cheetah
+121	远	Far away mountain	long road; map pin
+122	离	Map distance	map pin; road
+123	近	Nearby house	map pin; house
+124	旅游	Traveling	tourist; airplane
+125	出国	Airplane	passport; airport
+126	出门	Person leaving	Young person leaving; Leaving home
+127	飞	Flying airplane	airplane; bird flying
+128	每	Calendar	every day; wall calendar
+129	经常	Man commuting	walking; daily routine
+130	有时	Person thinking	clock; thinking person
+131	已经	Person arriving home	clock; check mark
+132	快要	Rain and umbrella	rain cloud; weather icons
+133	一会儿	Waiting person	clock; resting person
+134	一起	Friends	friends walking; group of friends
+135	最	Winner	thumbs up; crown
+136	周	Weekly calendar	calendar; blank calendar
+137	时	Clock	clock with hands; alarm clock
+138	事情	To-do list	busy person; schedule
+139	笑	Laughing woman	smiling face; happy person
+140	生日	Birthday cake	birthday party; birthday
+141	过	Birthday party	birthday cake; celebration
+142	送	Giving gift	woman giving gift; present
+143	位	Businessman	man handing business card; man in suit
+144	爷爷	Grandfather	Cute grandfather; Elderly man
+145	奶奶	Grandmother	Cute grandmother; Elderly woman
+146	妻子	Married couple	wife; couple holding hands
+147	丈夫	Husband	married couple; man
+148	男孩儿	Boy with balloon	Boy; Little boy
+149	女孩儿	Girl	little girl; girl with balloon
+150	小孩儿	Children playing	Children playing cards; Child
+151	小时候	Child playing	boy playing; children
+152	自己	Self-introduction (man)	person pointing at self; mirror
+153	爱好	Woman reading book	hobby; camera
+154	高中	High school student	high school; students in uniform
+155	可能	Thinking	question mark; weather forecast
+156	希望	Wishing star	looking at sky; praying
+157	准备	Studying	packing bag; student writing
+158	完	Check mark	completed text; finished meal
+159	得	Running fast	boy running; thumbs up
+160	地	Happy woman	smiling woman; dancing
+161	着	Open door	open book; open window
+162	正	Clock	watching TV; man watching TV
+163	比	Comparison	balance scale; comparing
+164	还是	Choice	thinking woman; question mark
+165	但	Confused person	thinking man; cross mark
+166	但是	Thinking man	confused; but
+167	因为	Rain and umbrella	rain; umbrella
+168	所以	Studying	exam; book
+169	虽然	Cheap price tag	restaurant; delicious food
+170	就	Alarm clock	boy waking up; waking up
+171	别	Prohibition sign	prohibition marks variety; no
+172	不好意思	Apologizing	apology man; bowing man
+173	让	Mother scolding	mother; woman pointing
+174	跟	Couple walking	Couple dating; Walking together
+175	从	Walking from home	boy walking to school; road
+176	从小	Child reading	children reading; boy studying
+177	次	Counting on fingers	three fingers; woman counting
+178	间	Classroom	rooms; school building
+179	楼	Apartment building	building; stairs
+180	上来	Climbing stairs	stairs; person going upstairs
+181	上去	Going up stairs	Man struggling up stairs; Climbing up stairs
+182	下来	Going down stairs	Going down stairs (man); Descending stairs
+183	下去	Going downstairs	stairs; person descending
+184	起来	Waking up	hot sun; boy waking up
+185	拿	Carrying book	Scientist carrying books; Holding book
+186	包	Handbag	bag; backpack
+187	花	Woman shopping	money; wallet
+188	花	Flower	flowers; flower bouquet
+189	这么	Surprised woman	cold woman; winter
+190	那么	Cold woman	woman feeling cold; winter
+191	这样	OK sign	thumbs up; check mark
+192	那样	Woman pointing	pointing hand; prohibition
+193	为什么	Question mark	thinking woman; man wearing question mark hat
+194	点	Ordering food	restaurant menu; waiter
+195	动	Dancing	moving box; exercise
+196	上网	Dog using computer	smartphone; laptop
+197	网上	Online shopping	woman shopping; computer
+198	外国	World map	world travel; airplane
+199	万	Envelope with money	money; banknotes
+200	走路	Walking	boy walking; person walking

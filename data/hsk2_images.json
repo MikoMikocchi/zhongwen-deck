@@ -1,0 +1,1402 @@
+{
+  "1": {
+    "word": "啊",
+    "query": "Surprised person",
+    "file": "zhongwen_hsk2_0001.png",
+    "title": "Surprised person (stick figures)",
+    "title_ja": "驚いている人のイラスト（棒人間）"
+  },
+  "2": {
+    "word": "高",
+    "query": "height measurement",
+    "file": "zhongwen_hsk2_0002.png",
+    "title": "Height measurement",
+    "title_ja": "身長測定のイラスト（健康診断）"
+  },
+  "3": {
+    "word": "个子",
+    "query": "height",
+    "file": "zhongwen_hsk2_0003.png",
+    "title": "Acorn height comparison",
+    "title_ja": "どんぐりの背比べのイラスト"
+  },
+  "4": {
+    "word": "长",
+    "query": "Long hair",
+    "file": "zhongwen_hsk2_0004.png",
+    "title": "Man with long hair",
+    "title_ja": "ロングヘアーの男性のイラスト"
+  },
+  "5": {
+    "word": "条",
+    "query": "necktie",
+    "file": "zhongwen_hsk2_0005.png",
+    "title": "Necktie pin",
+    "title_ja": "ネクタイピンのイラスト"
+  },
+  "6": {
+    "word": "裤子",
+    "query": "Pants",
+    "file": "zhongwen_hsk2_0006.png",
+    "title": "Chino pants",
+    "title_ja": "チノ・パンツのイラスト"
+  },
+  "7": {
+    "word": "白色",
+    "query": "White cat",
+    "file": "zhongwen_hsk2_0007.png",
+    "title": "White cat character",
+    "title_ja": "白い猫のキャラクター"
+  },
+  "8": {
+    "word": "黑色",
+    "query": "Black cat",
+    "file": "zhongwen_hsk2_0008.png",
+    "title": "Odd-eyed black cat",
+    "title_ja": "オッドアイの黒猫のイラスト"
+  },
+  "9": {
+    "word": "红色",
+    "query": "Red apple",
+    "file": "zhongwen_hsk2_0009.png",
+    "title": "Apple",
+    "title_ja": "リンゴのイラスト"
+  },
+  "10": {
+    "word": "绿色",
+    "query": "Green leaf",
+    "file": "zhongwen_hsk2_0010.png",
+    "title": "Grape leaf",
+    "title_ja": "葡萄の葉のイラスト"
+  },
+  "11": {
+    "word": "颜色",
+    "query": "paint colors",
+    "file": "zhongwen_hsk2_0011.png",
+    "title": "Paint Can",
+    "title_ja": "ペンキの入った缶のイラスト"
+  },
+  "12": {
+    "word": "咖啡",
+    "query": "Coffee cup",
+    "file": "zhongwen_hsk2_0012.png",
+    "title": "Coffee maker and cup",
+    "title_ja": "コーヒーメーカーとコーヒーカップのイラスト"
+  },
+  "13": {
+    "word": "奶茶",
+    "query": "Bubble tea",
+    "file": "zhongwen_hsk2_0013.png",
+    "title": "Blue tea",
+    "title_ja": "青い紅茶のイラスト"
+  },
+  "14": {
+    "word": "红茶",
+    "query": "Black tea",
+    "file": "zhongwen_hsk2_0014.png",
+    "title": "Straight black tea",
+    "title_ja": "ストレートティーのイラスト（紅茶）"
+  },
+  "15": {
+    "word": "绿茶",
+    "query": "Green tea",
+    "file": "zhongwen_hsk2_0015.png",
+    "title": "Green tea and cup",
+    "title_ja": "緑茶・湯のみのイラスト"
+  },
+  "16": {
+    "word": "肉",
+    "query": "Meat",
+    "file": "zhongwen_hsk2_0016.png",
+    "title": "Aged meat",
+    "title_ja": "熟成肉のイラスト"
+  },
+  "17": {
+    "word": "鱼",
+    "query": "Fish",
+    "file": "zhongwen_hsk2_0017.png",
+    "title": "Doctor Fish",
+    "title_ja": "ドクターフィッシュのイラスト"
+  },
+  "18": {
+    "word": "鸟",
+    "query": "Bird",
+    "file": "zhongwen_hsk2_0018.png",
+    "title": "Kiwi bird",
+    "title_ja": "キーウィ（鳥）のイラスト"
+  },
+  "19": {
+    "word": "晴",
+    "query": "sun",
+    "file": "zhongwen_hsk2_0019.png",
+    "title": "Sun",
+    "title_ja": "太陽のイラスト"
+  },
+  "20": {
+    "word": "阴",
+    "query": "cloudy sky",
+    "file": "zhongwen_hsk2_0020.png",
+    "title": "Blue sky",
+    "title_ja": "青空のイラスト"
+  },
+  "21": {
+    "word": "面",
+    "query": "Cup on table",
+    "file": "zhongwen_hsk2_0021.png",
+    "title": "Plate, knife, fork on table",
+    "title_ja": "テーブルの上の皿とナイフとフォークのイラスト"
+  },
+  "22": {
+    "word": "上面",
+    "query": "Cat on chair",
+    "file": "zhongwen_hsk2_0022.png",
+    "title": "Boy sitting on chair",
+    "title_ja": "椅子に座っている男の子のイラスト"
+  },
+  "23": {
+    "word": "下面",
+    "query": "under table",
+    "file": "zhongwen_hsk2_0023.png",
+    "title": "Earthquake - sheltering under table",
+    "title_ja": "地震のイラスト「テーブルの下に避難」"
+  },
+  "24": {
+    "word": "前面",
+    "query": "Man running front view",
+    "file": "zhongwen_hsk2_0024.png",
+    "title": "Man running front view",
+    "title_ja": "正面から見た走る男性のイラスト"
+  },
+  "25": {
+    "word": "后面",
+    "query": "Woman rear view",
+    "file": "zhongwen_hsk2_0025.png",
+    "title": "Woman rear view (pose)",
+    "title_ja": "女性の後ろ姿のイラスト（ポーズ）"
+  },
+  "26": {
+    "word": "里面",
+    "query": "Cat in box",
+    "file": "zhongwen_hsk2_0026.png",
+    "title": "Cat using litter box",
+    "title_ja": "猫砂の上で踏ん張る猫のイラスト"
+  },
+  "27": {
+    "word": "外面",
+    "query": "Outdoor party gathering",
+    "file": "zhongwen_hsk2_0027.png",
+    "title": "Outdoor party gathering",
+    "title_ja": "屋外で宴会をしているイラスト"
+  },
+  "28": {
+    "word": "走",
+    "query": "Boy walking",
+    "file": "zhongwen_hsk2_0028.png",
+    "title": "Boy walking",
+    "title_ja": "歩く男の子のイラスト"
+  },
+  "29": {
+    "word": "往",
+    "query": "Direction arrow",
+    "file": "zhongwen_hsk2_0029.png",
+    "title": "Dart arrow",
+    "title_ja": "ダーツの矢のイラスト"
+  },
+  "30": {
+    "word": "左",
+    "query": "Pointing left",
+    "file": "zhongwen_hsk2_0030.png",
+    "title": "Pointing hand",
+    "title_ja": "人差し指を立てている手のイラスト"
+  },
+  "31": {
+    "word": "右",
+    "query": "Pointing right",
+    "file": "zhongwen_hsk2_0031.png",
+    "title": "Pointing hand",
+    "title_ja": "人差し指を立てている手のイラスト"
+  },
+  "32": {
+    "word": "左边",
+    "query": "Supermarket",
+    "file": "zhongwen_hsk2_0032.png",
+    "title": "Supermarket",
+    "title_ja": "スーパーマーケットのイラスト"
+  },
+  "33": {
+    "word": "右边",
+    "query": "Hospital building",
+    "file": "zhongwen_hsk2_0033.png",
+    "title": "Hospital building",
+    "title_ja": "病院の建物のイラスト"
+  },
+  "34": {
+    "word": "旁边",
+    "query": "dog",
+    "file": "zhongwen_hsk2_0034.png",
+    "title": "Old dog",
+    "title_ja": "老犬のイラスト"
+  },
+  "35": {
+    "word": "路",
+    "query": "Road",
+    "file": "zhongwen_hsk2_0035.png",
+    "title": "Road",
+    "title_ja": "道路のイラスト"
+  },
+  "36": {
+    "word": "路上",
+    "query": "Cars on road",
+    "file": "zhongwen_hsk2_0036.png",
+    "title": "Car on flooded road",
+    "title_ja": "冠水した道路を走る自動車のイラスト"
+  },
+  "37": {
+    "word": "车站",
+    "query": "Bus stop",
+    "file": "zhongwen_hsk2_0037.png",
+    "title": "Bus stop",
+    "title_ja": "バス停のイラスト"
+  },
+  "38": {
+    "word": "地铁",
+    "query": "Subway train",
+    "file": "zhongwen_hsk2_0038.png",
+    "title": "Subway train",
+    "title_ja": "地下鉄のイラスト"
+  },
+  "39": {
+    "word": "公交车",
+    "query": "Bus",
+    "file": "zhongwen_hsk2_0039.png",
+    "title": "Bus stop",
+    "title_ja": "バス停のイラスト"
+  },
+  "40": {
+    "word": "打车",
+    "query": "Taxi",
+    "file": "zhongwen_hsk2_0040.png",
+    "title": "Taxi",
+    "title_ja": "タクシーのイラスト（車）"
+  },
+  "41": {
+    "word": "机场",
+    "query": "Airport",
+    "file": "zhongwen_hsk2_0041.png",
+    "title": "Airport",
+    "title_ja": "空港・飛行場のイラスト"
+  },
+  "42": {
+    "word": "机票",
+    "query": "Airplane ticket",
+    "file": "zhongwen_hsk2_0042.png",
+    "title": "Airline ticket",
+    "title_ja": "航空券のイラスト"
+  },
+  "43": {
+    "word": "票",
+    "query": "Ticket",
+    "file": "zhongwen_hsk2_0043.png",
+    "title": "Ticket punch",
+    "title_ja": "改札鋏のイラスト"
+  },
+  "44": {
+    "word": "门票",
+    "query": "Ticket",
+    "file": "zhongwen_hsk2_0044.png",
+    "title": "Ticket punch",
+    "title_ja": "改札鋏のイラスト"
+  },
+  "45": {
+    "word": "酒店",
+    "query": "hotel",
+    "file": "zhongwen_hsk2_0045.png",
+    "title": "Hotel",
+    "title_ja": "ホテルのイラスト"
+  },
+  "46": {
+    "word": "床",
+    "query": "Bed",
+    "file": "zhongwen_hsk2_0046.png",
+    "title": "Man in bed",
+    "title_ja": "ベッドで寝る人のイラスト（男性）"
+  },
+  "47": {
+    "word": "舒服",
+    "query": "Person resting",
+    "file": "zhongwen_hsk2_0047.png",
+    "title": "Person resting",
+    "title_ja": "安静にしている人のイラスト"
+  },
+  "48": {
+    "word": "累",
+    "query": "tired",
+    "file": "zhongwen_hsk2_0048.png",
+    "title": "Tired child (girl)",
+    "title_ja": "疲れている子供のイラスト（女の子）"
+  },
+  "49": {
+    "word": "身体",
+    "query": "Human body",
+    "file": "zhongwen_hsk2_0049.png",
+    "title": "Blank human body (man)",
+    "title_ja": "無地の人体のイラスト（男性）"
+  },
+  "50": {
+    "word": "药",
+    "query": "Medicine",
+    "file": "zhongwen_hsk2_0050.png",
+    "title": "Medicine (tablet)",
+    "title_ja": "薬のイラスト「錠剤」"
+  },
+  "51": {
+    "word": "药店",
+    "query": "Pharmacy",
+    "file": "zhongwen_hsk2_0051.png",
+    "title": "Pharmacy",
+    "title_ja": "薬局・ドラッグストアのイラスト"
+  },
+  "52": {
+    "word": "洗手间",
+    "query": "Restroom",
+    "file": "zhongwen_hsk2_0052.png",
+    "title": "Restroom interior",
+    "title_ja": "トイレのイラスト（室内風景）"
+  },
+  "53": {
+    "word": "帮忙",
+    "query": "Person helping someone from cliff",
+    "file": "zhongwen_hsk2_0053.png",
+    "title": "Person helping someone from cliff",
+    "title_ja": "崖から落ちそうな人を助ける人のイラスト"
+  },
+  "54": {
+    "word": "帮",
+    "query": "Helping",
+    "file": "zhongwen_hsk2_0054.png",
+    "title": "Person helping someone from cliff",
+    "title_ja": "崖から落ちそうな人を助ける人のイラスト"
+  },
+  "55": {
+    "word": "打开",
+    "query": "Open book",
+    "file": "zhongwen_hsk2_0055.png",
+    "title": "Open book",
+    "title_ja": "開いた本のイラスト"
+  },
+  "56": {
+    "word": "门",
+    "query": "Door",
+    "file": "zhongwen_hsk2_0056.png",
+    "title": "Door",
+    "title_ja": "ドアのイラスト"
+  },
+  "57": {
+    "word": "门口",
+    "query": "Entrance",
+    "file": "zhongwen_hsk2_0057.png",
+    "title": "Entrance mat",
+    "title_ja": "玄関マットのイラスト"
+  },
+  "58": {
+    "word": "进",
+    "query": "Entering door",
+    "file": "zhongwen_hsk2_0058.png",
+    "title": "Male office worker entering door",
+    "title_ja": "ドアへ入る人のイラスト（男性会社員）"
+  },
+  "59": {
+    "word": "进来",
+    "query": "Please come in",
+    "file": "zhongwen_hsk2_0059.png",
+    "title": "Please come this way (man)",
+    "title_ja": "どうぞこちらへ のイラスト（男性）"
+  },
+  "60": {
+    "word": "进去",
+    "query": "Entering",
+    "file": "zhongwen_hsk2_0060.png",
+    "title": "Small bird entering birdhouse",
+    "title_ja": "巣箱に入る小鳥のイラスト"
+  },
+  "61": {
+    "word": "出来",
+    "query": "Exiting door",
+    "file": "zhongwen_hsk2_0061.png",
+    "title": "Male office worker exiting door",
+    "title_ja": "ドアから出てくる人のイラスト（男性会社員）"
+  },
+  "62": {
+    "word": "出去",
+    "query": "Person leaving",
+    "file": "zhongwen_hsk2_0062.png",
+    "title": "Young person leaving",
+    "title_ja": "離れていく若者のイラスト"
+  },
+  "63": {
+    "word": "回来",
+    "query": "Girl coming home",
+    "file": "zhongwen_hsk2_0063.png",
+    "title": "Girl coming home",
+    "title_ja": "帰宅する女の子のイラスト"
+  },
+  "64": {
+    "word": "回去",
+    "query": "Going home",
+    "file": "zhongwen_hsk2_0064.png",
+    "title": "Girl coming home",
+    "title_ja": "帰宅する女の子のイラスト"
+  },
+  "65": {
+    "word": "过来",
+    "query": "waving hand",
+    "file": "zhongwen_hsk2_0065.png",
+    "title": "Woman hovering hand",
+    "title_ja": "手をかざす人のイラスト（女性）"
+  },
+  "66": {
+    "word": "过去",
+    "query": "car",
+    "file": "zhongwen_hsk2_0066.png",
+    "title": "Police car",
+    "title_ja": "パトカーのイラスト（車）"
+  },
+  "67": {
+    "word": "过年",
+    "query": "New Year",
+    "file": "zhongwen_hsk2_0067.png",
+    "title": "New Year gathering",
+    "title_ja": "新年会のイラスト"
+  },
+  "68": {
+    "word": "过",
+    "query": "panda family",
+    "file": "zhongwen_hsk2_0068.png",
+    "title": "Panda family",
+    "title_ja": "パンダの親子のイラスト"
+  },
+  "69": {
+    "word": "教室",
+    "query": "Classroom",
+    "file": "zhongwen_hsk2_0069.png",
+    "title": "Classroom",
+    "title_ja": "教室のイラスト"
+  },
+  "70": {
+    "word": "出",
+    "query": "Exiting door",
+    "file": "zhongwen_hsk2_0070.png",
+    "title": "Male office worker exiting door",
+    "title_ja": "ドアから出てくる人のイラスト（男性会社員）"
+  },
+  "71": {
+    "word": "班",
+    "query": "Students in class",
+    "file": "zhongwen_hsk2_0071.png",
+    "title": "Student in class",
+    "title_ja": "授業中の学生のイラスト"
+  },
+  "72": {
+    "word": "本子",
+    "query": "Notebook",
+    "file": "zhongwen_hsk2_0072.png",
+    "title": "Open notebook",
+    "title_ja": "開いたノートのイラスト"
+  },
+  "73": {
+    "word": "笔",
+    "query": "Pencil and pen",
+    "file": "zhongwen_hsk2_0073.png",
+    "title": "Ink and pen",
+    "title_ja": "インクとペンのイラスト"
+  },
+  "74": {
+    "word": "书包",
+    "query": "Backpack",
+    "file": "zhongwen_hsk2_0074.png",
+    "title": "Backpack",
+    "title_ja": "リュックサックのイラスト"
+  },
+  "75": {
+    "word": "意思",
+    "query": "Question mark",
+    "file": "zhongwen_hsk2_0075.png",
+    "title": "Question mark",
+    "title_ja": "はてなマーク・クエスチョンマーク"
+  },
+  "76": {
+    "word": "有意思",
+    "query": "Man reading book",
+    "file": "zhongwen_hsk2_0076.png",
+    "title": "Man reading book",
+    "title_ja": "本を読む男性のイラスト"
+  },
+  "77": {
+    "word": "没意思",
+    "query": "Bored person",
+    "file": "zhongwen_hsk2_0077.png",
+    "title": "Bored person",
+    "title_ja": "暇な人のイラスト"
+  },
+  "78": {
+    "word": "词",
+    "query": "Dictionary",
+    "file": "zhongwen_hsk2_0078.png",
+    "title": "Electronic dictionary",
+    "title_ja": "電子辞書のイラスト"
+  },
+  "79": {
+    "word": "题",
+    "query": "Test paper",
+    "file": "zhongwen_hsk2_0079.png",
+    "title": "Test paper",
+    "title_ja": "テストの問題用紙のイラスト"
+  },
+  "80": {
+    "word": "懂",
+    "query": "Light bulb",
+    "file": "zhongwen_hsk2_0080.png",
+    "title": "Light bulb replacement",
+    "title_ja": "電球の交換のイラスト"
+  },
+  "81": {
+    "word": "记得",
+    "query": "Man thinking",
+    "file": "zhongwen_hsk2_0081.png",
+    "title": "Man thinking about the future",
+    "title_ja": "将来のことを考える人のイラスト（男性）"
+  },
+  "82": {
+    "word": "忘",
+    "query": "confused man",
+    "file": "zhongwen_hsk2_0082.png",
+    "title": "Confused (male)",
+    "title_ja": "混乱する人のイラスト（男性）"
+  },
+  "83": {
+    "word": "错",
+    "query": "Cross mark",
+    "file": "zhongwen_hsk2_0083.png",
+    "title": "Cross",
+    "title_ja": "十字架のイラスト"
+  },
+  "84": {
+    "word": "不错",
+    "query": "Thumbs up",
+    "file": "zhongwen_hsk2_0084.png",
+    "title": "Thumbs up",
+    "title_ja": "親指を立てているイラスト「GOOD!」"
+  },
+  "85": {
+    "word": "教",
+    "query": "Teacher teaching",
+    "file": "zhongwen_hsk2_0085.png",
+    "title": "Teacher (man)",
+    "title_ja": "先生のイラスト（男性）"
+  },
+  "86": {
+    "word": "开始",
+    "query": "Starting pistol",
+    "file": "zhongwen_hsk2_0086.png",
+    "title": "Starter pistol",
+    "title_ja": "スターターピストルのイラスト"
+  },
+  "87": {
+    "word": "开学",
+    "query": "School gate",
+    "file": "zhongwen_hsk2_0087.png",
+    "title": "School gate",
+    "title_ja": "校門のイラスト"
+  },
+  "88": {
+    "word": "考试",
+    "query": "Exam",
+    "file": "zhongwen_hsk2_0088.png",
+    "title": "Eye exam",
+    "title_ja": "眼科の検査のイラスト（健康診断）"
+  },
+  "89": {
+    "word": "考",
+    "query": "Student taking exam",
+    "file": "zhongwen_hsk2_0089.png",
+    "title": "Student heading to exam hall",
+    "title_ja": "試験会場へ向かう学生のイラスト"
+  },
+  "90": {
+    "word": "画",
+    "query": "Girl drawing",
+    "file": "zhongwen_hsk2_0090.png",
+    "title": "Girl drawing",
+    "title_ja": "お絵描きをしている女の子のイラスト"
+  },
+  "91": {
+    "word": "姓",
+    "query": "Name card",
+    "file": "zhongwen_hsk2_0091.png",
+    "title": "My Number card",
+    "title_ja": "マイナンバー・個人番号カードのイラスト（バラバラ）"
+  },
+  "92": {
+    "word": "姓名",
+    "query": "Name tag",
+    "file": "zhongwen_hsk2_0092.png",
+    "title": "Dog with name tag",
+    "title_ja": "ネームタグを付けた犬のイラスト"
+  },
+  "93": {
+    "word": "名",
+    "query": "Students",
+    "file": "zhongwen_hsk2_0093.png",
+    "title": "Students talking on smartphones",
+    "title_ja": "いろいろな携帯電話で話す学生のイラスト"
+  },
+  "94": {
+    "word": "介绍",
+    "query": "Self-introduction (man)",
+    "file": "zhongwen_hsk2_0094.png",
+    "title": "Self-introduction (man)",
+    "title_ja": "自己紹介のイラスト（男性）"
+  },
+  "95": {
+    "word": "告诉",
+    "query": "Two women talking",
+    "file": "zhongwen_hsk2_0095.png",
+    "title": "Women talking at cafe",
+    "title_ja": "喫茶店で話す人達のイラスト（女性）"
+  },
+  "96": {
+    "word": "等",
+    "query": "Waiting person",
+    "file": "zhongwen_hsk2_0096.png",
+    "title": "Impatient person waiting",
+    "title_ja": "イライラと待つ人のイラスト"
+  },
+  "97": {
+    "word": "跳舞",
+    "query": "Dancing",
+    "file": "zhongwen_hsk2_0097.png",
+    "title": "Hula dancing",
+    "title_ja": "フラダンスのイラスト"
+  },
+  "98": {
+    "word": "游泳",
+    "query": "Swimming",
+    "file": "zhongwen_hsk2_0098.png",
+    "title": "Family swimming",
+    "title_ja": "水泳をしている家族のイラスト"
+  },
+  "99": {
+    "word": "游",
+    "query": "goldfish",
+    "file": "zhongwen_hsk2_0099.png",
+    "title": "Goldfish",
+    "title_ja": "金魚のイラスト（魚）"
+  },
+  "100": {
+    "word": "跑步",
+    "query": "Running",
+    "file": "zhongwen_hsk2_0100.png",
+    "title": "Boy running",
+    "title_ja": "走っている子供のイラスト（男の子）"
+  },
+  "101": {
+    "word": "跑",
+    "query": "Boy running",
+    "file": "zhongwen_hsk2_0101.png",
+    "title": "Boy running",
+    "title_ja": "走っている子供のイラスト（男の子）"
+  },
+  "102": {
+    "word": "打",
+    "query": "Punching",
+    "file": "zhongwen_hsk2_0102.png",
+    "title": "Punching fist",
+    "title_ja": "パンチの手のイラスト"
+  },
+  "103": {
+    "word": "篮球",
+    "query": "Basketball",
+    "file": "zhongwen_hsk2_0103.png",
+    "title": "Basketball",
+    "title_ja": "バスケットボールのイラスト"
+  },
+  "104": {
+    "word": "球",
+    "query": "Ball",
+    "file": "zhongwen_hsk2_0104.png",
+    "title": "Tee ball",
+    "title_ja": "ティーボールのイラスト"
+  },
+  "105": {
+    "word": "踢",
+    "query": "soccer",
+    "file": "zhongwen_hsk2_0105.png",
+    "title": "Soccer boy",
+    "title_ja": "サッカー少年のイラスト"
+  },
+  "106": {
+    "word": "足球",
+    "query": "Soccer",
+    "file": "zhongwen_hsk2_0106.png",
+    "title": "Soccer boy",
+    "title_ja": "サッカー少年のイラスト"
+  },
+  "107": {
+    "word": "运动",
+    "query": "Exercising",
+    "file": "zhongwen_hsk2_0107.png",
+    "title": "Office worker exercising",
+    "title_ja": "体操をする会社員のイラスト"
+  },
+  "108": {
+    "word": "站",
+    "query": "Bus stop",
+    "file": "zhongwen_hsk2_0108.png",
+    "title": "Bus stop",
+    "title_ja": "バス停のイラスト"
+  },
+  "109": {
+    "word": "商场",
+    "query": "Shopping mall",
+    "file": "zhongwen_hsk2_0109.png",
+    "title": "Shopping Mall",
+    "title_ja": "ショッピングモールのイラスト"
+  },
+  "110": {
+    "word": "饭馆",
+    "query": "Restaurant",
+    "file": "zhongwen_hsk2_0110.png",
+    "title": "Restaurant",
+    "title_ja": "レストランのイラスト"
+  },
+  "111": {
+    "word": "手表",
+    "query": "Wristwatch",
+    "file": "zhongwen_hsk2_0111.png",
+    "title": "Wristwatch",
+    "title_ja": "腕時計のイラスト"
+  },
+  "112": {
+    "word": "头",
+    "query": "Man head",
+    "file": "zhongwen_hsk2_0112.png",
+    "title": "Man with shaved head",
+    "title_ja": "スキンヘッドの男性のイラスト"
+  },
+  "113": {
+    "word": "疼",
+    "query": "Headache",
+    "file": "zhongwen_hsk2_0113.png",
+    "title": "Headache",
+    "title_ja": "頭痛のイラスト"
+  },
+  "114": {
+    "word": "手",
+    "query": "Hand",
+    "file": "zhongwen_hsk2_0114.png",
+    "title": "Hand",
+    "title_ja": "手のイラスト"
+  },
+  "115": {
+    "word": "眼睛",
+    "query": "Eyes",
+    "file": "zhongwen_hsk2_0115.png",
+    "title": "Teary, pleading eyes",
+    "title_ja": "うるうるした目のイラスト"
+  },
+  "116": {
+    "word": "洗",
+    "query": "Washing hands",
+    "file": "zhongwen_hsk2_0116.png",
+    "title": "Boy washing hands",
+    "title_ja": "手を洗う男の子のイラスト"
+  },
+  "117": {
+    "word": "快乐",
+    "query": "Happy family",
+    "file": "zhongwen_hsk2_0117.png",
+    "title": "Happy family",
+    "title_ja": "喜ぶ家族のイラスト"
+  },
+  "118": {
+    "word": "坏",
+    "query": "Broken smartphone",
+    "file": "zhongwen_hsk2_0118.png",
+    "title": "Broken smartphone screen",
+    "title_ja": "画面の割れたスマートフォン"
+  },
+  "119": {
+    "word": "慢",
+    "query": "Turtle",
+    "file": "zhongwen_hsk2_0119.png",
+    "title": "Sea turtle",
+    "title_ja": "ウミガメのイラスト"
+  },
+  "120": {
+    "word": "快",
+    "query": "Running fast",
+    "file": "zhongwen_hsk2_0120.png",
+    "title": "Running cat",
+    "title_ja": "走る猫のイラスト"
+  },
+  "121": {
+    "word": "远",
+    "query": "long road",
+    "file": "zhongwen_hsk2_0121.png",
+    "title": "Winding road",
+    "title_ja": "曲がりくねった道のイラスト"
+  },
+  "122": {
+    "word": "离",
+    "query": "map pin",
+    "file": "zhongwen_hsk2_0122.png",
+    "title": "Map pin",
+    "title_ja": "マップピンのイラスト「影付き・影なし」"
+  },
+  "123": {
+    "word": "近",
+    "query": "map pin",
+    "file": "zhongwen_hsk2_0123.png",
+    "title": "Map pin",
+    "title_ja": "マップピンのイラスト「影付き・影なし」"
+  },
+  "124": {
+    "word": "旅游",
+    "query": "Traveling",
+    "file": "zhongwen_hsk2_0124.png",
+    "title": "Young person traveling",
+    "title_ja": "旅行中の若者のイラスト"
+  },
+  "125": {
+    "word": "出国",
+    "query": "Airplane",
+    "file": "zhongwen_hsk2_0125.png",
+    "title": "Airplane cockpit",
+    "title_ja": "飛行機のコックピットのイラスト"
+  },
+  "126": {
+    "word": "出门",
+    "query": "Person leaving",
+    "file": "zhongwen_hsk2_0126.png",
+    "title": "Young person leaving",
+    "title_ja": "離れていく若者のイラスト"
+  },
+  "127": {
+    "word": "飞",
+    "query": "Flying airplane",
+    "file": "zhongwen_hsk2_0127.png",
+    "title": "Girl Flying Paper Airplane",
+    "title_ja": "紙飛行機を飛ばす女の子のイラスト"
+  },
+  "128": {
+    "word": "每",
+    "query": "Calendar",
+    "file": "zhongwen_hsk2_0128.png",
+    "title": "Desk calendar",
+    "title_ja": "卓上カレンダーのイラスト"
+  },
+  "129": {
+    "word": "经常",
+    "query": "Man commuting",
+    "file": "zhongwen_hsk2_0129.png",
+    "title": "Man commuting to school or work in casual clothes",
+    "title_ja": "通学・通勤のイラスト（私服・男性）"
+  },
+  "130": {
+    "word": "有时",
+    "query": "Person thinking",
+    "file": "zhongwen_hsk2_0130.png",
+    "title": "Person thinking about reduced tax",
+    "title_ja": "軽減税率対象か悩む人のイラスト"
+  },
+  "131": {
+    "word": "已经",
+    "query": "clock",
+    "file": "zhongwen_hsk2_0131.png",
+    "title": "Desk clock",
+    "title_ja": "置き時計のイラスト"
+  },
+  "132": {
+    "word": "快要",
+    "query": "Rain and umbrella",
+    "file": "zhongwen_hsk2_0132.png",
+    "title": "Rain and umbrella",
+    "title_ja": "雨と傘のイラスト"
+  },
+  "133": {
+    "word": "一会儿",
+    "query": "Waiting person",
+    "file": "zhongwen_hsk2_0133.png",
+    "title": "Impatient person waiting",
+    "title_ja": "イライラと待つ人のイラスト"
+  },
+  "134": {
+    "word": "一起",
+    "query": "Friends",
+    "file": "zhongwen_hsk2_0134.png",
+    "title": "Friends (girls)",
+    "title_ja": "友達のイラスト「女の子」"
+  },
+  "135": {
+    "word": "最",
+    "query": "Winner",
+    "file": "zhongwen_hsk2_0135.png",
+    "title": "Winner (boy)",
+    "title_ja": "当選のイラスト（男性）"
+  },
+  "136": {
+    "word": "周",
+    "query": "Weekly calendar",
+    "file": "zhongwen_hsk2_0136.png",
+    "title": "Desk calendar",
+    "title_ja": "卓上カレンダーのイラスト"
+  },
+  "137": {
+    "word": "时",
+    "query": "Clock",
+    "file": "zhongwen_hsk2_0137.png",
+    "title": "Wall clock",
+    "title_ja": "掛け時計のイラスト"
+  },
+  "138": {
+    "word": "事情",
+    "query": "To-do list",
+    "file": "zhongwen_hsk2_0138.png",
+    "title": "To-do list template (office)",
+    "title_ja": "ToDoリストのテンプレート（白黒・会社用）"
+  },
+  "139": {
+    "word": "笑",
+    "query": "Laughing woman",
+    "file": "zhongwen_hsk2_0139.png",
+    "title": "Woman laughing loudly",
+    "title_ja": "大笑いしている女性のイラスト"
+  },
+  "140": {
+    "word": "生日",
+    "query": "Birthday cake",
+    "file": "zhongwen_hsk2_0140.png",
+    "title": "Birthday - cake",
+    "title_ja": "誕生日のイラスト「バースデーケーキ」"
+  },
+  "141": {
+    "word": "过",
+    "query": "Birthday party",
+    "file": "zhongwen_hsk2_0141.png",
+    "title": "Birthday - party (boy)",
+    "title_ja": "誕生日のイラスト「バースデーパーティー・男の子」"
+  },
+  "142": {
+    "word": "送",
+    "query": "Giving gift",
+    "file": "zhongwen_hsk2_0142.png",
+    "title": "Santa giving gift to girl",
+    "title_ja": "プレゼントをあげるサンタクロースのイラスト（女の子）"
+  },
+  "143": {
+    "word": "位",
+    "query": "Businessman",
+    "file": "zhongwen_hsk2_0143.png",
+    "title": "Busy businessman",
+    "title_ja": "忙しいビジネスマンのイラスト"
+  },
+  "144": {
+    "word": "爷爷",
+    "query": "Grandfather",
+    "file": "zhongwen_hsk2_0144.png",
+    "title": "Cute grandfather",
+    "title_ja": "かわいいおじいさんのイラスト"
+  },
+  "145": {
+    "word": "奶奶",
+    "query": "Grandmother",
+    "file": "zhongwen_hsk2_0145.png",
+    "title": "Cute grandmother",
+    "title_ja": "老人のイラスト「かわいいおばあさん」"
+  },
+  "146": {
+    "word": "妻子",
+    "query": "Married couple",
+    "file": "zhongwen_hsk2_0146.png",
+    "title": "Married couple - same surname",
+    "title_ja": "夫婦同姓のイラスト"
+  },
+  "147": {
+    "word": "丈夫",
+    "query": "Husband",
+    "file": "zhongwen_hsk2_0147.png",
+    "title": "Domineering husband",
+    "title_ja": "亭主関白のイラスト"
+  },
+  "148": {
+    "word": "男孩儿",
+    "query": "Boy with balloon",
+    "file": "zhongwen_hsk2_0148.png",
+    "title": "Boy with balloon",
+    "title_ja": "風船を持った男の子のイラスト"
+  },
+  "149": {
+    "word": "女孩儿",
+    "query": "Girl",
+    "file": "zhongwen_hsk2_0149.png",
+    "title": "Girl walking",
+    "title_ja": "歩く女の子のイラスト"
+  },
+  "150": {
+    "word": "小孩儿",
+    "query": "Children playing",
+    "file": "zhongwen_hsk2_0150.png",
+    "title": "Children playing cards",
+    "title_ja": "トランプで遊ぶ子供達のイラスト"
+  },
+  "151": {
+    "word": "小时候",
+    "query": "Child playing",
+    "file": "zhongwen_hsk2_0151.png",
+    "title": "Child playing in river",
+    "title_ja": "川遊びをしている子供のイラスト"
+  },
+  "152": {
+    "word": "自己",
+    "query": "Self-introduction (man)",
+    "file": "zhongwen_hsk2_0152.png",
+    "title": "Self-introduction (man)",
+    "title_ja": "自己紹介のイラスト（男性）"
+  },
+  "153": {
+    "word": "爱好",
+    "query": "Woman reading book",
+    "file": "zhongwen_hsk2_0153.png",
+    "title": "Woman reading book",
+    "title_ja": "本を読む女性のイラスト"
+  },
+  "154": {
+    "word": "高中",
+    "query": "High school student",
+    "file": "zhongwen_hsk2_0154.png",
+    "title": "Female junior high and high school student in sailor uniform",
+    "title_ja": "女子高校生・女子中学生のイラスト（セーラー服）"
+  },
+  "155": {
+    "word": "可能",
+    "query": "Thinking",
+    "file": "zhongwen_hsk2_0155.png",
+    "title": "Thinking male office worker",
+    "title_ja": "考え事をしている男性会社員のイラスト"
+  },
+  "156": {
+    "word": "希望",
+    "query": "Wishing star",
+    "file": "zhongwen_hsk2_0156.png",
+    "title": "Person wishing on shooting star",
+    "title_ja": "流れ星にお願いをする人のイラスト"
+  },
+  "157": {
+    "word": "准备",
+    "query": "Studying",
+    "file": "zhongwen_hsk2_0157.png",
+    "title": "Boy studying",
+    "title_ja": "勉強をする男の子のイラスト"
+  },
+  "158": {
+    "word": "完",
+    "query": "Check mark",
+    "file": "zhongwen_hsk2_0158.png",
+    "title": "Chick mark",
+    "title_ja": "ひよこのマーク（動物のマーク）"
+  },
+  "159": {
+    "word": "得",
+    "query": "Running fast",
+    "file": "zhongwen_hsk2_0159.png",
+    "title": "Running cat",
+    "title_ja": "走る猫のイラスト"
+  },
+  "160": {
+    "word": "地",
+    "query": "Happy woman",
+    "file": "zhongwen_hsk2_0160.png",
+    "title": "Woman happy about points",
+    "title_ja": "ポイントに喜ぶ人のイラスト（女性）"
+  },
+  "161": {
+    "word": "着",
+    "query": "Open door",
+    "file": "zhongwen_hsk2_0161.png",
+    "title": "Open Elevator Door",
+    "title_ja": "ドアが開いたエレベーターのイラスト"
+  },
+  "162": {
+    "word": "正",
+    "query": "Clock",
+    "file": "zhongwen_hsk2_0162.png",
+    "title": "Wall clock",
+    "title_ja": "掛け時計のイラスト"
+  },
+  "163": {
+    "word": "比",
+    "query": "Comparison",
+    "file": "zhongwen_hsk2_0163.png",
+    "title": "Acorn height comparison",
+    "title_ja": "どんぐりの背比べのイラスト"
+  },
+  "164": {
+    "word": "还是",
+    "query": "thinking woman",
+    "file": "zhongwen_hsk2_0164.png",
+    "title": "Woman thinking (office worker)",
+    "title_ja": "考え事をしている女性会社員のイラスト（ベスト）"
+  },
+  "165": {
+    "word": "但",
+    "query": "Confused person",
+    "file": "zhongwen_hsk2_0165.png",
+    "title": "Confused (male)",
+    "title_ja": "混乱する人のイラスト（男性）"
+  },
+  "166": {
+    "word": "但是",
+    "query": "Thinking man",
+    "file": "zhongwen_hsk2_0166.png",
+    "title": "Man thinking about the future",
+    "title_ja": "将来のことを考える人のイラスト（男性）"
+  },
+  "167": {
+    "word": "因为",
+    "query": "Rain and umbrella",
+    "file": "zhongwen_hsk2_0167.png",
+    "title": "Rain and umbrella",
+    "title_ja": "雨と傘のイラスト"
+  },
+  "168": {
+    "word": "所以",
+    "query": "Studying",
+    "file": "zhongwen_hsk2_0168.png",
+    "title": "Boy studying",
+    "title_ja": "勉強をする男の子のイラスト"
+  },
+  "169": {
+    "word": "虽然",
+    "query": "Cheap price tag",
+    "file": "zhongwen_hsk2_0169.png",
+    "title": "Person seeing cheap price tag",
+    "title_ja": "安い値札を見た人のイラスト"
+  },
+  "170": {
+    "word": "就",
+    "query": "Alarm clock",
+    "file": "zhongwen_hsk2_0170.png",
+    "title": "Alarm clock",
+    "title_ja": "目覚まし時計のイラスト"
+  },
+  "171": {
+    "word": "别",
+    "query": "Prohibition sign",
+    "file": "zhongwen_hsk2_0171.png",
+    "title": "Prohibition marks variety",
+    "title_ja": "いろいろな禁止マークのイラスト「喫煙・動物・ボール遊び・自転車・飲酒・カメラ・フラッシュ撮影・車・ジャンクフード・携帯電話・お菓子・水泳」"
+  },
+  "172": {
+    "word": "不好意思",
+    "query": "Apologizing",
+    "file": "zhongwen_hsk2_0172.png",
+    "title": "Man apologizing",
+    "title_ja": "謝罪をする人のイラスト（男性）"
+  },
+  "173": {
+    "word": "让",
+    "query": "Mother scolding",
+    "file": "zhongwen_hsk2_0173.png",
+    "title": "Mother scolding",
+    "title_ja": "叱っているお母さんのイラスト"
+  },
+  "174": {
+    "word": "跟",
+    "query": "Couple walking",
+    "file": "zhongwen_hsk2_0174.png",
+    "title": "Couple dating",
+    "title_ja": "デートをするカップルのイラスト"
+  },
+  "175": {
+    "word": "从",
+    "query": "boy walking to school",
+    "file": "zhongwen_hsk2_0175.png",
+    "title": "Boy going to school",
+    "title_ja": "通学している小学生の男の子のイラスト"
+  },
+  "176": {
+    "word": "从小",
+    "query": "Child reading",
+    "file": "zhongwen_hsk2_0176.png",
+    "title": "Child reading aloud",
+    "title_ja": "音読をしている子供のイラスト"
+  },
+  "177": {
+    "word": "次",
+    "query": "Counting on fingers",
+    "file": "zhongwen_hsk2_0177.png",
+    "title": "Boy counting on fingers",
+    "title_ja": "指で数を数える男の子のイラスト"
+  },
+  "178": {
+    "word": "间",
+    "query": "Classroom",
+    "file": "zhongwen_hsk2_0178.png",
+    "title": "Classroom",
+    "title_ja": "教室のイラスト"
+  },
+  "179": {
+    "word": "楼",
+    "query": "Apartment building",
+    "file": "zhongwen_hsk2_0179.png",
+    "title": "Apartment building",
+    "title_ja": "マンションのイラスト（建物）"
+  },
+  "180": {
+    "word": "上来",
+    "query": "Climbing stairs",
+    "file": "zhongwen_hsk2_0180.png",
+    "title": "Climbing stairs (man)",
+    "title_ja": "階段を登る人のイラスト（男性）"
+  },
+  "181": {
+    "word": "上去",
+    "query": "Going up stairs",
+    "file": "zhongwen_hsk2_0181.png",
+    "title": "Man struggling up stairs",
+    "title_ja": "辛そうに階段を登る人のイラスト（男性）"
+  },
+  "182": {
+    "word": "下来",
+    "query": "Going down stairs",
+    "file": "zhongwen_hsk2_0182.png",
+    "title": "Going down stairs (man)",
+    "title_ja": "階段を降りる人のイラスト（男性）"
+  },
+  "183": {
+    "word": "下去",
+    "query": "Going downstairs",
+    "file": "zhongwen_hsk2_0183.png",
+    "title": "Going down stairs (man)",
+    "title_ja": "階段を降りる人のイラスト（男性）"
+  },
+  "184": {
+    "word": "起来",
+    "query": "Waking up",
+    "file": "zhongwen_hsk2_0184.png",
+    "title": "Waking up - Man groggy",
+    "title_ja": "寝起きのイラスト「寝ぼけている男性」"
+  },
+  "185": {
+    "word": "拿",
+    "query": "Carrying book",
+    "file": "zhongwen_hsk2_0185.png",
+    "title": "Scientist carrying books",
+    "title_ja": "本を運ぶ博士のイラスト"
+  },
+  "186": {
+    "word": "包",
+    "query": "Handbag",
+    "file": "zhongwen_hsk2_0186.png",
+    "title": "Handbag",
+    "title_ja": "ハンドバッグのイラスト"
+  },
+  "187": {
+    "word": "花",
+    "query": "Woman shopping",
+    "file": "zhongwen_hsk2_0187.png",
+    "title": "Woman with shopping bags",
+    "title_ja": "たくさんのショッピングバッグを持つ女性のイラスト"
+  },
+  "188": {
+    "word": "花",
+    "query": "Flower",
+    "file": "zhongwen_hsk2_0188.png",
+    "title": "Iris flower",
+    "title_ja": "アヤメのイラスト（花）"
+  },
+  "189": {
+    "word": "这么",
+    "query": "Surprised woman",
+    "file": "zhongwen_hsk2_0189.png",
+    "title": "Surprised woman",
+    "title_ja": "驚いている女性のイラスト"
+  },
+  "190": {
+    "word": "那么",
+    "query": "Cold woman",
+    "file": "zhongwen_hsk2_0190.png",
+    "title": "Woman feeling cold",
+    "title_ja": "寒がっている女性のイラスト"
+  },
+  "191": {
+    "word": "这样",
+    "query": "OK sign",
+    "file": "zhongwen_hsk2_0191.png",
+    "title": "OK sign",
+    "title_ja": "OKのサインのイラスト"
+  },
+  "192": {
+    "word": "那样",
+    "query": "pointing hand",
+    "file": "zhongwen_hsk2_0192.png",
+    "title": "Pointing hand",
+    "title_ja": "人差し指を立てている手のイラスト"
+  },
+  "193": {
+    "word": "为什么",
+    "query": "Question mark",
+    "file": "zhongwen_hsk2_0193.png",
+    "title": "Question mark",
+    "title_ja": "はてなマーク・クエスチョンマーク"
+  },
+  "194": {
+    "word": "点",
+    "query": "restaurant menu",
+    "file": "zhongwen_hsk2_0194.png",
+    "title": "Restaurant menu",
+    "title_ja": "レストランのメニューのイラスト"
+  },
+  "195": {
+    "word": "动",
+    "query": "Dancing",
+    "file": "zhongwen_hsk2_0195.png",
+    "title": "Hula dancing",
+    "title_ja": "フラダンスのイラスト"
+  },
+  "196": {
+    "word": "上网",
+    "query": "Dog using computer",
+    "file": "zhongwen_hsk2_0196.png",
+    "title": "Dog using computer",
+    "title_ja": "コンピューターを使う犬のキャラクター"
+  },
+  "197": {
+    "word": "网上",
+    "query": "Online shopping",
+    "file": "zhongwen_hsk2_0197.png",
+    "title": "Online shopping",
+    "title_ja": "ネットショッピングのイラスト"
+  },
+  "198": {
+    "word": "外国",
+    "query": "World map",
+    "file": "zhongwen_hsk2_0198.png",
+    "title": "World map",
+    "title_ja": "世界地図のイラスト"
+  },
+  "199": {
+    "word": "万",
+    "query": "Envelope with money",
+    "file": "zhongwen_hsk2_0199.png",
+    "title": "Envelope with money",
+    "title_ja": "札束の入った封筒のイラスト"
+  },
+  "200": {
+    "word": "走路",
+    "query": "Walking",
+    "file": "zhongwen_hsk2_0200.png",
+    "title": "Boy walking",
+    "title_ja": "歩く男の子のイラスト"
+  }
+}

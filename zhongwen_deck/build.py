@@ -21,8 +21,18 @@ from pathlib import Path
 import genanki
 
 from . import images, tts
-from .core import CARDS_TSV, OFFICIAL_TSV, ROOT, analyze_sentence, highlight_sentence, load_cards, load_official
-from .validation import validate
+from .core import (
+    CARDS_TSV,
+    HSK2_CARDS_TSV,
+    HSK2_OFFICIAL_TSV,
+    OFFICIAL_TSV,
+    ROOT,
+    analyze_sentence,
+    highlight_sentence,
+    load_cards,
+    load_official,
+)
+from .validation import EXPECTED_COUNT, HSK2_EXPECTED_COUNT, validate
 
 # --- Stable identifiers ----------------------------------------------------
 # Never reuse these IDs for a different note type / deck, otherwise Anki would
@@ -43,6 +53,22 @@ DECK_DESCRIPTION = (
     "слово и слова с меньшим рангом."
 )
 
+# HSK 2 is a separate subdeck with its own model/IDs, but shares the parent 中文.
+HSK2_SUBDECK_NAME = "中文::HSK2 词汇"
+HSK2_SUBDECK_ID = 2026070100311
+HSK2_MODEL_ID = 2026070100312
+HSK2_MODEL_NAME = "中文 HSK2 (HSK 3.0, 200 слов)"
+HSK2_DEFAULT_OUTPUT = ROOT / "dist" / "中文-HSK2词汇.apkg"
+HSK2_GUID_SEED = "zhongwen-hsk2-2025"
+HSK2_TAGS = ("HSK2", "HSK3.0")
+COMBINED_OUTPUT = ROOT / "dist" / "中文.apkg"
+HSK2_DECK_DESCRIPTION = (
+    "Официальный список HSK 2 (издание 2025-11, вступило в силу 2026-07-01): "
+    "200 новых слов (строки 301–500 официального списка). Порядок карточек — "
+    "N+1: в предложении встречаются только целевое слово и слова с меньшим "
+    "рангом, включая лексику HSK 1."
+)
+
 # --- Note fields -----------------------------------------------------------
 # The order is part of the note type definition: do not reorder existing fields.
 FIELD_NAMES = (
@@ -57,6 +83,7 @@ FIELD_NAMES = (
     "AudioWord",
     "AudioSentence",
     "Image",
+    "GrammarNote",
 )
 
 # --- Templates -------------------------------------------------------------
@@ -70,6 +97,7 @@ BACK_TEMPLATE = """<div class="word">{{Hanzi}}</div>
 <div class="sentence">{{SentenceHTML}}</div>
 <div class="sentence-pinyin">{{SentencePinyin}}</div>
 <div class="sentence-translation">{{SentenceTranslation}}</div>
+{{#GrammarNote}}<div class="grammar-note"><div class="grammar-label">Грамматика</div><div class="grammar-text">{{GrammarNote}}</div></div>{{/GrammarNote}}
 <div class="audio">{{AudioWord}} {{AudioSentence}}</div>"""
 
 # --- Styling ---------------------------------------------------------------
@@ -136,6 +164,27 @@ CSS = """.card {
   border-bottom: 2px solid #6d4fc4;
   padding-bottom: 1px;
 }
+.grammar-note {
+  margin: 18px auto 0;
+  max-width: 540px;
+  padding: 10px 14px;
+  border-left: 4px solid #6d4fc4;
+  border-radius: 8px;
+  background-color: #f5f2fb;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #333333;
+}
+.grammar-label {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6d4fc4;
+}
 .audio {
   margin-top: 10px;
   font-size: 16px;
@@ -161,6 +210,15 @@ CSS = """.card {
   color: #cba6f7;
   border-bottom-color: #cba6f7;
 }
+.card.nightMode .grammar-note,
+.card.night_mode .grammar-note {
+  background-color: #2a2535;
+  color: #e8e8e8;
+}
+.card.nightMode .grammar-label,
+.card.night_mode .grammar-label {
+  color: #cba6f7;
+}
 """
 
 
@@ -178,12 +236,12 @@ class BuildResult:
     image_file_count: int = 0
 
 
-def create_model() -> genanki.Model:
+def _create_model(model_id: int, model_name: str) -> genanki.Model:
     # Anki plays the [sound:] tags of one card side in order, so the word
     # sound followed by the sentence sound needs no silence file.
     return genanki.Model(
-        MODEL_ID,
-        MODEL_NAME,
+        model_id,
+        model_name,
         fields=[{"name": name} for name in FIELD_NAMES],
         templates=[{"name": TEMPLATE_NAME, "qfmt": FRONT_TEMPLATE, "afmt": BACK_TEMPLATE}],
         css=CSS,
@@ -191,11 +249,25 @@ def create_model() -> genanki.Model:
     )
 
 
+def create_model() -> genanki.Model:
+    return _create_model(MODEL_ID, MODEL_NAME)
+
+
+def _create_decks(
+    parent_deck_id: int,
+    deck_name: str,
+    subdeck_id: int,
+    subdeck_name: str,
+    description: str,
+) -> tuple[genanki.Deck, genanki.Deck]:
+    parent = genanki.Deck(parent_deck_id, deck_name)
+    subdeck = genanki.Deck(subdeck_id, subdeck_name, description=description)
+    return parent, subdeck
+
+
 def create_decks() -> tuple[genanki.Deck, genanki.Deck]:
     """Return the empty parent deck 中文 and the card-holding subdeck."""
-    parent = genanki.Deck(PARENT_DECK_ID, DECK_NAME)
-    subdeck = genanki.Deck(SUBDECK_ID, SUBDECK_NAME, description=DECK_DESCRIPTION)
-    return parent, subdeck
+    return _create_decks(PARENT_DECK_ID, DECK_NAME, SUBDECK_ID, SUBDECK_NAME, DECK_DESCRIPTION)
 
 
 def image_tag(image_name: str | None) -> str:
@@ -231,6 +303,7 @@ def make_note_fields(
         sound_tag(audio_names, card.word, tts.WORD_RATE),  # AudioWord
         sound_tag(audio_names, card.sentence, tts.SENTENCE_RATE),  # AudioSentence
         image_tag(image_name),  # Image (back side only)
+        card.grammar_note_ru,  # GrammarNote (hidden when empty via conditional)
     ]
 
 
@@ -238,6 +311,203 @@ def sound_tag(audio_names: dict[tuple[str, str], str] | None, text: str, rate: s
     if not audio_names or not audio_names.get((text, rate)):
         return ""
     return f"[sound:{audio_names[(text, rate)]}]"
+
+
+@dataclass(frozen=True)
+class CombinedBuildResult:
+    output_path: Path
+    deck_name: str
+    subdeck_names: tuple[str, ...]
+    note_count: int
+    card_count: int
+    model_ids: tuple[int, ...]
+    parent_deck_id: int
+    subdeck_ids: tuple[int, ...]
+    audio_file_count: int
+    image_file_count: int
+
+
+@dataclass(frozen=True)
+class _DeckConfig:
+    cards_path: Path
+    official_path: Path
+    output_path: Path
+    deck_name: str
+    subdeck_name: str
+    parent_deck_id: int
+    subdeck_id: int
+    model_id: int
+    model_name: str
+    deck_description: str
+    guid_seed: str
+    tags: tuple[str, ...]
+    images_manifest: Path
+    expected_count: int
+    level_label: str
+    base_official_path: Path | None = None
+    allow_official_duplicates: bool = False
+
+
+def _prepare_level(
+    config: _DeckConfig,
+    run_validation: bool,
+    audio: bool,
+    audio_dir: Path,
+    images_enabled: bool,
+    images_dir: Path,
+) -> tuple[genanki.Model, genanki.Deck, int, set[Path], set[Path]]:
+    """Validate one level and return its model, subdeck, card count and media."""
+    cards_path = Path(config.cards_path)
+    official_path = Path(config.official_path)
+
+    if run_validation:
+        result = validate(
+            cards_path,
+            official_path,
+            expected_count=config.expected_count,
+            level_label=config.level_label,
+            base_official_path=config.base_official_path,
+            allow_official_duplicates=config.allow_official_duplicates,
+        )
+        if result["errors"]:
+            first = "\n".join(f"  - {e}" for e in result["errors"][:20])
+            raise ValueError(f"Deck validation failed with {len(result['errors'])} error(s):\n{first}")
+        cards = result["cards"]
+        official = result["official"]
+    else:
+        cards = load_cards(cards_path)
+        official = load_official(official_path)
+
+    base_words: set[str] = set()
+    if config.base_official_path is not None:
+        base_words = {w.word for w in load_official(config.base_official_path)}
+    vocabulary = base_words | {w.word for w in official}
+    audio_names: dict[tuple[str, str], str] = {}
+    audio_files: set[Path] = set()
+    if audio:
+        jobs = [(card.word, tts.WORD_RATE) for card in cards] + [
+            (card.sentence, tts.SENTENCE_RATE) for card in cards
+        ]
+        paths = tts.generate_audio(jobs, audio_dir=audio_dir)
+        audio_names = {key: path.name for key, path in paths.items()}
+        audio_files = set(paths.values())
+
+    image_names: dict[int, str] = {}
+    image_files: set[Path] = set()
+    if images_enabled:
+        images_dir = Path(images_dir)
+        for rank, entry in images.load_manifest(config.images_manifest).items():
+            path = images_dir / entry.get("file", "")
+            if entry.get("file") and path.exists():
+                image_names[rank] = path.name
+                image_files.add(path)
+
+    model = _create_model(config.model_id, config.model_name)
+    subdeck = genanki.Deck(
+        config.subdeck_id, config.subdeck_name, description=config.deck_description
+    )
+
+    allowed: set[str] = set(base_words)
+    for card in cards:
+        allowed.add(card.word)
+        fields = make_note_fields(
+            card, allowed, vocabulary, audio_names, image_names.get(card.rank)
+        )
+        guid = genanki.guid_for(config.guid_seed, f"{card.rank:03d}", card.word)
+        note = genanki.Note(
+            model=model,
+            fields=fields,
+            tags=list(config.tags),
+            guid=guid,
+            due=card.rank,
+        )
+        subdeck.add_note(note)
+
+    return model, subdeck, len(cards), audio_files, image_files
+
+
+def _build(config: _DeckConfig, run_validation: bool, audio: bool, audio_dir: Path,
+           images_enabled: bool, images_dir: Path) -> BuildResult:
+    output_path = Path(config.output_path)
+    _model, subdeck, card_count, audio_files, image_files = _prepare_level(
+        config,
+        run_validation=run_validation,
+        audio=audio,
+        audio_dir=audio_dir,
+        images_enabled=images_enabled,
+        images_dir=images_dir,
+    )
+    parent = genanki.Deck(config.parent_deck_id, config.deck_name)
+
+    package = genanki.Package([parent, subdeck])
+    package.media_files = [str(p) for p in sorted(audio_files | image_files)]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    package.write_to_file(str(output_path))
+
+    return BuildResult(
+        output_path=output_path,
+        deck_name=config.deck_name,
+        subdeck_name=config.subdeck_name,
+        note_count=card_count,
+        card_count=card_count,
+        model_id=config.model_id,
+        parent_deck_id=config.parent_deck_id,
+        subdeck_id=config.subdeck_id,
+        audio_file_count=len(audio_files),
+        image_file_count=len(image_files),
+    )
+
+
+def _hsk1_config(
+    cards_path: Path = CARDS_TSV,
+    official_path: Path = OFFICIAL_TSV,
+    output_path: Path = DEFAULT_OUTPUT,
+    images_manifest: Path = images.IMAGES_JSON,
+) -> _DeckConfig:
+    return _DeckConfig(
+        cards_path=cards_path,
+        official_path=official_path,
+        output_path=output_path,
+        deck_name=DECK_NAME,
+        subdeck_name=SUBDECK_NAME,
+        parent_deck_id=PARENT_DECK_ID,
+        subdeck_id=SUBDECK_ID,
+        model_id=MODEL_ID,
+        model_name=MODEL_NAME,
+        deck_description=DECK_DESCRIPTION,
+        guid_seed="zhongwen-hsk1-2025",
+        tags=("HSK1", "HSK3.0"),
+        images_manifest=images_manifest,
+        expected_count=EXPECTED_COUNT,
+        level_label="HSK 1",
+    )
+
+
+def _hsk2_config(
+    cards_path: Path = HSK2_CARDS_TSV,
+    official_path: Path = HSK2_OFFICIAL_TSV,
+    output_path: Path = HSK2_DEFAULT_OUTPUT,
+    images_manifest: Path = images.HSK2_IMAGES_JSON,
+) -> _DeckConfig:
+    return _DeckConfig(
+        cards_path=cards_path,
+        official_path=official_path,
+        output_path=output_path,
+        deck_name=DECK_NAME,
+        subdeck_name=HSK2_SUBDECK_NAME,
+        parent_deck_id=PARENT_DECK_ID,
+        subdeck_id=HSK2_SUBDECK_ID,
+        model_id=HSK2_MODEL_ID,
+        model_name=HSK2_MODEL_NAME,
+        deck_description=HSK2_DECK_DESCRIPTION,
+        guid_seed=HSK2_GUID_SEED,
+        tags=HSK2_TAGS,
+        images_manifest=images_manifest,
+        expected_count=HSK2_EXPECTED_COUNT,
+        level_label="HSK 2",
+        base_official_path=OFFICIAL_TSV,
+        allow_official_duplicates=True,
+    )
 
 
 def build_deck(
@@ -251,79 +521,110 @@ def build_deck(
     images_dir: Path = images.IMAGES_DIR,
     images_manifest: Path = images.IMAGES_JSON,
 ) -> BuildResult:
-    """Validate the sources and write the ``.apkg`` package.
+    """Validate the sources and write the HSK 1 ``.apkg`` package.
 
     Raises ValueError if validation fails, so a broken deck is never written.
     """
-    cards_path = Path(cards_path)
-    official_path = Path(official_path)
+    return _build(
+        _hsk1_config(cards_path, official_path, output_path, images_manifest),
+        run_validation=run_validation,
+        audio=audio,
+        audio_dir=audio_dir,
+        images_enabled=images_enabled,
+        images_dir=images_dir,
+    )
+
+
+def build_hsk2_deck(
+    cards_path: Path = HSK2_CARDS_TSV,
+    official_path: Path = HSK2_OFFICIAL_TSV,
+    output_path: Path = HSK2_DEFAULT_OUTPUT,
+    run_validation: bool = True,
+    audio: bool = True,
+    audio_dir: Path = tts.AUDIO_DIR,
+    images_enabled: bool = True,
+    images_dir: Path = images.IMAGES_DIR,
+    images_manifest: Path = images.HSK2_IMAGES_JSON,
+) -> BuildResult:
+    """Validate the sources and write the HSK 2 ``.apkg`` package."""
+    return _build(
+        _hsk2_config(cards_path, official_path, output_path, images_manifest),
+        run_validation=run_validation,
+        audio=audio,
+        audio_dir=audio_dir,
+        images_enabled=images_enabled,
+        images_dir=images_dir,
+    )
+
+
+def build_combined_deck(
+    output_path: Path = COMBINED_OUTPUT,
+    run_validation: bool = True,
+    audio: bool = True,
+    audio_dir: Path = tts.AUDIO_DIR,
+    images_enabled: bool = True,
+    images_dir: Path = images.IMAGES_DIR,
+    hsk1_cards_path: Path = CARDS_TSV,
+    hsk1_official_path: Path = OFFICIAL_TSV,
+    hsk1_images_manifest: Path = images.IMAGES_JSON,
+    hsk2_cards_path: Path = HSK2_CARDS_TSV,
+    hsk2_official_path: Path = HSK2_OFFICIAL_TSV,
+    hsk2_images_manifest: Path = images.HSK2_IMAGES_JSON,
+) -> CombinedBuildResult:
+    """Build one ``.apkg`` with parent 中文 and both HSK subdecks.
+
+    Raises ValueError if validation fails, so a broken deck is never written.
+    """
     output_path = Path(output_path)
+    configs = (
+        _hsk1_config(
+            hsk1_cards_path, hsk1_official_path, output_path, hsk1_images_manifest
+        ),
+        _hsk2_config(
+            hsk2_cards_path, hsk2_official_path, output_path, hsk2_images_manifest
+        ),
+    )
 
-    if run_validation:
-        result = validate(cards_path, official_path)
-        if result["errors"]:
-            first = "\n".join(f"  - {e}" for e in result["errors"][:20])
-            raise ValueError(f"Deck validation failed with {len(result['errors'])} error(s):\n{first}")
-        cards = result["cards"]
-        official = result["official"]
-    else:
-        cards = load_cards(cards_path)
-        official = load_official(official_path)
+    parent = genanki.Deck(PARENT_DECK_ID, DECK_NAME)
+    subdecks: list[genanki.Deck] = []
+    model_ids: list[int] = []
+    subdeck_ids: list[int] = []
+    subdeck_names: list[str] = []
+    audio_files: set[Path] = set()
+    image_files: set[Path] = set()
+    total_notes = 0
 
-    official_words = {w.word for w in official}
-    vocabulary = set(official_words)
-    audio_names: dict[tuple[str, str], str] = {}
-    media_files: list[Path] = []
-    if audio:
-        jobs = [(card.word, tts.WORD_RATE) for card in cards] + [
-            (card.sentence, tts.SENTENCE_RATE) for card in cards
-        ]
-        paths = tts.generate_audio(jobs, audio_dir=audio_dir)
-        audio_names = {key: path.name for key, path in paths.items()}
-        media_files = sorted(set(paths.values()))
-
-    image_names: dict[int, str] = {}
-    if images_enabled:
-        images_dir = Path(images_dir)
-        for rank, entry in images.load_manifest(images_manifest).items():
-            path = images_dir / entry.get("file", "")
-            if entry.get("file") and path.exists():
-                image_names[rank] = path.name
-                media_files.append(path)
-
-    model = create_model()
-    parent, subdeck = create_decks()
-
-    allowed: set[str] = set()
-    for card in cards:
-        allowed.add(card.word)
-        fields = make_note_fields(
-            card, allowed, vocabulary, audio_names, image_names.get(card.rank)
+    for config in configs:
+        model, subdeck, card_count, level_audio, level_images = _prepare_level(
+            config,
+            run_validation=run_validation,
+            audio=audio,
+            audio_dir=audio_dir,
+            images_enabled=images_enabled,
+            images_dir=images_dir,
         )
-        guid = genanki.guid_for("zhongwen-hsk1-2025", f"{card.rank:03d}", card.word)
-        note = genanki.Note(
-            model=model,
-            fields=fields,
-            tags=["HSK1", "HSK3.0"],
-            guid=guid,
-            due=card.rank,
-        )
-        subdeck.add_note(note)
+        model_ids.append(config.model_id)
+        subdeck_ids.append(config.subdeck_id)
+        subdeck_names.append(config.subdeck_name)
+        audio_files |= level_audio
+        image_files |= level_images
+        total_notes += card_count
+        subdecks.append(subdeck)
 
-    package = genanki.Package([parent, subdeck])
-    package.media_files = [str(p) for p in media_files]
+    package = genanki.Package([parent, *subdecks])
+    package.media_files = [str(p) for p in sorted(audio_files | image_files)]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     package.write_to_file(str(output_path))
 
-    return BuildResult(
+    return CombinedBuildResult(
         output_path=output_path,
         deck_name=DECK_NAME,
-        subdeck_name=SUBDECK_NAME,
-        note_count=len(cards),
-        card_count=len(cards),
-        model_id=MODEL_ID,
+        subdeck_names=tuple(subdeck_names),
+        note_count=total_notes,
+        card_count=total_notes,
+        model_ids=tuple(model_ids),
         parent_deck_id=PARENT_DECK_ID,
-        subdeck_id=SUBDECK_ID,
-        audio_file_count=len(media_files) - len(image_names),
-        image_file_count=len(image_names),
+        subdeck_ids=tuple(subdeck_ids),
+        audio_file_count=len(audio_files),
+        image_file_count=len(image_files),
     )

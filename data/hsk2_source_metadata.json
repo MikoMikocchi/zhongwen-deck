@@ -1,0 +1,18 @@
+{
+  "source_url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf",
+  "syllabus_page": "https://www.chinesetest.cn/syllabus",
+  "source_sha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "source_pages": "87-92",
+  "edition": "2025-11",
+  "implementation_date": "2026-07-01",
+  "count": 200,
+  "first_number": 301,
+  "last_number": 500,
+  "notes": [
+    "Extracted directly from the official PDF table (columns: 序号/等级/词语/拼音/词性).",
+    "Rows 301-500 are the 200 new words introduced at HSK 2 (HSK 3.0).",
+    "Trailing sense digits were stripped from word_raw (别1 -> 别, 打1 -> 打, 等1 -> 等, 点2 -> 点, 花1/花2 -> 花, 面1 -> 面, 站1 -> 站).",
+    "The cleaned list intentionally keeps homographs introduced as separate senses at HSK 2: 花 (verb/noun) and 过 (guò verb / guo particle). 点 was already introduced at HSK 1 and gains a second sense at HSK 2.",
+    "Pinyin apostrophe normalized; part of speech is empty where the official table leaves it empty."
+  ]
+}

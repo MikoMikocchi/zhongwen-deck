@@ -12,9 +12,11 @@ Two-step API (https://irasutoya.euiyun.com):
 ``/api/semantic`` is limited to 30 requests per minute; this module waits
 2.5 s between calls.  ``/api/items`` is not rate limited.
 
-Images are stored as ``data/images/zhongwen_NNNN.png`` (NNNN = card rank) and
-recorded in ``data/images.json`` together with the query that found them and
-the matched illustration title, so every picture can be audited.
+Images are stored as ``data/images/zhongwen_NNNN.png`` for HSK 1 and
+``data/images/zhongwen_hsk2_NNNN.png`` for HSK 2 (NNNN = card rank) and
+recorded in ``data/images.json`` / ``data/hsk2_images.json`` together with the
+query that found them and the matched illustration title, so every picture can
+be audited.
 """
 
 from __future__ import annotations
@@ -39,7 +41,12 @@ HEADERS = {
 
 QUERIES_TSV = ROOT / "data" / "image_queries.tsv"
 IMAGES_JSON = ROOT / "data" / "images.json"
+HSK2_QUERIES_TSV = ROOT / "data" / "hsk2_image_queries.tsv"
+HSK2_IMAGES_JSON = ROOT / "data" / "hsk2_images.json"
 IMAGES_DIR = ROOT / "data" / "images"
+
+IMAGE_PREFIX = "zhongwen_"
+HSK2_IMAGE_PREFIX = "zhongwen_hsk2_"
 
 INTERVAL = 2.5  # seconds between /api/semantic calls
 THRESHOLD = 0.55  # minimum title score, same as the Korean deck
@@ -144,8 +151,8 @@ def download(url: str, dest: Path, session: requests.Session) -> bool:
         return False
 
 
-def image_filename(rank: int) -> str:
-    return f"zhongwen_{rank:04d}.png"
+def image_filename(rank: int, prefix: str = IMAGE_PREFIX) -> str:
+    return f"{prefix}{rank:04d}.png"
 
 
 def load_queries(path: Path = QUERIES_TSV) -> dict[int, list[str]]:
@@ -185,6 +192,7 @@ def fetch_images(
     force: bool = False,
     manifest_path: Path = IMAGES_JSON,
     images_dir: Path = IMAGES_DIR,
+    filename_prefix: str = IMAGE_PREFIX,
 ) -> dict[int, dict]:
     """Download illustrations for the requested ranks and update the manifest."""
     images_dir = Path(images_dir)
@@ -198,7 +206,7 @@ def fetch_images(
     for rank in sorted(queries):
         if only is not None and rank not in only:
             continue
-        fname = image_filename(rank)
+        fname = image_filename(rank, filename_prefix)
         entry = manifest.get(rank)
         if not force and entry and (images_dir / fname).exists():
             skip += 1

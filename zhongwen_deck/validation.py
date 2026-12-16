@@ -7,6 +7,8 @@ from pathlib import Path
 
 from .core import (
     CARDS_TSV,
+    HSK2_CARDS_TSV,
+    HSK2_OFFICIAL_TSV,
     OFFICIAL_TSV,
     analyze_sentence,
     highlight_sentence,
@@ -16,6 +18,7 @@ from .core import (
 )
 
 EXPECTED_COUNT = 300
+HSK2_EXPECTED_COUNT = 200
 PUNCT_ENDINGS = ("。", "？", "！", "…")
 
 
@@ -23,22 +26,40 @@ def validate(
     cards_path: Path = CARDS_TSV,
     official_path: Path = OFFICIAL_TSV,
     draft: bool = False,
+    *,
+    expected_count: int = EXPECTED_COUNT,
+    level_label: str = "HSK 1",
+    base_official_path: Path | None = None,
+    allow_official_duplicates: bool = False,
 ) -> dict:
     """Check completeness, official pinyin, strict N+1 closure and highlighting.
 
-    With ``draft=True`` fewer than 300 cards are tolerated, which is handy while
+    With ``draft=True`` fewer cards are tolerated, which is handy while
     authoring.  Every other rule is always enforced.
+
+    HSK 2 passes ``base_official_path`` (the HSK 1 list) so all HSK 1 words are
+    available for N+1 sentences, and ``allow_official_duplicates=True`` because
+    the official HSK 2 table introduces 花 and 过 as separate senses.
     """
     official = load_official(official_path)
     cards = load_cards(cards_path)
-    official_by_word = {w.word: w for w in official}
-    vocabulary = set(official_by_word)
+    official_by_word: dict[str, list] = {}
+    for word in official:
+        official_by_word.setdefault(word.word, []).append(word)
+
+    base_words: set[str] = set()
+    if base_official_path is not None:
+        base_words = {w.word for w in load_official(base_official_path)}
+    vocabulary = base_words | set(official_by_word)
+
     errors: list[str] = []
     warnings: list[str] = []
 
-    if len(official) != EXPECTED_COUNT:
-        errors.append(f"Official list has {len(official)} words, expected {EXPECTED_COUNT}")
-    if len(official_by_word) != len(official):
+    if len(official) != expected_count:
+        errors.append(
+            f"Official list has {len(official)} words, expected {expected_count}"
+        )
+    if not allow_official_duplicates and len(official_by_word) != len(official):
         errors.append("Official list contains duplicate words")
 
     # --- Structure / completeness -----------------------------------------
@@ -47,21 +68,33 @@ def validate(
         errors.append("Ranks must be contiguous starting at 1 and in ascending order")
 
     word_counts = Counter(c.word for c in cards)
-    dupes = sorted(w for w, n in word_counts.items() if n > 1)
-    if dupes:
-        errors.append(f"Duplicate words in cards: {dupes}")
-
     extra = sorted(set(word_counts) - set(official_by_word))
     if extra:
-        errors.append(f"Words not in the official HSK 1 list: {extra}")
+        errors.append(f"Words not in the official {level_label} list: {extra}")
 
-    missing = sorted(set(official_by_word) - set(word_counts))
+    if allow_official_duplicates:
+        for word, count in sorted(word_counts.items()):
+            available = len(official_by_word.get(word, []))
+            if count > available:
+                errors.append(
+                    f"Word {word!r} appears in {count} cards, "
+                    f"but only {available} official entries exist"
+                )
+    else:
+        dupes = sorted(w for w, n in word_counts.items() if n > 1)
+        if dupes:
+            errors.append(f"Duplicate words in cards: {dupes}")
+
+    missing_counter = Counter(w.word for w in official) - word_counts
+    missing = sorted(missing_counter.elements())
     if missing and not draft:
-        errors.append(f"Official HSK 1 words missing from deck ({len(missing)}): {missing}")
+        errors.append(
+            f"Official {level_label} words missing from deck ({len(missing)}): {missing}"
+        )
     elif missing:
         warnings.append(f"[draft] {len(missing)} official words not placed yet")
-    if len(cards) != EXPECTED_COUNT and not draft:
-        errors.append(f"Deck has {len(cards)} cards, expected {EXPECTED_COUNT}")
+    if len(cards) != expected_count and not draft:
+        errors.append(f"Deck has {len(cards)} cards, expected {expected_count}")
 
     # --- Per-card checks ---------------------------------------------------
     rank_of = {c.word: c.rank for c in cards}
@@ -71,11 +104,14 @@ def validate(
 
     for idx, card in enumerate(cards):
         label = f"rank {card.rank:03d} {card.word}"
-        off = official_by_word.get(card.word)
-        if off is None:
+        entries = official_by_word.get(card.word)
+        if not entries:
             continue
-        if card.pinyin != off.pinyin:
-            errors.append(f"{label}: pinyin {card.pinyin!r} != official {off.pinyin!r}")
+        official_pinyins = [off.pinyin for off in entries]
+        if card.pinyin not in official_pinyins:
+            errors.append(
+                f"{label}: pinyin {card.pinyin!r} != official {official_pinyins!r}"
+            )
         for field_name, value in (
             ("translation_ru", card.translation_ru),
             ("sentence", card.sentence),
@@ -89,14 +125,19 @@ def validate(
         if not card.sentence_ru.endswith((".", "!", "?", "…")):
             warnings.append(f"{label}: Russian sentence translation has no final punctuation")
 
-        # Allowed words are those already placed before or at this card.
-        allowed = {c.word for c in cards[: idx + 1]}
+        # Allowed words are the previous levels plus everything placed up to
+        # and including this card.
+        allowed = base_words | {c.word for c in cards[: idx + 1]}
         info = analyze_sentence(card.sentence, card.word, allowed, vocabulary)
         if info["unknown"]:
             detail = []
             for tok in info["unknown"]:
                 r = rank_of.get(tok)
-                detail.append(f"{tok} (rank {r})" if r else f"{tok} (not in HSK 1)")
+                detail.append(
+                    f"{tok} (rank {r})"
+                    if r
+                    else f"{tok} (not in {level_label})"
+                )
             errors.append(
                 f"{label}: sentence uses not-yet-learned tokens: {', '.join(detail)} | {card.sentence}"
             )
@@ -138,3 +179,20 @@ def validate(
         "cards": cards,
         "official": official,
     }
+
+
+def validate_hsk2(
+    cards_path: Path = HSK2_CARDS_TSV,
+    official_path: Path = HSK2_OFFICIAL_TSV,
+    draft: bool = False,
+) -> dict:
+    """Validate the HSK 2 subdeck against HSK 1 + HSK 2 vocabulary."""
+    return validate(
+        cards_path,
+        official_path,
+        draft,
+        expected_count=HSK2_EXPECTED_COUNT,
+        level_label="HSK 2",
+        base_official_path=OFFICIAL_TSV,
+        allow_official_duplicates=True,
+    )

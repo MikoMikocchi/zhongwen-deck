@@ -12,9 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 OFFICIAL_TSV = DATA_DIR / "hsk1_official.tsv"
 CARDS_TSV = DATA_DIR / "cards.tsv"
+HSK2_OFFICIAL_TSV = DATA_DIR / "hsk2_official.tsv"
+HSK2_CARDS_TSV = DATA_DIR / "hsk2_cards.tsv"
 
 WORD_RE = re.compile(r"[\u3400-\u9fff]")
 CJK_PUNCT = "，。！？、；：“”‘’（）《》…—·"
+
+# Bound morphemes that are introduced as cards before the words built from
+# them (e.g. 我 + 们 -> 我们, 上 + 面 -> 上面).  When such a suffix is the
+# target, only the suffix is highlighted inside an otherwise-allowed word.
+BOUND_SUFFIXES = {"们", "面"}
 
 
 @dataclass(frozen=True)
@@ -37,6 +44,7 @@ class Card:
     sentence: str
     sentence_pinyin: str
     sentence_ru: str
+    grammar_note_ru: str = ""
 
 
 def load_official(path: Path = OFFICIAL_TSV) -> list[OfficialWord]:
@@ -68,6 +76,7 @@ def load_cards(path: Path = CARDS_TSV) -> list[Card]:
             sentence=r["sentence"].strip(),
             sentence_pinyin=r["sentence_pinyin"].strip(),
             sentence_ru=r["sentence_ru"].strip(),
+            grammar_note_ru=r.get("grammar_note_ru", "").strip(),
         )
         for r in rows
     ]
@@ -117,7 +126,7 @@ def analyze_sentence(
     """Tokenise a sentence and check that only the target word is new.
 
     Returns a dict with tokens, unknown tokens, highlight spans and the
-    special handling for the bound suffix 们.
+    special handling for bound suffixes (们, 面).
     """
     tokens = tokenize_fmm(sentence, vocabulary)
     unknown: list[str] = []
@@ -135,22 +144,22 @@ def analyze_sentence(
         spans.append((start, end))
 
         is_allowed = token in allowed
-        # 们 is a bound suffix.  Its card comes before the plural pronouns,
-        # so a pronoun built from an already learned base + 们 counts as
-        # "base + the new suffix".
-        special_men = (
-            target == "们"
-            and len(token) >= 2
-            and token[-1] == "们"
-            and token[:-1] in allowed
+        # Bound suffixes (们, 面) have cards before the words built from them,
+        # so a longer word made of an already learned base + the new suffix
+        # counts as "base + the new suffix".
+        special_suffix = (
+            target in BOUND_SUFFIXES
+            and len(token) > len(target)
+            and token.endswith(target)
+            and token[: -len(target)] in allowed
         )
-        if not is_allowed and not special_men:
+        if not is_allowed and not special_suffix:
             unknown.append(token)
         if token == target:
             target_spans.append((start, end))
-        elif special_men:
-            # Highlight only the suffix character 们.
-            target_spans.append((end - 1, end))
+        elif special_suffix:
+            # Highlight only the suffix character(s), e.g. 们 in 我们.
+            target_spans.append((end - len(target), end))
 
     return {
         "tokens": tokens,

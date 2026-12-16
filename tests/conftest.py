@@ -9,8 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from zhongwen_deck.core import load_cards, load_official  # noqa: E402
-from zhongwen_deck.validation import validate  # noqa: E402
+from zhongwen_deck.core import (  # noqa: E402
+    HSK2_CARDS_TSV,
+    HSK2_OFFICIAL_TSV,
+    load_cards,
+    load_official,
+)
+from zhongwen_deck.validation import validate, validate_hsk2  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -26,3 +31,18 @@ def cards():
 @pytest.fixture(scope="session")
 def validation_result():
     return validate()
+
+
+@pytest.fixture(scope="session")
+def hsk2_official():
+    return load_official(HSK2_OFFICIAL_TSV)
+
+
+@pytest.fixture(scope="session")
+def hsk2_cards():
+    return load_cards(HSK2_CARDS_TSV)
+
+
+@pytest.fixture(scope="session")
+def hsk2_validation_result():
+    return validate_hsk2()

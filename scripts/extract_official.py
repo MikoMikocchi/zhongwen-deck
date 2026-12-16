@@ -1,12 +1,14 @@
-"""Extract the 300 HSK 1 (2025 syllabus, effective 2026-07-01) words
-directly from the official Syllabus for the Chinese Proficiency Test PDF.
+"""Extract the HSK 1 (300 words) or HSK 2 (200 words) vocabulary from the
+official 2025 Syllabus for the Chinese Proficiency Test PDF (HSK 3.0).
 
 Usage:
     python scripts/extract_official.py
+    python scripts/extract_official.py --level hsk2
     python scripts/extract_official.py --pdf path/to/syllabus.pdf --check-only
 
 The PDF is downloaded from chinesetest.cn (the official Chinese Tests
-Service Website) and cached in .cache/.  The output is data/hsk1_official.tsv.
+Service Website) and cached in .cache/.  The output is data/hsk1_official.tsv
+or data/hsk2_official.tsv.
 """
 
 from __future__ import annotations
@@ -32,6 +34,26 @@ SYLLABUS_PAGE = "https://www.chinesetest.cn/syllabus"
 SOURCE_EDITION = "2025-11"
 IMPLEMENTATION_DATE = "2026-07-01"
 EXPECTED_COUNT = 300
+HSK2_EXPECTED_COUNT = 200
+
+LEVELS = {
+    "hsk1": {
+        "level": 1,
+        "first_number": 1,
+        "count": EXPECTED_COUNT,
+        "signature": ["1", "1", "爱", "ài", "动", "2"],
+        "out": DATA_DIR / "hsk1_official.tsv",
+        "metadata": DATA_DIR / "source_metadata.json",
+    },
+    "hsk2": {
+        "level": 2,
+        "first_number": 301,
+        "count": HSK2_EXPECTED_COUNT,
+        "signature": ["301", "2", "啊", "a", "助"],
+        "out": DATA_DIR / "hsk2_official.tsv",
+        "metadata": DATA_DIR / "hsk2_source_metadata.json",
+    },
+}
 
 # Column headers are repeated on every table page, and the official PDF
 # repeats a "汉考国际" watermark/footer on every page.
@@ -107,28 +129,44 @@ def page_lines(doc, page_index: int) -> list[str]:
     return out
 
 
-def find_start_page(doc) -> int:
-    """Find the first page of the HSK 1 vocabulary table."""
+def find_start_page(doc, signature: list[str]) -> int:
+    """Find the first page of a vocabulary table (identified by its first row)."""
+    width = len(signature)
     for i in range(doc.page_count):
         lines = page_lines(doc, i)
-        # Header lines have already been stripped by page_lines().
-        if lines[:6] == ["1", "1", "爱", "ài", "动", "2"]:
-            return i
-    raise RuntimeError("Could not locate the HSK 1 vocabulary table in the PDF")
+        # Header lines have already been stripped by page_lines().  The HSK 2
+        # table starts partway down page 87, after the last HSK 1 rows.
+        for start in range(0, len(lines) - width + 1):
+            if lines[start : start + width] == signature:
+                return i
+    raise RuntimeError(f"Could not locate vocabulary table starting with {signature} in the PDF")
 
 
-def parse_rows(doc) -> list[dict]:
-    start = find_start_page(doc)
+def parse_rows(
+    doc,
+    *,
+    level: int = 1,
+    first_number: int = 1,
+    count: int = ROW_COUNT,
+    signature: list[str] | None = None,
+) -> list[dict]:
+    if signature is None:
+        signature = (
+            ["1", "1", "爱", "ài", "动", "2"]
+            if level == 1
+            else LEVELS[f"hsk{level}"]["signature"]
+        )
+    start = find_start_page(doc, signature)
     rows: list[dict] = []
-    expected = 1
+    expected = first_number
+    last_number = first_number + count - 1
     page_idx = start
-    # Keep a rolling buffer of (pdf_page_number, text) for the current page.
-    while expected <= ROW_COUNT:
+    while expected <= last_number:
         if page_idx >= doc.page_count:
             raise RuntimeError(f"Reached end of PDF while looking for row {expected}")
         lines = page_lines(doc, page_idx)
         i = 0
-        while i < len(lines) and expected <= ROW_COUNT:
+        while i < len(lines) and expected <= last_number:
             if lines[i] != str(expected):
                 i += 1
                 continue
@@ -142,7 +180,7 @@ def parse_rows(doc) -> list[dict]:
             level_raw = lines[i + 1]
             raw_word = lines[i + 2]
             pinyin_raw = lines[i + 3]
-            if not re.match(r"^1(（\d+）)*$", level_raw):
+            if not re.match(rf"^{level}(（[\d-]+）)*$", level_raw):
                 raise RuntimeError(
                     f"Row {expected}: unexpected level cell {level_raw!r} "
                     f"on PDF page {page_idx + 1}"
@@ -187,11 +225,14 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--level", choices=sorted(LEVELS), default="hsk1")
     parser.add_argument("--pdf", type=Path, default=CACHE_DIR / "hsk_syllabus_1219.pdf")
-    parser.add_argument("--out", type=Path, default=DATA_DIR / "hsk1_official.tsv")
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--force-download", action="store_true")
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
+    spec = LEVELS[args.level]
+    out_path = args.out or spec["out"]
 
     pdf_path = args.pdf
     if not pdf_path.exists():
@@ -202,22 +243,42 @@ def main() -> int:
     import pymupdf  # imported lazily so --help works without the dependency
 
     doc = pymupdf.open(pdf_path)
-    rows = parse_rows(doc)
-    if len(rows) != EXPECTED_COUNT:
-        raise RuntimeError(f"Expected {EXPECTED_COUNT} rows, got {len(rows)}")
-    if [r["number"] for r in rows] != list(range(1, EXPECTED_COUNT + 1)):
-        raise RuntimeError("Row numbering is not contiguous 1..300")
-    if len({r["word"] for r in rows}) != EXPECTED_COUNT:
+    count = spec["count"]
+    first_number = spec["first_number"]
+    rows = parse_rows(doc, level=spec["level"], first_number=first_number, count=count)
+    if len(rows) != count:
+        raise RuntimeError(f"Expected {count} rows, got {len(rows)}")
+    if [r["number"] for r in rows] != list(range(first_number, first_number + count)):
+        raise RuntimeError(
+            f"Row numbering is not contiguous {first_number}..{first_number + count - 1}"
+        )
+    if args.level == "hsk1" and len({r["word"] for r in rows}) != count:
         dupes = sorted({r["word"] for r in rows if [x["word"] for x in rows].count(r["word"]) > 1})
         raise RuntimeError(f"Duplicate cleaned words in HSK 1 table: {dupes}")
 
     if args.check_only:
-        existing = list(csv.DictReader(args.out.open(encoding="utf-8"), delimiter="\t"))
+        existing = list(csv.DictReader(out_path.open(encoding="utf-8"), delimiter="\t"))
         same = source_rows_match(rows, existing)
-        print(f"Checked {len(rows)} rows against {args.out}: {'OK' if same else 'DIFFERENT'}")
+        print(f"Checked {len(rows)} rows against {out_path}: {'OK' if same else 'DIFFERENT'}")
         return 0 if same else 1
 
-    write_tsv(rows, args.out)
+    write_tsv(rows, out_path)
+    if args.level == "hsk1":
+        notes = [
+            "Extracted directly from the official PDF table (columns: 序号/等级/词语/拼音/词性).",
+            "Trailing sense digits were stripped from word_raw (本1 -> 本, 点1 -> 点, 和1 -> 和, 会1 -> 会, 两1 -> 两, 喂1 -> 喂).",
+            "Pinyin apostrophe normalized (nǚ’ér -> nǚ'ér); 谁 uses the primary reading shéi (the syllabus lists shéi/shuí).",
+            "The official level column also records later levels in parentheses, e.g. 1（4）; every row is introduced at HSK 1.",
+            "Part of speech is empty where the official table leaves it empty.",
+        ]
+    else:
+        notes = [
+            "Extracted directly from the official PDF table (columns: 序号/等级/词语/拼音/词性).",
+            "Rows 301-500 are the 200 new words introduced at HSK 2 (HSK 3.0).",
+            "Trailing sense digits were stripped from word_raw (别1 -> 别, 打1 -> 打, 等1 -> 等, 点2 -> 点, 花1/花2 -> 花, 面1 -> 面, 站1 -> 站).",
+            "The cleaned list intentionally keeps homographs introduced as separate senses at HSK 2: 花 (verb/noun) and 过 (guò verb / guo particle). 点 was already introduced at HSK 1 and gains a second sense at HSK 2.",
+            "Pinyin apostrophe normalized; part of speech is empty where the official table leaves it empty.",
+        ]
     meta = {
         "source_url": OFFICIAL_PDF_URL,
         "syllabus_page": SYLLABUS_PAGE,
@@ -226,18 +287,14 @@ def main() -> int:
         "edition": SOURCE_EDITION,
         "implementation_date": IMPLEMENTATION_DATE,
         "count": len(rows),
-        "notes": [
-            "Extracted directly from the official PDF table (columns: 序号/等级/词语/拼音/词性).",
-            "Trailing sense digits were stripped from word_raw (本1 -> 本, 点1 -> 点, 和1 -> 和, 会1 -> 会, 两1 -> 两, 喂1 -> 喂).",
-            "Pinyin apostrophe normalized (nǚ’ér -> nǚ'ér); 谁 uses the primary reading shéi (the syllabus lists shéi/shuí).",
-            "The official level column also records later levels in parentheses, e.g. 1（4）; every row is introduced at HSK 1.",
-            "Part of speech is empty where the official table leaves it empty.",
-        ],
+        "first_number": first_number,
+        "last_number": rows[-1]["number"],
+        "notes": notes,
     }
-    (DATA_DIR / "source_metadata.json").write_text(
+    spec["metadata"].write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"Wrote {len(rows)} rows -> {args.out}")
+    print(f"Wrote {len(rows)} rows -> {out_path}")
     print(f"SHA-256 of official PDF: {meta['source_sha256']}")
     print(f"Pages {meta['source_pages']}")
     return 0
