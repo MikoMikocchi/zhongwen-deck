@@ -7,9 +7,9 @@ The layout is deliberately minimal:
   example sentence with the target highlighted, its pinyin and its Russian
   translation;
 * plain white (or plain dark) background, no images or decoration;
-* free speech on the back only: the word, a short pause, then the sentence,
-  generated with the Microsoft Edge voices via ``edge-tts``.  Anki plays the
-  ``[sound:]`` tags of one card side in order, so the pause is a silent mp3;
+* free speech on the back only: the word, then the sentence, generated with
+  the Microsoft Edge voices via ``edge-tts``.  Anki plays the ``[sound:]`` tags
+  of one card side in order, so two sound tags are enough for the pause;
 * an irasutoya illustration on the back only (see ``zhongwen_deck.images``).
 """
 
@@ -62,8 +62,6 @@ FIELD_NAMES = (
 # --- Templates -------------------------------------------------------------
 FRONT_TEMPLATE = "{{Hanzi}}"
 
-SILENCE_PLACEHOLDER = "{{SilenceTag}}"
-
 BACK_TEMPLATE = """<div class="word">{{Hanzi}}</div>
 <div class="pinyin">{{Pinyin}}</div>
 <div class="translation">{{Translation}}</div>
@@ -72,7 +70,7 @@ BACK_TEMPLATE = """<div class="word">{{Hanzi}}</div>
 <div class="sentence">{{SentenceHTML}}</div>
 <div class="sentence-pinyin">{{SentencePinyin}}</div>
 <div class="sentence-translation">{{SentenceTranslation}}</div>
-<div class="audio">{{AudioWord}}{{SilenceTag}}{{AudioSentence}}</div>"""
+<div class="audio">{{AudioWord}} {{AudioSentence}}</div>"""
 
 # --- Styling ---------------------------------------------------------------
 # The front has no wrapper element, so .card itself carries the large hanzi
@@ -134,9 +132,9 @@ CSS = """.card {
   line-height: 1.45;
 }
 .hl {
-  background-color: #fff1a8;
-  border-radius: 3px;
-  padding: 0 2px;
+  color: #6d4fc4;
+  border-bottom: 2px solid #6d4fc4;
+  padding-bottom: 1px;
 }
 .audio {
   margin-top: 10px;
@@ -160,8 +158,8 @@ CSS = """.card {
 }
 .card.nightMode .hl,
 .card.night_mode .hl {
-  background-color: #5c4a00;
-  color: #ffffff;
+  color: #cba6f7;
+  border-bottom-color: #cba6f7;
 }
 """
 
@@ -180,16 +178,14 @@ class BuildResult:
     image_file_count: int = 0
 
 
-def create_model(silence_name: str | None = None) -> genanki.Model:
-    # The silent tag sits between the word and sentence sounds, so Anki plays
-    # them in order with a short pause.
-    silence_tag = f"[sound:{silence_name}]" if silence_name else ""
-    afmt = BACK_TEMPLATE.replace(SILENCE_PLACEHOLDER, silence_tag)
+def create_model() -> genanki.Model:
+    # Anki plays the [sound:] tags of one card side in order, so the word
+    # sound followed by the sentence sound needs no silence file.
     return genanki.Model(
         MODEL_ID,
         MODEL_NAME,
         fields=[{"name": name} for name in FIELD_NAMES],
-        templates=[{"name": TEMPLATE_NAME, "qfmt": FRONT_TEMPLATE, "afmt": afmt}],
+        templates=[{"name": TEMPLATE_NAME, "qfmt": FRONT_TEMPLATE, "afmt": BACK_TEMPLATE}],
         css=CSS,
         sort_field_index=FIELD_NAMES.index("Rank"),
     )
@@ -278,16 +274,13 @@ def build_deck(
     vocabulary = set(official_words)
     audio_names: dict[tuple[str, str], str] = {}
     media_files: list[Path] = []
-    silence_name: str | None = None
     if audio:
         jobs = [(card.word, tts.WORD_RATE) for card in cards] + [
             (card.sentence, tts.SENTENCE_RATE) for card in cards
         ]
         paths = tts.generate_audio(jobs, audio_dir=audio_dir)
         audio_names = {key: path.name for key, path in paths.items()}
-        silence = tts.ensure_silence(audio_dir)
-        silence_name = silence.name
-        media_files = sorted(set(paths.values()) | {silence})
+        media_files = sorted(set(paths.values()))
 
     image_names: dict[int, str] = {}
     if images_enabled:
@@ -298,7 +291,7 @@ def build_deck(
                 image_names[rank] = path.name
                 media_files.append(path)
 
-    model = create_model(silence_name)
+    model = create_model()
     parent, subdeck = create_decks()
 
     allowed: set[str] = set()

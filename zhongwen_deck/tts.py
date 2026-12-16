@@ -26,33 +26,11 @@ SENTENCE_RATE = "-10%"
 CONCURRENCY = 8
 RETRIES = 3
 
-# Short pause between the word and the sentence on the back of the card.
-PAUSE_SECONDS = 0.65
-SILENCE_NAME = "tts_silence.mp3"
-
 # edge-tts output: MPEG-2 Layer III, 24 kHz mono, 48 kbps, 576 samples / 144 bytes per frame.
 MP3_FRAME_SAMPLES = 576
 MP3_FRAME_BYTES = 144
 TRIM_THRESHOLD_DB = -60.0
 TRIM_MARGIN_FRAMES = 3
-
-
-def _silent_mp3(seconds: float) -> bytes:
-    """Build a silent MP3: MPEG-1 Layer III, 44.1 kHz, 128 kbps, stereo."""
-    frame = bytes([0xFF, 0xFB, 0x90, 0x00]) + bytes(413)  # 417-byte frame
-    frame_ms = 1152 / 44100
-    return frame * max(1, round(seconds / frame_ms))
-
-
-def ensure_silence(audio_dir: Path = AUDIO_DIR, seconds: float = PAUSE_SECONDS) -> Path:
-    """Return the cached silent mp3 used as a pause between word and sentence."""
-    audio_dir = Path(audio_dir)
-    audio_dir.mkdir(parents=True, exist_ok=True)
-    path = audio_dir / SILENCE_NAME
-    data = _silent_mp3(seconds)
-    if not path.exists() or path.stat().st_size != len(data):
-        path.write_bytes(data)
-    return path
 
 
 def audio_filename(text: str, voice: str = VOICE, rate: str = "+0%") -> str:

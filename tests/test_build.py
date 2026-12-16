@@ -64,11 +64,11 @@ def test_build_result_and_zip_entries(built_package):
     assert result.subdeck_name == "中文::HSK1 词汇"
     pkg = read_apkg(out)
     assert {"collection.anki2", "media"} <= set(pkg["entries"])
-    assert result.audio_file_count == 601
-    # 300 words + 300 sentences + one silent pause file, plus 300 pictures.
+    assert result.audio_file_count == 600
+    # 300 words + 300 sentences, plus 300 pictures.
     assert result.image_file_count == 300
-    assert len(pkg["media"]) == 601 + 300
-    assert len(pkg["entries"]) == 2 + 601 + 300
+    assert len(pkg["media"]) == 600 + 300
+    assert len(pkg["entries"]) == 2 + 600 + 300
 
 
 def test_deck_hierarchy(built_package):
@@ -140,12 +140,12 @@ def test_back_template_has_all_required_elements_and_hides_helpers(built_package
         assert "{{" + hidden + "}}" not in afmt
     assert afmt.index("{{Pinyin}}") < afmt.index("{{Translation}}") < afmt.index("{{SentenceHTML}}")
     assert afmt.index("{{SentenceHTML}}") < afmt.index("{{SentencePinyin}}") < afmt.index("{{SentenceTranslation}}")
-    # On the back: word sound, silent pause, then sentence sound.
-    assert "[sound:tts_silence.mp3]" in afmt
-    assert afmt.index("{{AudioWord}}[sound:tts_silence.mp3]{{AudioSentence}}") > afmt.index(
+    # On the back: word sound, then sentence sound (Anki plays them in order).
+    assert "tts_silence" not in afmt
+    assert afmt.index("{{AudioWord}} {{AudioSentence}}") > afmt.index(
         "{{SentenceTranslation}}"
     )
-    assert afmt.count("[sound:") == 1
+    assert afmt.count("[sound:") == 0
     # The picture sits after the translation and before the divider.
     assert afmt.index("{{Translation}}") < afmt.index("{{Image}}") < afmt.index("<hr")
     # No literal images, audio, video or scripts in either template.
@@ -245,8 +245,8 @@ def test_audio_media_files_are_in_package_and_non_empty(built_package):
     with zipfile.ZipFile(out) as zf:
         pkg_media = json.loads(zf.read("media").decode("utf-8"))
         names = set(pkg_media.values())
-        assert len(names) == 601 + 300
-        assert "tts_silence.mp3" in names
+        assert len(names) == 600 + 300
+        assert "tts_silence.mp3" not in names
         for zip_name in pkg_media:
             assert len(zf.read(zip_name)) > 0
     pkg = read_apkg(out)
@@ -263,9 +263,8 @@ def test_audio_media_files_are_in_package_and_non_empty(built_package):
         srcs = re.findall(r'src="([^"]+)"', fields[10])
         assert len(srcs) == 1 and srcs[0] in images
         referenced.update(srcs)
-    assert referenced | {"tts_silence.mp3"} == names
-    assert all(re.fullmatch(r"tts_[0-9a-f]{16}\.mp3", n) for n in audio - {"tts_silence.mp3"})
-    assert "[sound:tts_silence.mp3]" in next(iter(pkg["models"].values()))["tmpls"][0]["afmt"]
+    assert referenced == names
+    assert all(re.fullmatch(r"tts_[0-9a-f]{16}\.mp3", n) for n in audio)
 
 
 def test_audio_can_be_disabled(tmp_path):
