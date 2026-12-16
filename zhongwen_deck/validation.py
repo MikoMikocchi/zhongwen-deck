@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -131,6 +132,26 @@ def validate(
                 f"{label}: grammar note and its example/pinyin/translation "
                 "must be filled together"
             )
+        elif all(grammar_parts):
+            for field_name, value in (
+                ("grammar_example", card.grammar_example),
+                ("grammar_example_pinyin", card.grammar_example_pinyin),
+            ):
+                if value.count("[[") != value.count("]]"):
+                    errors.append(f"{label}: unbalanced highlights in {field_name}")
+                if "[[" not in value or "]]" not in value:
+                    errors.append(f"{label}: {field_name} has no highlighted span")
+                if re.search(r"\[\[\s*\]\]", value):
+                    errors.append(f"{label}: empty highlight in {field_name}")
+            if card.grammar_example.count("[[") != card.grammar_example_pinyin.count("[["):
+                errors.append(
+                    f"{label}: highlight count differs between example and pinyin"
+                )
+            plain_grammar_example = card.grammar_example.replace("[[", "").replace("]]", "")
+            if plain_grammar_example.strip() == card.sentence.strip():
+                errors.append(
+                    f"{label}: grammar example repeats the card sentence"
+                )
         if not card.sentence.endswith(PUNCT_ENDINGS):
             errors.append(f"{label}: sentence has no final punctuation: {card.sentence!r}")
         if not card.sentence_ru.endswith((".", "!", "?", "…")):

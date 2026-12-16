@@ -69,6 +69,13 @@ def test_grammar_notes_are_optional_but_nonempty_when_present(cards):
         assert cyrillic.search(c.grammar_note_ru), (c.rank, c.word)
         assert c.grammar_example and c.grammar_example_pinyin and c.grammar_example_ru
         assert cyrillic.search(c.grammar_example_ru), (c.rank, c.word)
+        assert c.grammar_example.replace("[[", "").replace("]]", "") != c.sentence
+        assert c.grammar_example.count("[[") == c.grammar_example.count("]]") >= 1
+        assert (
+            c.grammar_example_pinyin.count("[[")
+            == c.grammar_example_pinyin.count("]]")
+            == c.grammar_example.count("[[")
+        )
         for value in (
             c.grammar_note_ru,
             c.grammar_example,
@@ -181,6 +188,13 @@ def test_hsk2_grammar_notes_are_optional_but_nonempty_when_present(hsk2_cards):
         assert cyrillic.search(c.grammar_note_ru), (c.rank, c.word)
         assert c.grammar_example and c.grammar_example_pinyin and c.grammar_example_ru
         assert cyrillic.search(c.grammar_example_ru), (c.rank, c.word)
+        assert c.grammar_example.replace("[[", "").replace("]]", "") != c.sentence
+        assert c.grammar_example.count("[[") == c.grammar_example.count("]]") >= 1
+        assert (
+            c.grammar_example_pinyin.count("[[")
+            == c.grammar_example_pinyin.count("]]")
+            == c.grammar_example.count("[[")
+        )
         for value in (
             c.grammar_note_ru,
             c.grammar_example,
@@ -192,6 +206,19 @@ def test_hsk2_grammar_notes_are_optional_but_nonempty_when_present(hsk2_cards):
     for c in hsk2_cards:
         if not c.grammar_note_ru:
             assert not (c.grammar_example or c.grammar_example_pinyin or c.grammar_example_ru)
+
+
+def test_grammar_examples_are_new_and_unique(cards, hsk2_cards):
+    all_cards = [*cards, *hsk2_cards]
+    card_sentences = {c.sentence for c in all_cards}
+    examples = [
+        c.grammar_example.replace("[[", "").replace("]]", "")
+        for c in all_cards
+        if c.grammar_note_ru
+    ]
+    assert len(examples) == 144
+    assert len(set(examples)) == len(examples)
+    assert not (set(examples) & card_sentences)
 
 
 def test_hsk2_grammar_notes_cover_key_grammar_cards(hsk2_cards):
@@ -253,6 +280,32 @@ def test_validation_catches_incomplete_grammar_example(tmp_path):
     bad.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
     result = validate(cards_path=bad)
     assert any("rank 002" in e and "grammar note" in e for e in result["errors"])
+
+
+def test_validation_catches_grammar_example_that_repeats_sentence(tmp_path):
+    source = DATA_DIR / "cards.tsv"
+    lines = source.read_text(encoding="utf-8").splitlines()
+    header, rows = lines[0], lines[1:]
+    cols = rows[1].split("\t")  # rank 2 吗 has a grammar note
+    cols[-3] = "你好吗？"
+    rows[1] = "\t".join(cols)
+    bad = tmp_path / "repeated_grammar.tsv"
+    bad.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    result = validate(cards_path=bad)
+    assert any("rank 002" in e and "repeats the card sentence" in e for e in result["errors"])
+
+
+def test_validation_catches_unbalanced_grammar_highlights(tmp_path):
+    source = DATA_DIR / "cards.tsv"
+    lines = source.read_text(encoding="utf-8").splitlines()
+    header, rows = lines[0], lines[1:]
+    cols = rows[1].split("\t")
+    cols[-3] = cols[-3].replace("]]", "")
+    rows[1] = "\t".join(cols)
+    bad = tmp_path / "unbalanced_grammar.tsv"
+    bad.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    result = validate(cards_path=bad)
+    assert any("rank 002" in e and "unbalanced highlights" in e for e in result["errors"])
 
 
 def test_hsk2_validation_allows_hsk1_words_and_catches_future_hsk2_word(tmp_path):

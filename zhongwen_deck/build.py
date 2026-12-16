@@ -16,6 +16,7 @@ The layout is deliberately minimal:
 from __future__ import annotations
 
 import html
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -219,6 +220,13 @@ CSS = """.card {
   line-height: 1.5;
   color: #4b4558;
 }
+.grammar-hl {
+  padding: 0 3px;
+  border-radius: 4px;
+  background-color: #ece4fc;
+  color: #5c3da8;
+  font-weight: 600;
+}
 .audio {
   margin-top: 10px;
   font-size: 16px;
@@ -272,6 +280,11 @@ CSS = """.card {
 .card.nightMode .grammar-example-ru,
 .card.night_mode .grammar-example-ru {
   color: #d0c8de;
+}
+.card.nightMode .grammar-hl,
+.card.night_mode .grammar-hl {
+  background-color: #3a3150;
+  color: #d7c3fa;
 }
 """
 
@@ -330,6 +343,23 @@ def image_tag(image_name: str | None) -> str:
     return f'<img class="card-image" src="{image_name}">'
 
 
+GRAMMAR_HIGHLIGHT_RE = re.compile(r"\[\[(.+?)\]\]")
+
+
+def _render_grammar_marked(text: str) -> str:
+    """Escape text and turn ``[[...]]`` spans into highlight markup."""
+    parts: list[str] = []
+    pos = 0
+    for match in GRAMMAR_HIGHLIGHT_RE.finditer(text):
+        parts.append(html.escape(text[pos : match.start()]))
+        parts.append(
+            f'<span class="grammar-hl">{html.escape(match.group(1))}</span>'
+        )
+        pos = match.end()
+    parts.append(html.escape(text[pos:]))
+    return "".join(parts)
+
+
 def grammar_note_html(card) -> str:
     """Render the optional grammar explanation with a formatted example."""
     if not card.grammar_note_ru:
@@ -340,8 +370,8 @@ def grammar_note_html(card) -> str:
     if card.grammar_example:
         parts.append(
             '<div class="grammar-example">'
-            f'<div class="grammar-example-zh">{html.escape(card.grammar_example)}</div>'
-            f'<div class="grammar-example-pinyin">{html.escape(card.grammar_example_pinyin)}</div>'
+            f'<div class="grammar-example-zh">{_render_grammar_marked(card.grammar_example)}</div>'
+            f'<div class="grammar-example-pinyin">{_render_grammar_marked(card.grammar_example_pinyin)}</div>'
             f'<div class="grammar-example-ru">{html.escape(card.grammar_example_ru)}</div>'
             "</div>"
         )

@@ -180,6 +180,7 @@ def test_css_is_minimal_and_has_highlight(built_package):
         ".grammar-example-zh",
         ".grammar-example-pinyin",
         ".grammar-example-ru",
+        ".grammar-hl",
     ):
         assert selector in css
     for forbidden in ("url(", "@import", "background-image", "linear-gradient", "radial-gradient", "box-shadow", "animation"):
@@ -457,19 +458,37 @@ def test_grammar_note_html_has_explanation_and_formatted_example(built_hsk2_pack
     assert grammar.startswith('<div class="grammar-explanation">')
     assert '告诉 + кому + что' in grammar
     assert '<div class="grammar-example">' in grammar
-    assert '<div class="grammar-example-zh">请告诉我你的名字。</div>' in grammar
-    assert '<div class="grammar-example-pinyin">Qǐng gàosu wǒ nǐ de míngzi.</div>' in grammar
-    assert '<div class="grammar-example-ru">Скажите, пожалуйста, своё имя.</div>' in grammar
+    assert (
+        '<div class="grammar-example-zh">'
+        '妈妈<span class="grammar-hl">告诉</span>我今天要下雨。</div>'
+    ) in grammar
+    assert (
+        '<div class="grammar-example-pinyin">'
+        'Māma <span class="grammar-hl">gàosu</span> wǒ jīntiān yào xià yǔ.</div>'
+    ) in grammar
+    assert '<div class="grammar-example-ru">Мама сказала мне, что сегодня будет дождь.</div>' in grammar
+    assert "请告诉我你的名字" not in grammar
     assert grammar.index("grammar-explanation") < grammar.index("grammar-example-zh")
     assert grammar.index("grammar-example-zh") < grammar.index("grammar-example-pinyin")
     assert grammar.index("grammar-example-pinyin") < grammar.index("grammar-example-ru")
 
     da = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "打")
     da_grammar = da["flds"].split("\x1f")[11]
-    assert '<div class="grammar-example-zh">我打篮球。</div>' in da_grammar
+    assert (
+        '<div class="grammar-example-zh">'
+        '周末我们一起去<span class="grammar-hl">打</span>篮球。</div>'
+    ) in da_grammar
 
-    combined_simple = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "啊")
-    assert combined_simple["flds"].split("\x1f")[11] == ""
+    bang = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "帮忙")
+    bang_grammar = bang["flds"].split("\x1f")[11]
+    assert bang_grammar.count('<span class="grammar-hl">') == 4
+    assert '<span class="grammar-hl">帮</span>' in bang_grammar
+    assert '<span class="grammar-hl">忙</span>' in bang_grammar
+    assert '<span class="grammar-hl">bāng</span>' in bang_grammar
+    assert '<span class="grammar-hl">máng</span>' in bang_grammar
+
+    simple = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "啊")
+    assert simple["flds"].split("\x1f")[11] == ""
 
 
 def test_hsk2_image_and_audio_media(built_hsk2_package):
