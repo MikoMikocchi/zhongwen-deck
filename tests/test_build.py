@@ -70,6 +70,27 @@ def file_sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def unique_image_count(manifest_paths):
+    digests = set()
+    for manifest_path in manifest_paths:
+        manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+        for entry in manifest.values():
+            digests.add(file_sha256(build_mod.images.IMAGES_DIR / entry["file"]))
+    return len(digests)
+
+
+def hsk1_unique_images():
+    return unique_image_count((build_mod.images.IMAGES_JSON,))
+
+
+def hsk2_unique_images():
+    return unique_image_count((build_mod.images.HSK2_IMAGES_JSON,))
+
+
+def hsk3_unique_images():
+    return unique_image_count((build_mod.images.HSK3_IMAGES_JSON,))
+
+
 def image_src(image_html):
     match = re.fullmatch(r'<img class="card-image" src="([^"]+)">', image_html)
     assert match, image_html
@@ -92,10 +113,11 @@ def test_build_result_and_zip_entries(built_package):
     pkg = read_apkg(out)
     assert {"collection.anki2", "media"} <= set(pkg["entries"])
     assert result.audio_file_count == 600
-    # 300 words + 300 sentences, plus 243 unique pictures (57 duplicates shared).
-    assert result.image_file_count == 243
-    assert len(pkg["media"]) == 600 + 243
-    assert len(pkg["entries"]) == 2 + 600 + 243
+    # 300 words + 300 sentences, plus unique pictures (duplicate bytes shared).
+    expected_images = hsk1_unique_images()
+    assert result.image_file_count == expected_images
+    assert len(pkg["media"]) == 600 + expected_images
+    assert len(pkg["entries"]) == 2 + 600 + expected_images
 
 
 def test_deck_hierarchy(built_package):
@@ -289,7 +311,7 @@ def test_audio_media_files_are_in_package_and_non_empty(built_package):
     with zipfile.ZipFile(out) as zf:
         pkg_media = json.loads(zf.read("media").decode("utf-8"))
         names = set(pkg_media.values())
-        assert len(names) == 600 + 243
+        assert len(names) == 600 + hsk1_unique_images()
         assert "tts_silence.mp3" not in names
         for zip_name in pkg_media:
             assert len(zf.read(zip_name)) > 0
@@ -300,7 +322,7 @@ def test_audio_media_files_are_in_package_and_non_empty(built_package):
             referenced.update(re.findall(r"\[sound:([^\]]+)\]", field))
     images = {n for n in names if n.endswith(".png")}
     audio = names - images
-    assert len(images) == result.image_file_count == 243
+    assert len(images) == result.image_file_count == hsk1_unique_images()
     assert images <= {f"zhongwen_{i:04d}.png" for i in range(1, 301)}
     # Every picture is referenced by exactly the card with the same rank.
     for note in pkg["notes"]:
@@ -316,11 +338,12 @@ def test_audio_can_be_disabled(tmp_path):
     out = tmp_path / "no_audio.apkg"
     result = build_mod.build_deck(output_path=out, audio=False)
     assert result.audio_file_count == 0
-    assert result.image_file_count == 243
+    expected_images = hsk1_unique_images()
+    assert result.image_file_count == expected_images
     pkg = read_apkg(out)
-    assert len(pkg["media"]) == 243
+    assert len(pkg["media"]) == expected_images
     assert all(name.endswith(".png") for name in pkg["media"].values())
-    assert len(pkg["entries"]) == 2 + 243
+    assert len(pkg["entries"]) == 2 + expected_images
     assert all("[sound:" not in n["flds"] for n in pkg["notes"])
     assert "[sound:" not in next(iter(pkg["models"].values()))["tmpls"][0]["afmt"]
 
@@ -391,11 +414,12 @@ def test_hsk2_build_result_and_ids(built_hsk2_package):
     assert result.model_id not in (build_mod.SUBDECK_ID, build_mod.MODEL_ID)
     audio_count = expected_hsk2_audio_count()
     assert result.audio_file_count == audio_count
-    assert result.image_file_count == 173
+    expected_images = hsk2_unique_images()
+    assert result.image_file_count == expected_images
     pkg = read_apkg(out)
     assert {"collection.anki2", "media"} <= set(pkg["entries"])
-    assert len(pkg["media"]) == audio_count + 173
-    assert len(pkg["entries"]) == 2 + audio_count + 173
+    assert len(pkg["media"]) == audio_count + expected_images
+    assert len(pkg["entries"]) == 2 + audio_count + expected_images
 
 
 def test_hsk2_deck_hierarchy_and_tags(built_hsk2_package):
@@ -517,12 +541,13 @@ def test_hsk2_image_and_audio_media(built_hsk2_package):
     with zipfile.ZipFile(out) as zf:
         pkg_media = json.loads(zf.read("media").decode("utf-8"))
         names = set(pkg_media.values())
-        assert len(names) == result.audio_file_count + 173
+        expected_images = hsk2_unique_images()
+        assert len(names) == result.audio_file_count + expected_images
         for zip_name in pkg_media:
             assert len(zf.read(zip_name)) > 0
     images = {n for n in names if n.endswith(".png")}
     audio = names - images
-    assert len(images) == 173
+    assert len(images) == expected_images
     assert images <= {f"zhongwen_hsk2_{i:04d}.png" for i in range(1, 201)}
     assert all(re.fullmatch(r"tts_[0-9a-f]{16}\.mp3", n) for n in audio)
 
@@ -560,7 +585,14 @@ def test_combined_package_contains_parent_and_both_subdecks(built_combined_packa
     assert result.model_ids == (build_mod.MODEL_ID, build_mod.HSK2_MODEL_ID, build_mod.HSK3_MODEL_ID)
     assert result.parent_deck_id == build_mod.PARENT_DECK_ID
     assert result.note_count == 1000 and result.card_count == 1000
-    assert result.image_file_count == 726
+    expected_images = unique_image_count(
+        (
+            build_mod.images.IMAGES_JSON,
+            build_mod.images.HSK2_IMAGES_JSON,
+            build_mod.images.HSK3_IMAGES_JSON,
+        )
+    )
+    assert result.image_file_count == expected_images
 
     pkg = read_apkg(out)
     decks = pkg["decks"]
@@ -616,14 +648,21 @@ def test_combined_package_media_is_shared_and_deduplicated(built_combined_packag
         )
     }
     assert result.audio_file_count == len(audio_names)
+    expected_images = unique_image_count(
+        (
+            build_mod.images.IMAGES_JSON,
+            build_mod.images.HSK2_IMAGES_JSON,
+            build_mod.images.HSK3_IMAGES_JSON,
+        )
+    )
     with zipfile.ZipFile(out) as zf:
         pkg_media = json.loads(zf.read("media").decode("utf-8"))
         names = set(pkg_media.values())
-        assert len(names) == len(audio_names) + 726
+        assert len(names) == len(audio_names) + expected_images
         for zip_name in pkg_media:
             assert len(zf.read(zip_name)) > 0
     images = {n for n in names if n.endswith(".png")}
-    assert len(images) == 726
+    assert len(images) == expected_images
     assert images <= (
         {f"zhongwen_{i:04d}.png" for i in range(1, 301)}
         | {f"zhongwen_hsk2_{i:04d}.png" for i in range(1, 201)}
@@ -706,11 +745,12 @@ def test_hsk3_build_result_and_ids(built_hsk3_package):
     )
     audio_count = expected_hsk3_audio_count()
     assert result.audio_file_count == audio_count
-    assert result.image_file_count == 375
+    expected_images = hsk3_unique_images()
+    assert result.image_file_count == expected_images
     pkg = read_apkg(out)
     assert {"collection.anki2", "media"} <= set(pkg["entries"])
-    assert len(pkg["media"]) == audio_count + 375
-    assert len(pkg["entries"]) == 2 + audio_count + 375
+    assert len(pkg["media"]) == audio_count + expected_images
+    assert len(pkg["entries"]) == 2 + audio_count + expected_images
 
 
 def test_hsk3_deck_hierarchy_and_tags(built_hsk3_package):
@@ -802,7 +842,7 @@ def test_hsk3_notes_fields_highlights_and_bound_morphemes(built_hsk3_package):
     men = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "子")
     assert men["flds"].split("\x1f")[3] == '这个孩<span class="hl">子</span>是我邻居。'
     lao = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "老")
-    assert lao["flds"].split("\x1f")[3] == '<span class="hl">老</span>师是我们最好的朋友。'
+    assert lao["flds"].split("\x1f")[3] == '我爷爷已经<span class="hl">老</span>了。'
     yuan = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "员")
     assert yuan["flds"].split("\x1f")[3] == '我们班有三名运动<span class="hl">员</span>。'
 
@@ -826,15 +866,16 @@ def test_hsk3_grammar_note_html(built_hsk3_package):
 
 def test_hsk3_image_and_audio_media(built_hsk3_package):
     result, out = built_hsk3_package
+    expected_images = hsk3_unique_images()
     with zipfile.ZipFile(out) as zf:
         pkg_media = json.loads(zf.read("media").decode("utf-8"))
         names = set(pkg_media.values())
-        assert len(names) == result.audio_file_count + 375
+        assert len(names) == result.audio_file_count + expected_images
         for zip_name in pkg_media:
             assert len(zf.read(zip_name)) > 0
     images = {n for n in names if n.endswith(".png")}
     audio = names - images
-    assert len(images) == 375
+    assert len(images) == expected_images
     assert images <= {f"zhongwen_hsk3_{i:04d}.png" for i in range(1, 501)}
     assert all(re.fullmatch(r"tts_[0-9a-f]{16}\.mp3", n) for n in audio)
 

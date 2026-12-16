@@ -120,10 +120,10 @@
   },
   "18": {
     "word": "胖",
-    "query": "chubby",
+    "query": "fat cat",
     "file": "zhongwen_hsk3_0018.png",
-    "title": "Chubby man",
-    "title_ja": "ぽっちゃりした男性のイラスト"
+    "title": "Overweight cat",
+    "title_ja": "太った猫のイラスト"
   },
   "19": {
     "word": "瘦",
@@ -134,10 +134,10 @@
   },
   "20": {
     "word": "矮",
-    "query": "short boy",
+    "query": "tall and short",
     "file": "zhongwen_hsk3_0020.png",
-    "title": "Boy with short school uniform",
-    "title_ja": "丈の短い学生服を着た男の子のイラスト"
+    "title": "Grandfather overtaken in height",
+    "title_ja": "?????????????????"
   },
   "21": {
     "word": "安静",
@@ -183,10 +183,10 @@
   },
   "27": {
     "word": "聪明",
-    "query": "light bulb",
+    "query": "smart student",
     "file": "zhongwen_hsk3_0027.png",
-    "title": "Light bulb replacement",
-    "title_ja": "電球の交換のイラスト"
+    "title": "Genius (girl)",
+    "title_ja": "天才のイラスト（女の子）"
   },
   "28": {
     "word": "可爱",
@@ -232,10 +232,10 @@
   },
   "34": {
     "word": "难过",
-    "query": "crying",
+    "query": "sad woman",
     "file": "zhongwen_hsk3_0034.png",
-    "title": "Crying boy",
-    "title_ja": "泣いている男の子のイラスト"
+    "title": "Woman feeling down",
+    "title_ja": "ふさぎ込む人のイラスト（女性）"
   },
   "35": {
     "word": "满意",
@@ -344,10 +344,10 @@
   },
   "50": {
     "word": "请假",
-    "query": "vacation",
+    "query": "paid leave",
     "file": "zhongwen_hsk3_0050.png",
-    "title": "Family vacation by airplane",
-    "title_ja": "家族旅行のイラスト「飛行機でお出かけ」"
+    "title": "Man applying for paid leave",
+    "title_ja": "???????????????????"
   },
   "51": {
     "word": "搬",
@@ -414,10 +414,10 @@
   },
   "60": {
     "word": "收",
-    "query": "laundry",
+    "query": "taking laundry",
     "file": "zhongwen_hsk3_0060.png",
-    "title": "Laundry net",
-    "title_ja": "洗濯ネットのイラスト"
+    "title": "Laundry - mother holding a laundry basket",
+    "title_ja": "??????????????????"
   },
   "61": {
     "word": "丢",
@@ -505,10 +505,10 @@
   },
   "73": {
     "word": "选",
-    "query": "choosing",
+    "query": "choosing fruit",
     "file": "zhongwen_hsk3_0073.png",
-    "title": "Boy choosing a snack",
-    "title_ja": "お菓子を選ぶ子供のイラスト（男の子）"
+    "title": "Fruit basket",
+    "title_ja": "フルーツバスケットのイラスト「カゴに盛られた果物」"
   },
   "74": {
     "word": "选择",
@@ -540,17 +540,17 @@
   },
   "78": {
     "word": "忘记",
-    "query": "confused man",
+    "query": "forgetting",
     "file": "zhongwen_hsk3_0078.png",
-    "title": "Confused (male)",
-    "title_ja": "混乱する人のイラスト（男性）"
+    "title": "Woman who can't remember faces",
+    "title_ja": "他人の顔を覚えられない人のイラスト（女性）"
   },
   "79": {
     "word": "懂得",
-    "query": "Light bulb",
+    "query": "understanding",
     "file": "zhongwen_hsk3_0079.png",
-    "title": "Light bulb replacement",
-    "title_ja": "電球の交換のイラスト"
+    "title": "Couple receiving explanation",
+    "title_ja": "説明を受けるカップルのイラスト"
   },
   "80": {
     "word": "明白",
@@ -561,10 +561,10 @@
   },
   "81": {
     "word": "认得",
-    "query": "Handshake hands",
+    "query": "reunion",
     "file": "zhongwen_hsk3_0081.png",
-    "title": "Handshake hands",
-    "title_ja": "握手する手のイラスト"
+    "title": "Class reunion",
+    "title_ja": "同窓会のイラスト"
   },
   "82": {
     "word": "认为",
@@ -708,17 +708,17 @@
   },
   "102": {
     "word": "电",
-    "query": "electricity",
+    "query": "power outage",
     "file": "zhongwen_hsk3_0102.png",
-    "title": "Electricity theft",
-    "title_ja": "電気泥棒・電気窃盗のイラスト"
+    "title": "Power outage",
+    "title_ja": "停電のイラスト"
   },
   "103": {
     "word": "电子书",
-    "query": "reading tablet",
+    "query": "ebook reader",
     "file": "zhongwen_hsk3_0103.png",
-    "title": "Pen tablet",
-    "title_ja": "ペンタブレットのイラスト"
+    "title": "E-book reader",
+    "title_ja": "電子書籍リーダーのイラスト"
   },
   "104": {
     "word": "电梯",
@@ -918,10 +918,10 @@
   },
   "132": {
     "word": "蛋糕",
-    "query": "cake",
+    "query": "birthday cake",
     "file": "zhongwen_hsk3_0132.png",
-    "title": "Cake pops",
-    "title_ja": "ケーキポップのイラスト"
+    "title": "Birthday - cake",
+    "title_ja": "誕生日のイラスト「バースデーケーキ」"
   },
   "133": {
     "word": "冰激凌",
@@ -1002,10 +1002,10 @@
   },
   "144": {
     "word": "伞",
-    "query": "umbrella",
+    "query": "person holding umbrella",
     "file": "zhongwen_hsk3_0144.png",
-    "title": "Umbrella case",
-    "title_ja": "傘ケースのイラスト"
+    "title": "Woman with umbrella",
+    "title_ja": "傘をさした女性のイラスト"
   },
   "145": {
     "word": "行李",
@@ -1016,10 +1016,10 @@
   },
   "146": {
     "word": "箱子",
-    "query": "box",
+    "query": "cardboard box",
     "file": "zhongwen_hsk3_0146.png",
-    "title": "Box fan",
-    "title_ja": "ボックス型扇風機のイラスト"
+    "title": "Cardboard box (open)",
+    "title_ja": "段ボール箱のイラスト（開いた状態）"
   },
   "147": {
     "word": "护照",
@@ -1058,10 +1058,10 @@
   },
   "152": {
     "word": "饿",
-    "query": "hungry",
+    "query": "hungry child",
     "file": "zhongwen_hsk3_0152.png",
-    "title": "Hungry Dog",
-    "title_ja": "空腹な犬のイラスト"
+    "title": "Hungry child (boy)",
+    "title_ja": "お腹が空いた子供のイラスト（男の子）"
   },
   "153": {
     "word": "饱",
@@ -1081,8 +1081,8 @@
     "word": "新鲜",
     "query": "fresh fruit",
     "file": "zhongwen_hsk3_0155.png",
-    "title": "Fresh donut",
-    "title_ja": "生ドーナツのイラスト"
+    "title": "Various fruits in baskets",
+    "title_ja": "いろいろなカゴに入った果物のイラスト"
   },
   "156": {
     "word": "西瓜",
@@ -1093,10 +1093,10 @@
   },
   "157": {
     "word": "香蕉",
-    "query": "banana",
+    "query": "bananas",
     "file": "zhongwen_hsk3_0157.png",
-    "title": "Banana tree",
-    "title_ja": "バナナの木のイラスト"
+    "title": "Banana (fruit)",
+    "title_ja": "バナナのイラスト（フルーツ）"
   },
   "158": {
     "word": "糖",
@@ -1205,10 +1205,10 @@
   },
   "173": {
     "word": "沙发",
-    "query": "Living room",
+    "query": "sofa",
     "file": "zhongwen_hsk3_0173.png",
-    "title": "Living room",
-    "title_ja": "リビングルームのイラスト"
+    "title": "Sofa (furniture)",
+    "title_ja": "ソファのイラスト"
   },
   "174": {
     "word": "灯",
@@ -1233,10 +1233,10 @@
   },
   "177": {
     "word": "课本",
-    "query": "books",
+    "query": "textbook",
     "file": "zhongwen_hsk3_0177.png",
-    "title": "Library books",
-    "title_ja": "図書館の本のイラスト"
+    "title": "Textbooks (set)",
+    "title_ja": "教科書のイラスト（セット）"
   },
   "178": {
     "word": "笔记",
@@ -1261,10 +1261,10 @@
   },
   "181": {
     "word": "词典",
-    "query": "Open book",
+    "query": "dictionary",
     "file": "zhongwen_hsk3_0181.png",
-    "title": "Open book",
-    "title_ja": "開いた本のイラスト"
+    "title": "Various dictionaries",
+    "title_ja": "いろいろな辞典・辞書のイラスト"
   },
   "182": {
     "word": "数学",
@@ -1282,10 +1282,10 @@
   },
   "184": {
     "word": "文化",
-    "query": "Panda family",
+    "query": "chinese culture",
     "file": "zhongwen_hsk3_0184.png",
-    "title": "Panda family",
-    "title_ja": "パンダの親子のイラスト"
+    "title": "Girl in cheongsam (chinese dress)",
+    "title_ja": "チャイナドレスを着た中国の女の子のイラスト"
   },
   "185": {
     "word": "外语",
@@ -1345,10 +1345,10 @@
   },
   "193": {
     "word": "校长",
-    "query": "Teacher (man)",
+    "query": "school principal",
     "file": "zhongwen_hsk3_0193.png",
-    "title": "Teacher (man)",
-    "title_ja": "先生のイラスト（男性）"
+    "title": "Principal with long speech",
+    "title_ja": "校長先生のイラスト「長いスピーチ」"
   },
   "194": {
     "word": "初中",
@@ -1394,10 +1394,10 @@
   },
   "200": {
     "word": "晚会",
-    "query": "party",
+    "query": "evening party",
     "file": "zhongwen_hsk3_0200.png",
-    "title": "Party bus",
-    "title_ja": "パーティバスのイラスト"
+    "title": "People at party",
+    "title_ja": "パーティーをしている人達のイラスト"
   },
   "201": {
     "word": "春天",
@@ -1534,10 +1534,10 @@
   },
   "220": {
     "word": "东北",
-    "query": "snow mountain",
+    "query": "snow town",
     "file": "zhongwen_hsk3_0220.png",
-    "title": "Snowy mountain",
-    "title_ja": "雪山のイラスト"
+    "title": "Snowy landscape",
+    "title_ja": "雪景色のイラスト"
   },
   "221": {
     "word": "西南",
@@ -1667,17 +1667,17 @@
   },
   "239": {
     "word": "附近",
-    "query": "Neighborhood",
+    "query": "neighborhood street",
     "file": "zhongwen_hsk3_0239.png",
-    "title": "Neighborhood association",
-    "title_ja": "町内会のイラスト"
+    "title": "Residential area",
+    "title_ja": "住宅街のイラスト"
   },
   "240": {
     "word": "小区",
-    "query": "apartment complex",
+    "query": "apartment building",
     "file": "zhongwen_hsk3_0240.png",
-    "title": "Apartment flyer",
-    "title_ja": "マンションのチラシのイラスト"
+    "title": "Apartment building",
+    "title_ja": "マンションのイラスト（建物）"
   },
   "241": {
     "word": "卫生间",
@@ -1737,17 +1737,17 @@
   },
   "249": {
     "word": "留学生",
-    "query": "students",
+    "query": "international students",
     "file": "zhongwen_hsk3_0249.png",
-    "title": "Students talking on smartphones",
-    "title_ja": "いろいろな携帯電話で話す学生のイラスト"
+    "title": "Exchange students (woman)",
+    "title_ja": "いろいろな留学生のイラスト（女性）"
   },
   "250": {
     "word": "习惯",
-    "query": "morning routine",
+    "query": "brushing teeth",
     "file": "zhongwen_hsk3_0250.png",
-    "title": "Morning nausea",
-    "title_ja": "朝の吐き気のイラスト"
+    "title": "Boy brushing teeth",
+    "title_ja": "歯磨きをする男の子のイラスト"
   },
   "251": {
     "word": "刚才",
@@ -1835,10 +1835,10 @@
   },
   "263": {
     "word": "中间",
-    "query": "center",
+    "query": "classroom",
     "file": "zhongwen_hsk3_0263.png",
-    "title": "Data center",
-    "title_ja": "データセンターのイラスト"
+    "title": "Elementary school class",
+    "title_ja": "小学校の授業のイラスト"
   },
   "264": {
     "word": "中",
@@ -1884,10 +1884,10 @@
   },
   "270": {
     "word": "方便",
-    "query": "smartphone",
+    "query": "supermarket",
     "file": "zhongwen_hsk3_0270.png",
-    "title": "Smartphone",
-    "title_ja": "スマートフォン・スマホのイラスト"
+    "title": "Supermarket",
+    "title_ja": "??????????????"
   },
   "271": {
     "word": "常用",
@@ -1989,10 +1989,10 @@
   },
   "285": {
     "word": "其实",
-    "query": "thinking person",
+    "query": "drinking coffee",
     "file": "zhongwen_hsk3_0285.png",
-    "title": "Person thinking about reduced tax",
-    "title_ja": "軽減税率対象か悩む人のイラスト"
+    "title": "Man drinking coffee",
+    "title_ja": "コーヒーを飲む人のイラスト（男性）"
   },
   "286": {
     "word": "几乎",
@@ -2171,10 +2171,10 @@
   },
   "311": {
     "word": "了解",
-    "query": "understanding",
+    "query": "city skyline",
     "file": "zhongwen_hsk3_0311.png",
-    "title": "Child not understanding class",
-    "title_ja": "授業が分からない子供のイラスト"
+    "title": "Night cityscape",
+    "title_ja": "夜景のイラスト"
   },
   "312": {
     "word": "休假",
@@ -2220,10 +2220,10 @@
   },
   "318": {
     "word": "出院",
-    "query": "hospital",
+    "query": "leaving hospital",
     "file": "zhongwen_hsk3_0318.png",
-    "title": "Hospital meal",
-    "title_ja": "病院食のイラスト"
+    "title": "Man discharged from hospital",
+    "title_ja": "退院した男性のイラスト"
   },
   "319": {
     "word": "作业",
@@ -2241,10 +2241,10 @@
   },
   "321": {
     "word": "做客",
-    "query": "Please come this way (man)",
+    "query": "visiting home",
     "file": "zhongwen_hsk3_0321.png",
-    "title": "Please come this way (man)",
-    "title_ja": "どうぞこちらへ のイラスト（男性）"
+    "title": "Family visiting home for summer",
+    "title_ja": "夏休みに帰省した家族のイラスト"
   },
   "322": {
     "word": "像",
@@ -2283,17 +2283,17 @@
   },
   "327": {
     "word": "关机",
-    "query": "power off",
+    "query": "smartphone off",
     "file": "zhongwen_hsk3_0327.png",
-    "title": "Power outage",
-    "title_ja": "停電のイラスト"
+    "title": "Smartphone prohibited sign",
+    "title_ja": "スマートフォン禁止のマーク"
   },
   "328": {
     "word": "开机",
-    "query": "computer",
+    "query": "turning on computer",
     "file": "zhongwen_hsk3_0328.png",
-    "title": "Dog using computer",
-    "title_ja": "コンピューターを使う犬のキャラクター"
+    "title": "Desktop computer",
+    "title_ja": "デスクトップパソコンのイラスト"
   },
   "329": {
     "word": "关于",
@@ -2346,10 +2346,10 @@
   },
   "336": {
     "word": "出发",
-    "query": "Young person traveling",
+    "query": "travel departure",
     "file": "zhongwen_hsk3_0336.png",
-    "title": "Young person traveling",
-    "title_ja": "旅行中の若者のイラスト"
+    "title": "Two women setting off on a trip",
+    "title_ja": "旅行に行く女性のイラスト"
   },
   "337": {
     "word": "出生",
@@ -2367,10 +2367,10 @@
   },
   "339": {
     "word": "到处",
-    "query": "Gardening - flower garden",
+    "query": "flower field",
     "file": "zhongwen_hsk3_0339.png",
-    "title": "Gardening - flower garden",
-    "title_ja": "ガーデニングのイラスト「花の庭」"
+    "title": "Flower field and butterfly",
+    "title_ja": "お花畑と蝶のイラスト"
   },
   "340": {
     "word": "刻",
@@ -2500,17 +2500,17 @@
   },
   "358": {
     "word": "变化",
-    "query": "Butterfly",
+    "query": "before and after",
     "file": "zhongwen_hsk3_0358.png",
-    "title": "Butterfly (character)",
-    "title_ja": "チョウのキャラクター（虫）"
+    "title": "Diet (before and after)",
+    "title_ja": "ダイエットのイラスト「ビフォーアフター」"
   },
   "359": {
     "word": "变",
-    "query": "change",
+    "query": "cold weather",
     "file": "zhongwen_hsk3_0359.png",
-    "title": "Lane change",
-    "title_ja": "車線変更のイラスト"
+    "title": "Cold outdoors",
+    "title_ja": "寒い外のイラスト"
   },
   "360": {
     "word": "变成",
@@ -2521,17 +2521,17 @@
   },
   "361": {
     "word": "句",
-    "query": "speaking",
+    "query": "speech bubble",
     "file": "zhongwen_hsk3_0361.png",
-    "title": "English speaking",
-    "title_ja": "英語のスピーキングのイラスト"
+    "title": "Male office worker with speech bubble",
+    "title_ja": "吹き出しのついた男性会社員のイラスト"
   },
   "362": {
     "word": "句子",
-    "query": "Chatty woman",
+    "query": "writing sentence",
     "file": "zhongwen_hsk3_0362.png",
-    "title": "Chatty woman",
-    "title_ja": "おしゃべりな女性のイラスト"
+    "title": "Child writing composition",
+    "title_ja": "作文を書く子供のイラスト"
   },
   "363": {
     "word": "只",
@@ -2542,10 +2542,10 @@
   },
   "364": {
     "word": "只是",
-    "query": "Person helping someone from cliff",
+    "query": "helping hand",
     "file": "zhongwen_hsk3_0364.png",
-    "title": "Person helping someone from cliff",
-    "title_ja": "崖から落ちそうな人を助ける人のイラスト"
+    "title": "Woman lending shoulder to injured person",
+    "title_ja": "けが人に肩を貸す人のイラスト（女性）"
   },
   "365": {
     "word": "只有",
@@ -2556,24 +2556,24 @@
   },
   "366": {
     "word": "只要",
-    "query": "Key",
+    "query": "park walking",
     "file": "zhongwen_hsk3_0366.png",
-    "title": "Key",
-    "title_ja": "鍵のイラスト"
+    "title": "Park",
+    "title_ja": "公園のイラスト"
   },
   "367": {
     "word": "只能",
-    "query": "locked",
+    "query": "reading at home",
     "file": "zhongwen_hsk3_0367.png",
-    "title": "Locked folder",
-    "title_ja": "ロックされたフォルダのイラスト"
+    "title": "Woman reading book",
+    "title_ja": "本を読む女性のイラスト"
   },
   "368": {
     "word": "可",
-    "query": "Checking watch (male employee)",
+    "query": "running late",
     "file": "zhongwen_hsk3_0368.png",
-    "title": "Checking watch (male employee)",
-    "title_ja": "腕時計を確認する会社員のイラスト（男性）"
+    "title": "Boy student about to be late",
+    "title_ja": "遅刻しそうな人のイラスト「男子学生」"
   },
   "369": {
     "word": "可是",
@@ -2710,10 +2710,10 @@
   },
   "388": {
     "word": "如果",
-    "query": "thinking",
+    "query": "weather forecast",
     "file": "zhongwen_hsk3_0388.png",
-    "title": "Thinking male office worker",
-    "title_ja": "考え事をしている男性会社員のイラスト"
+    "title": "Weather icons",
+    "title_ja": "天気のアイコン「晴れ・雨・曇り・雪・星・月・台風・雷」"
   },
   "389": {
     "word": "对话",
@@ -2752,10 +2752,10 @@
   },
   "394": {
     "word": "影响",
-    "query": "Butterfly",
+    "query": "domino effect",
     "file": "zhongwen_hsk3_0394.png",
-    "title": "Butterfly (character)",
-    "title_ja": "チョウのキャラクター（虫）"
+    "title": "Dominoes falling",
+    "title_ja": "ドミノ倒しのイラスト"
   },
   "395": {
     "word": "得",
@@ -2773,10 +2773,10 @@
   },
   "397": {
     "word": "得到",
-    "query": "certificate",
+    "query": "agreement handshake",
     "file": "zhongwen_hsk3_0397.png",
-    "title": "Tax certificate",
-    "title_ja": "課税証明書のイラスト"
+    "title": "Handshake hands",
+    "title_ja": "握手する手のイラスト"
   },
   "398": {
     "word": "得",
@@ -2810,8 +2810,8 @@
     "word": "被",
     "query": "cat eating fish",
     "file": "zhongwen_hsk3_0402.png",
-    "title": "Boy eating fish",
-    "title_ja": "魚を食べる人のイラスト（男の子）"
+    "title": "Cat Running with Fish",
+    "title_ja": "魚をくわえて走る猫のイラスト"
   },
   "403": {
     "word": "或者",
@@ -2899,10 +2899,10 @@
   },
   "415": {
     "word": "放学",
-    "query": "leaving school",
+    "query": "coming home from school",
     "file": "zhongwen_hsk3_0415.png",
-    "title": "Boy leaving books at school",
-    "title_ja": "置き勉のイラスト（男の子）"
+    "title": "Girl coming home",
+    "title_ja": "帰宅する女の子のイラスト"
   },
   "416": {
     "word": "故事",
@@ -2969,10 +2969,10 @@
   },
   "425": {
     "word": "来自",
-    "query": "map",
+    "query": "chinese culture",
     "file": "zhongwen_hsk3_0425.png",
-    "title": "USA map",
-    "title_ja": "アメリカ合衆国の地図のイラスト"
+    "title": "Boy in traditional Chinese clothing",
+    "title_ja": "チャイナ服を着た男の子のイラスト"
   },
   "426": {
     "word": "根据",
@@ -3018,10 +3018,10 @@
   },
   "432": {
     "word": "毛",
-    "query": "Feather",
+    "query": "coins money",
     "file": "zhongwen_hsk3_0432.png",
-    "title": "Feather duster",
-    "title_ja": "毛ばたきのイラスト"
+    "title": "Vertically stacked copper coins",
+    "title_ja": "縦に積まれた銅貨のイラスト"
   },
   "433": {
     "word": "米",
@@ -3067,10 +3067,10 @@
   },
   "439": {
     "word": "特别",
-    "query": "star",
+    "query": "smart child",
     "file": "zhongwen_hsk3_0439.png",
-    "title": "Star sand",
-    "title_ja": "星の砂のイラスト"
+    "title": "Genius (boy)",
+    "title_ja": "天才のイラスト（男の子）"
   },
   "440": {
     "word": "环境",
@@ -3146,8 +3146,8 @@
     "word": "经过",
     "query": "walking past",
     "file": "zhongwen_hsk3_0450.png",
-    "title": "Walking rabbit",
-    "title_ja": "ウサギの散歩のイラスト"
+    "title": "Man commuting to school or work in casual clothes",
+    "title_ja": "通学・通勤のイラスト（私服・男性）"
   },
   "451": {
     "word": "练",
@@ -3207,10 +3207,10 @@
   },
   "459": {
     "word": "请客",
-    "query": "Family eating",
+    "query": "family dinner",
     "file": "zhongwen_hsk3_0459.png",
-    "title": "Family eating osechi",
-    "title_ja": "おせち料理を食べる家族のイラスト"
+    "title": "Family eating dim sum at a rotating table",
+    "title_ja": "ターンテーブルで中華料理を食べる家族のイラスト"
   },
   "460": {
     "word": "网球",
@@ -3319,10 +3319,10 @@
   },
   "475": {
     "word": "难听",
-    "query": "bad singer",
+    "query": "covering ears",
     "file": "zhongwen_hsk3_0475.png",
-    "title": "Enka singer",
-    "title_ja": "演歌歌手のイラスト"
+    "title": "Woman covering her ears",
+    "title_ja": "耳をふさぐ人のイラスト（女性）"
   },
   "476": {
     "word": "难看",
@@ -3340,10 +3340,10 @@
   },
   "478": {
     "word": "脚",
-    "query": "foot",
+    "query": "sore foot",
     "file": "zhongwen_hsk3_0478.png",
-    "title": "Foot heater",
-    "title_ja": "足元ヒーターのイラスト"
+    "title": "Person twisting ankle",
+    "title_ja": "足をくじく人のイラスト"
   },
   "479": {
     "word": "脸",
@@ -3354,10 +3354,10 @@
   },
   "480": {
     "word": "腿",
-    "query": "Running",
+    "query": "long legs",
     "file": "zhongwen_hsk3_0480.png",
-    "title": "Boy running",
-    "title_ja": "走っている子供のイラスト（男の子）"
+    "title": "Various leg shapes",
+    "title_ja": "いろいろな脚の形状のイラスト"
   },
   "481": {
     "word": "身边",
@@ -3438,10 +3438,10 @@
   },
   "492": {
     "word": "起飞",
-    "query": "Airplane after landing",
+    "query": "airplane",
     "file": "zhongwen_hsk3_0492.png",
-    "title": "Airplane after landing",
-    "title_ja": "着陸した飛行機のイラスト"
+    "title": "Airplane (jumbo jet)",
+    "title_ja": "?????????????????"
   },
   "493": {
     "word": "跳",
@@ -3473,10 +3473,10 @@
   },
   "497": {
     "word": "角",
-    "query": "Triangle ruler",
+    "query": "chinese money",
     "file": "zhongwen_hsk3_0497.png",
-    "title": "Triangle ruler (stationery)",
-    "title_ja": "三角定規のイラスト（文房具）"
+    "title": "Yuan Mark (various)",
+    "title_ja": "いろいろなお金のマーク（元）"
   },
   "498": {
     "word": "遍",
@@ -3487,10 +3487,10 @@
   },
   "499": {
     "word": "除了",
-    "query": "Boy choosing a snack",
+    "query": "group of people",
     "file": "zhongwen_hsk3_0499.png",
-    "title": "Boy choosing a snack",
-    "title_ja": "お菓子を選ぶ子供のイラスト（男の子）"
+    "title": "People gathering (casual young people)",
+    "title_ja": "集合している人たちのイラスト（私服の若者）"
   },
   "500": {
     "word": "面前",

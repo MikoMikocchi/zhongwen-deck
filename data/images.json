@@ -120,10 +120,10 @@
   },
   "18": {
     "word": "有",
-    "query": "Holding gift box (woman)",
+    "query": "holding book",
     "file": "zhongwen_0018.png",
-    "title": "Holding gift box (woman)",
-    "title_ja": "プレゼント箱を持つ人のイラスト（女性）"
+    "title": "Reading - boy and book",
+    "title_ja": "読書のイラスト「男の子と本」"
   },
   "19": {
     "word": "本",
@@ -169,10 +169,10 @@
   },
   "25": {
     "word": "好",
-    "query": "good",
+    "query": "good student",
     "file": "zhongwen_0025.png",
-    "title": "Have a good new year with boy",
-    "title_ja": "「良いお年をお迎え下さい」と男の子のイラスト"
+    "title": "Student happy with test (male)",
+    "title_ja": "テストを見て喜ぶ生徒のイラスト（男子学生）"
   },
   "26": {
     "word": "我们",
@@ -288,10 +288,10 @@
   },
   "42": {
     "word": "人",
-    "query": "person",
+    "query": "good person",
     "file": "zhongwen_0042.png",
-    "title": "Non-binary person",
-    "title_ja": "中性的な人のイラスト"
+    "title": "Person offering seat to elderly woman",
+    "title_ja": "お婆さんに席を譲る人のイラスト"
   },
   "43": {
     "word": "四",
@@ -309,10 +309,10 @@
   },
   "45": {
     "word": "口",
-    "query": "mouth",
+    "query": "family of four",
     "file": "zhongwen_0045.png",
-    "title": "Mouth",
-    "title_ja": "口のイラスト（人体）"
+    "title": "Standing family",
+    "title_ja": "立っている家族のイラスト"
   },
   "46": {
     "word": "很",
@@ -323,10 +323,10 @@
   },
   "47": {
     "word": "大",
-    "query": "Woman wearing oversized clothes",
+    "query": "big house",
     "file": "zhongwen_0047.png",
-    "title": "Woman wearing oversized clothes",
-    "title_ja": "大きなサイズの服を着た人のイラスト（女性）"
+    "title": "Mansion",
+    "title_ja": "豪邸のイラスト"
   },
   "48": {
     "word": "姐姐",
@@ -435,10 +435,10 @@
   },
   "63": {
     "word": "爱",
-    "query": "love",
+    "query": "family of four",
     "file": "zhongwen_0063.png",
-    "title": "Love (elderly)",
-    "title_ja": "恋愛のイラスト（お年寄り）"
+    "title": "Happy looking family",
+    "title_ja": "幸せそうな家族のイラスト"
   },
   "64": {
     "word": "这个",
@@ -484,17 +484,17 @@
   },
   "70": {
     "word": "先生",
-    "query": "Man handing business card",
+    "query": "man greeting",
     "file": "zhongwen_0070.png",
-    "title": "Man handing business card",
-    "title_ja": "名刺を渡している人のイラスト（男性）"
+    "title": "Salaryman greeting",
+    "title_ja": "挨拶をしているサラリーマンのイラスト"
   },
   "71": {
     "word": "女士",
-    "query": "Woman in party dress",
+    "query": "woman teacher",
     "file": "zhongwen_0071.png",
-    "title": "Woman in party dress",
-    "title_ja": "パーティドレスを着た女性のイラスト"
+    "title": "Female teacher",
+    "title_ja": "女性教師のイラスト（職業）"
   },
   "72": {
     "word": "小朋友",
@@ -533,10 +533,10 @@
   },
   "77": {
     "word": "小",
-    "query": "small",
+    "query": "small house",
     "file": "zhongwen_0077.png",
-    "title": "Small bowl",
-    "title_ja": "小鉢のイラスト（食器）"
+    "title": "House (1-story home)",
+    "title_ja": "家・建物のイラスト「１階建て一軒家」"
   },
   "78": {
     "word": "多",
@@ -547,10 +547,10 @@
   },
   "79": {
     "word": "少",
-    "query": "Small bag of rice",
+    "query": "empty bookshelf",
     "file": "zhongwen_0079.png",
-    "title": "Small bag of rice",
-    "title_ja": "小さな袋に入ったお米のイラスト"
+    "title": "Sparsely stocked shelf",
+    "title_ja": "品薄の商品棚のイラスト"
   },
   "80": {
     "word": "学校",
@@ -596,10 +596,10 @@
   },
   "86": {
     "word": "吧",
-    "query": "proposal",
+    "query": "asking question",
     "file": "zhongwen_0086.png",
-    "title": "Marriage proposal",
-    "title_ja": "プロポーズのイラスト"
+    "title": "Man with question mark above head",
+    "title_ja": "頭にクエスチョンマークを浮かべた人のイラスト（男性）"
   },
   "87": {
     "word": "呢",
@@ -638,10 +638,10 @@
   },
   "92": {
     "word": "到",
-    "query": "bus stop",
+    "query": "arriving at school",
     "file": "zhongwen_0092.png",
-    "title": "Bus stop",
-    "title_ja": "バス停のイラスト"
+    "title": "School gate",
+    "title_ja": "校門のイラスト"
   },
   "93": {
     "word": "看",
@@ -771,10 +771,10 @@
   },
   "111": {
     "word": "面条儿",
-    "query": "Yakisoba noodles",
+    "query": "ramen",
     "file": "zhongwen_0111.png",
-    "title": "Yakisoba noodles",
-    "title_ja": "やきそばの麺のイラスト"
+    "title": "Ramen",
+    "title_ja": "ラーメンのイラスト"
   },
   "112": {
     "word": "牛奶",
@@ -855,10 +855,10 @@
   },
   "123": {
     "word": "电脑",
-    "query": "computer",
+    "query": "desktop computer",
     "file": "zhongwen_0123.png",
-    "title": "Dog using computer",
-    "title_ja": "コンピューターを使う犬のキャラクター"
+    "title": "Desktop computer",
+    "title_ja": "デスクトップパソコンのイラスト"
   },
   "124": {
     "word": "手机",
@@ -883,10 +883,10 @@
   },
   "127": {
     "word": "东西",
-    "query": "Backpack",
+    "query": "personal belongings",
     "file": "zhongwen_0127.png",
-    "title": "Backpack",
-    "title_ja": "リュックサックのイラスト"
+    "title": "Travel toiletry kit",
+    "title_ja": "お出かけセットのイラスト"
   },
   "128": {
     "word": "听",
@@ -1016,10 +1016,10 @@
   },
   "146": {
     "word": "正在",
-    "query": "Cuckoo clock (bird inside)",
+    "query": "mother cooking",
     "file": "zhongwen_0146.png",
-    "title": "Cuckoo clock (bird inside)",
-    "title_ja": "鳩時計のイラスト（鳩が出ていない状態）"
+    "title": "Mother cooking",
+    "title_ja": "料理をするお母さんのイラスト"
   },
   "147": {
     "word": "说话",
@@ -1086,17 +1086,17 @@
   },
   "156": {
     "word": "忙",
-    "query": "busy",
+    "query": "busy person",
     "file": "zhongwen_0156.png",
-    "title": "Busy doctor",
-    "title_ja": "忙しい医者のイラスト"
+    "title": "Busy businessman",
+    "title_ja": "忙しいビジネスマンのイラスト"
   },
   "157": {
     "word": "月",
-    "query": "moon",
+    "query": "month calendar",
     "file": "zhongwen_0157.png",
-    "title": "Moon",
-    "title_ja": "月のイラスト"
+    "title": "Wall calendar",
+    "title_ja": "壁掛けカレンダーのイラスト"
   },
   "158": {
     "word": "日",
@@ -1163,10 +1163,10 @@
   },
   "167": {
     "word": "分钟",
-    "query": "Alarm clock",
+    "query": "minute",
     "file": "zhongwen_0167.png",
-    "title": "Alarm clock",
-    "title_ja": "目覚まし時計のイラスト"
+    "title": "Kitchen timer",
+    "title_ja": "キッチンタイマーのイラスト"
   },
   "168": {
     "word": "分",
@@ -1387,10 +1387,10 @@
   },
   "199": {
     "word": "还",
-    "query": "Woman with two smartphones",
+    "query": "two sisters",
     "file": "zhongwen_0199.png",
-    "title": "Woman with two smartphones",
-    "title_ja": "スマホの二台持ちのイラスト（女性）"
+    "title": "Older sister and younger sister",
+    "title_ja": "姉と妹のイラスト"
   },
   "200": {
     "word": "早",
@@ -1429,10 +1429,10 @@
   },
   "205": {
     "word": "昨天",
-    "query": "Woman panicking at calendar",
+    "query": "tear-off calendar",
     "file": "zhongwen_0205.png",
-    "title": "Woman panicking at calendar",
-    "title_ja": "カレンダーを見て焦る人のイラスト（女性）"
+    "title": "Tear-off calendar",
+    "title_ja": "日めくりカレンダーのイラスト"
   },
   "206": {
     "word": "汉字",
@@ -1471,10 +1471,10 @@
   },
   "211": {
     "word": "开",
-    "query": "Open blank book",
+    "query": "taxi driver",
     "file": "zhongwen_0211.png",
-    "title": "Open blank book",
-    "title_ja": "開いた白紙の本のイラスト"
+    "title": "Taxi and driver",
+    "title_ja": "タクシーと運転手のイラスト"
   },
   "212": {
     "word": "开车",
@@ -1513,10 +1513,10 @@
   },
   "217": {
     "word": "钱",
-    "query": "Envelope with money (dollar)",
+    "query": "wallet money",
     "file": "zhongwen_0217.png",
-    "title": "Envelope with money (dollar)",
-    "title_ja": "お金の入った封筒のイラスト（ドル）"
+    "title": "Stack of money",
+    "title_ja": "札束のイラスト"
   },
   "218": {
     "word": "元",
@@ -1618,10 +1618,10 @@
   },
   "232": {
     "word": "怎么样",
-    "query": "thumbs up",
+    "query": "weather forecast",
     "file": "zhongwen_0232.png",
-    "title": "Thumbs up",
-    "title_ja": "親指を立てているイラスト「GOOD!」"
+    "title": "Weather icons",
+    "title_ja": "天気のアイコン「晴れ・雨・曇り・雪・星・月・台風・雷」"
   },
   "233": {
     "word": "雨",
@@ -1674,10 +1674,10 @@
   },
   "240": {
     "word": "有点儿",
-    "query": "Half a measuring spoonful",
+    "query": "oversized clothes",
     "file": "zhongwen_0240.png",
-    "title": "Half a measuring spoonful",
-    "title_ja": "計量スプーン半分のイラスト"
+    "title": "Oversized clothing",
+    "title_ja": "ぶかぶかの服を着た人のイラスト"
   },
   "241": {
     "word": "热",
@@ -1772,17 +1772,17 @@
   },
   "254": {
     "word": "这些",
-    "query": "group",
+    "query": "many books",
     "file": "zhongwen_0254.png",
-    "title": "Dance group",
-    "title_ja": "ダンスグループのイラスト"
+    "title": "Various books and booklets",
+    "title_ja": "いろいろな本・冊子のイラスト"
   },
   "255": {
     "word": "那些",
-    "query": "group",
+    "query": "cups",
     "file": "zhongwen_0255.png",
-    "title": "Dance group",
-    "title_ja": "ダンスグループのイラスト"
+    "title": "Pair of cups",
+    "title_ja": "ペアカップのイラスト"
   },
   "256": {
     "word": "那儿",
@@ -1800,10 +1800,10 @@
   },
   "258": {
     "word": "外",
-    "query": "Outdoor party gathering",
+    "query": "international students",
     "file": "zhongwen_0258.png",
-    "title": "Outdoor party gathering",
-    "title_ja": "屋外で宴会をしているイラスト"
+    "title": "Exchange students (woman)",
+    "title_ja": "いろいろな留学生のイラスト（女性）"
   },
   "259": {
     "word": "边",
@@ -1828,17 +1828,17 @@
   },
   "262": {
     "word": "前",
-    "query": "Man running front view",
+    "query": "drinking tea",
     "file": "zhongwen_0262.png",
-    "title": "Man running front view",
-    "title_ja": "正面から見た走る男性のイラスト"
+    "title": "Man drinking black tea",
+    "title_ja": "紅茶を飲む人のイラスト（男性）"
   },
   "263": {
     "word": "后",
-    "query": "Woman rear view (pose)",
+    "query": "supermarket",
     "file": "zhongwen_0263.png",
-    "title": "Woman rear view (pose)",
-    "title_ja": "女性の後ろ姿のイラスト（ポーズ）"
+    "title": "Man shopping at supermarket",
+    "title_ja": "スーパーで買い物中の男性のイラスト"
   },
   "264": {
     "word": "住",
@@ -1863,10 +1863,10 @@
   },
   "267": {
     "word": "要",
-    "query": "wanting",
+    "query": "packing suitcase",
     "file": "zhongwen_0267.png",
-    "title": "Man intensely wanting something",
-    "title_ja": "喉から手が出るほど欲しい人のイラスト（男性）"
+    "title": "Person packing travel luggage",
+    "title_ja": "旅行の荷物をまとめている人のイラスト"
   },
   "268": {
     "word": "给",
@@ -1879,15 +1879,15 @@
     "word": "对",
     "query": "check mark",
     "file": "zhongwen_0269.png",
-    "title": "Fact-checking mark",
-    "title_ja": "ファクトチェックのマーク"
+    "title": "Checkbox",
+    "title_ja": "チェックボックスのイラスト"
   },
   "270": {
     "word": "知道",
-    "query": "light bulb",
+    "query": "raising hand",
     "file": "zhongwen_0270.png",
-    "title": "Light bulb replacement",
-    "title_ja": "電球の交換のイラスト"
+    "title": "Boy raising hand",
+    "title_ja": "手を上げている男の子のイラスト"
   },
   "271": {
     "word": "觉得",
@@ -1996,10 +1996,10 @@
   },
   "286": {
     "word": "没有",
-    "query": "Empty envelope",
+    "query": "busy schedule",
     "file": "zhongwen_0286.png",
-    "title": "Empty envelope",
-    "title_ja": "空の封筒のイラスト"
+    "title": "Man panicking at calendar",
+    "title_ja": "カレンダーを見て焦る人のイラスト（男性）"
   },
   "287": {
     "word": "不要",
@@ -2031,10 +2031,10 @@
   },
   "291": {
     "word": "些",
-    "query": "Various amounts of rice",
+    "query": "get well",
     "file": "zhongwen_0291.png",
-    "title": "Various amounts of rice",
-    "title_ja": "いろいろな量のご飯のイラスト"
+    "title": "Friend visiting a sick boy at home",
+    "title_ja": "お見舞いに来た友達のイラスト"
   },
   "292": {
     "word": "一半",
@@ -2059,10 +2059,10 @@
   },
   "295": {
     "word": "有些",
-    "query": "Various amounts of rice",
+    "query": "students singing",
     "file": "zhongwen_0295.png",
-    "title": "Various amounts of rice",
-    "title_ja": "いろいろな量のご飯のイラスト"
+    "title": "Students singing in a choir competition",
+    "title_ja": "合唱のイラスト「合唱コンクールの学生たち」"
   },
   "296": {
     "word": "零",

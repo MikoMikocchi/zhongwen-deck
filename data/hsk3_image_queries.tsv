@@ -18,7 +18,7 @@ rank	word	query	fallbacks
 17	年轻	young woman	young people
 18	胖	fat cat	chubby
 19	瘦	thin person	thin cat
-20	矮	short boy	short person
+20	矮	tall and short	height comparison; short boy
 21	安静	quiet library	quiet
 22	安全	safety	umbrella
 23	健康	healthy lifestyle	health
@@ -32,7 +32,7 @@ rank	word	query	fallbacks
 31	简单	Easy	OK sign; easy
 32	干净	clean room	clean
 33	奇怪	strange	confused
-34	难过	sad person	crying
+34	难过	sad woman	sad person
 35	满意	satisfied customer	thumbs up
 36	害怕	scared child	fear
 37	着急	impatient person	thinking
@@ -48,7 +48,7 @@ rank	word	query	fallbacks
 47	练习	practice	writing
 48	完成	Person crossing finish line (stick figure)	Check mark; finish flag
 49	迟到	late for school	late
-50	请假	taking leave	vacation; resting
+50	请假	paid leave	taking day off; taking leave
 51	搬	Carrying box	Carrying book; moving
 52	搬家	moving house	moving
 53	打扫	cleaning	cleaning room
@@ -58,7 +58,7 @@ rank	word	query	fallbacks
 57	地	floor	ground
 58	扫	sweeping	sweep; broom
 59	放	putting book on table	placing
-60	收	laundry	folding clothes
+60	收	taking laundry	folding laundry; laundry
 61	丢	lost smartphone	lost
 62	借	borrowing book	lending
 63	还	paying money	envelope with money; lending money
@@ -71,15 +71,15 @@ rank	word	query	fallbacks
 70	回答	Student answering	Student in class; answer
 71	检查	doctor	medical examination; health checkup
 72	查	searching dictionary	looking up
-73	选	choosing	shopping - woman shopping; fruit basket
+73	选	choosing fruit	choosing
 74	选择	choice	choosing
 75	试	trying on clothes	fitting
 76	尝	tasting food	eating
 77	记	notebook	memorizing
 78	忘记	forgetting	confused man
-79	懂得	Light bulb	Idea; thinking
+79	懂得	understanding	Light bulb
 80	明白	OK sign	Student understanding; light bulb
-81	认得	Handshake hands	Friends meeting; friends
+81	认得	reunion	Handshake hands
 82	认为	thinking	thinking person
 83	以为	mistake	confused
 84	相信	trust	handshake
@@ -100,8 +100,8 @@ rank	word	query	fallbacks
 99	邮件	email	letter
 100	邮箱	mailbox	email
 101	用	using smartphone	using cup; holding phone
-102	电	electricity	power outage; light bulb
-103	电子书	ebook	reading tablet
+102	电	power outage	electricity
+103	电子书	ebook reader	ebook
 104	电梯	elevator	escalator
 105	相机	camera	photographer
 106	照片	photograph	family photo
@@ -130,7 +130,7 @@ rank	word	query	fallbacks
 129	动物	animals	zoo animals
 130	动物园	zoo	panda
 131	大熊猫	panda	giant panda
-132	蛋糕	cake	birthday cake
+132	蛋糕	birthday cake	cake
 133	冰激凌	ice cream	sundae
 134	蓝	Blue shirt	Blue sky; blue
 135	黄色	yellow clothes	yellow
@@ -142,20 +142,20 @@ rank	word	query	fallbacks
 141	上衣	jacket	cardigan; shirt
 142	鞋	shoes	sneakers
 143	雨衣	raincoat	rain
-144	伞	umbrella	person with umbrella
+144	伞	person holding umbrella	umbrella
 145	行李	luggage	suitcase
-146	箱子	box	cardboard box
+146	箱子	cardboard box	box
 147	护照	passport	travel
 148	地图	World map	Map
 149	铅笔	pencil	pencil and paper
 150	纸	paper	blank paper
 151	渴	thirsty	drinking water
-152	饿	hungry	empty stomach
+152	饿	hungry child	hungry
 153	饱	full stomach	after meal
 154	甜	sweet	candy
-155	新鲜	fresh vegetables	fresh fruit
+155	新鲜	fresh fruit	fresh vegetables
 156	西瓜	watermelon	watermelon slice
-157	香蕉	banana	bananas
+157	香蕉	bananas	banana
 158	糖	sugar	candy
 159	饮料	drinks	bottled drinks
 160	矿泉水	mineral water	water bottle
@@ -171,7 +171,7 @@ rank	word	query	fallbacks
 170	空调	air conditioner	aircon
 171	洗衣机	washing machine	laundry
 172	洗澡	shower	bath
-173	沙发	Living room	Sofa; couch
+173	沙发	sofa	Living room
 174	灯	lamp	lamp shade
 175	黑板	blackboard	chalkboard
 176	课文	textbook reading	reading book
@@ -179,10 +179,10 @@ rank	word	query	fallbacks
 178	笔记	notebook	taking notes
 179	笔记本	notebook	notebook and pen
 180	字典	Kanji dictionary	Dictionary; dictionary book
-181	词典	Open book	Dictionary; thick book
+181	词典	dictionary	Open book
 182	数学	Abacus	Test paper; math
 183	历史	history	old castle
-184	文化	Panda family	New Year gathering; Chinese culture
+184	文化	chinese culture	Panda family
 185	外语	English class	Foreign language; students
 186	语言	Speech bubble	Chatty woman; talking
 187	工作日	working day	commuting
@@ -191,14 +191,14 @@ rank	word	query	fallbacks
 190	年级	school grade	classroom
 191	班级	classroom	class group
 192	校园	school campus	school building
-193	校长	School principal	Teacher (man); principal
+193	校长	school principal	Teacher (man); principal
 194	初中	junior high school	middle school
 195	图书馆	library	reading room
 196	体育馆	gymnasium	indoor court
 197	体育	Exercising	Sports; physical education
 198	球场	sports field	soccer field
 199	游戏	video game	playing game
-200	晚会	party	evening party
+200	晚会	evening party	party
 201	春天	Spring	Flowers; spring season
 202	夏天	Summer	Family swimming; summer beach
 203	秋天	autumn leaves	autumn
@@ -218,7 +218,7 @@ rank	word	query	fallbacks
 217	西	Compass	Direction arrow; west
 218	东	east	compass east
 219	西北	Compass	Direction arrow; map
-220	东北	northeast	snow mountain
+220	东北	snow town	northeast
 221	西南	Compass	Direction arrow; map
 222	东南	Compass	Direction arrow; map
 223	东方	east sunrise	sun
@@ -237,8 +237,8 @@ rank	word	query	fallbacks
 236	马路	road	street
 237	红绿灯	traffic light	pedestrian crossing
 238	街	Shopping street	Street; town
-239	附近	Neighborhood	Map pin; nearby
-240	小区	apartment complex	residential area
+239	附近	neighborhood street	Neighborhood
+240	小区	apartment building	apartment complex
 241	卫生间	restroom	toilet
 242	室	classroom	office room
 243	园	garden	flower garden
@@ -247,8 +247,8 @@ rank	word	query	fallbacks
 246	游客	tourist	sightseeing
 247	重要	important	attention
 248	留学	studying abroad	student
-249	留学生	foreign student	students
-250	习惯	habit	morning routine
+249	留学生	international students	foreign student
+250	习惯	brushing teeth	habit
 251	刚才	clock	just now
 252	刚	running boy	came home
 253	刚刚	clock	just now
@@ -261,14 +261,14 @@ rank	word	query	fallbacks
 260	以上	height measurement	tall
 261	以下	Height measurement	Short; below
 262	以外	world map	outside
-263	中间	between two people	center
+263	中间	classroom	between two people
 264	中	Desk calendar	Calendar; middle
 265	世界	world map	earth
 266	国家	world map	country
 267	外地	train travel	another town
 268	外卖	delivery food	food delivery
 269	方便面	instant noodles	noodle
-270	方便	smartphone	convenience
+270	方便	supermarket	convenience store; smartphone
 271	常用	dictionary	common words
 272	常见	Question mark	Crowd; everyday
 273	常	commuting	routine
@@ -283,7 +283,7 @@ rank	word	query	fallbacks
 282	马上	running person	hurry
 283	突然	surprised	accident
 284	当然	thumbs up	ok
-285	其实	thinking person	light bulb
+285	其实	drinking coffee	thinking person
 286	几乎	every day calendar	calendar
 287	极	Sun	Hot; good
 288	挺	thumbs up	good
@@ -309,7 +309,7 @@ rank	word	query	fallbacks
 308	为	Giving gift	Present; gift box
 309	为了	Wishing star	Magic lamp; goal
 310	主要	main problem	key
-311	了解	understanding	looking at map
+311	了解	city skyline	understanding
 312	休假	Person resting	Relaxing; vacation
 313	假期	holiday vacation	suitcase
 314	会	meeting	conference room
@@ -319,13 +319,13 @@ rank	word	query	fallbacks
 318	出院	leaving hospital	hospital
 319	作业	homework	writing notebook
 320	信	letter	writing letter
-321	做客	Please come this way (man)	Entrance; visitor
+321	做客	visiting home	Please come this way (man)
 322	像	Twin girls	Father and daughter cooking; look alike
 323	先	first step	start
 324	公斤	weight scale	measuring weight
 325	斤	Weight scale	Scale; apples
 326	关	closing door	closed door
-327	关机	switching off phone	power off
+327	关机	smartphone off	switching off phone
 328	开机	turning on computer	computer
 329	关于	book about history	open book
 330	关心	caring mother	helping
@@ -334,10 +334,10 @@ rank	word	query	fallbacks
 333	感兴趣	Man reading book	Student in class; interested
 334	兴趣	hobby	painting; camera
 335	其他	other people	group of people
-336	出发	Young person traveling	Traveling; airport
+336	出发	travel departure	Young person traveling
 337	出生	baby born	midwife; baby
 338	分开	Couple arguing	Two people back to back; goodbye
-339	到处	Gardening - flower garden	World map; flowers
+339	到处	flower field	Gardening - flower garden
 340	刻	fifteen minutes	clock hands
 341	前天	two days ago	calendar
 342	前年	two years ago	calendar
@@ -356,17 +356,17 @@ rank	word	query	fallbacks
 355	发烧	fever	sick person
 356	受	Receiving package	Gift; receive
 357	受到	Receiving package	Gift; receive
-358	变化	Butterfly	Route change; change
-359	变	changing weather	change
+358	变化	before and after	Butterfly
+359	变	cold weather	changing weather
 360	变成	butterfly	transformation
-361	句	speaking	speech bubble
-362	句子	Sentence	Chatty woman; writing
+361	句	speech bubble	speaking
+362	句子	writing sentence	Sentence
 363	只	Apple	One; single
-364	只是	Person helping someone from cliff	Just; shrugging man
+364	只是	helping hand	Person helping someone from cliff
 365	只有	only one person	lone person
-366	只要	Condition	Key; promise
-367	只能	can only	locked
-368	可	Checking watch (male employee)	Caution; clock
+366	只要	park walking	Condition
+367	只能	reading at home	can only
+368	可	running late	Checking watch (male employee)
 369	可是	Shrugging man	But; surprised man
 370	司机	bus driver	driver
 371	合适	fitting clothes	mirror
@@ -386,16 +386,16 @@ rank	word	query	fallbacks
 385	大小	box size	measuring box
 386	头发	long hair	hair
 387	好多	many fruits	crowd
-388	如果	if question	thinking
+388	如果	weather forecast	if question
 389	对话	Two people talking	Women talking at cafe; conversation
 390	封	letter	envelope
 391	小心	be careful	caution sign
 392	干	what are you doing	working
 393	张	Tickets	Movie ticket; card
-394	影响	Domino	Butterfly; ripple
+394	影响	domino effect	Domino
 395	得	prize	medal
 396	得分	Winner (boy)	Test paper; score
-397	得到	certificate	award
+397	得到	agreement handshake	certificate
 398	得	running late	hurry
 399	心里	Thinking male office worker	Heart; thinking
 400	必须	must do homework	homework
@@ -413,7 +413,7 @@ rank	word	query	fallbacks
 412	报纸	newspaper	reading newspaper
 413	收到	receiving package	gift box
 414	放假	vacation	holiday
-415	放学	leaving school	school gate
+415	放学	coming home from school	leaving school
 416	故事	storytelling	storyteller
 417	新年	new year celebration	new year
 418	新闻	news	news anchor
@@ -423,21 +423,21 @@ rank	word	query	fallbacks
 422	有名	Boy idol	Star; fans
 423	有用	Key	OK sign; tool
 424	机会	Wishing star	Lucky; door
-425	来自	map	airplane
+425	来自	chinese culture	map
 426	根据	Open book	Document; evidence
 427	检票	ticket check	ticket gate
 428	欢迎	welcome	greeting
 429	段	Open book	Man reading book; text
 430	比如	Speech bubble	Open book; example
 431	比较	Acorn height comparison	Comparison; height
-432	毛	Feather	Hair; fur
+432	毛	coins money	Feather
 433	米	Height measurement	Ruler; measuring
 434	注意	be careful warning	caution
 435	清楚	OK sign	Thumbs up; clear
 436	然后	then arrow	next step
 437	照顾	taking care of patient	nurse
 438	爬	climbing mountain	mountain
-439	特别	special star	star
+439	特别	smart child	special star
 440	环境	Tree	Forest; nature
 441	生活	Happy family	Family life; daily life
 442	画家	painter	painting
@@ -448,7 +448,7 @@ rank	word	query	fallbacks
 447	礼物	Holding gift box (woman)	Gift; present
 448	离开	leaving	airport departure
 449	经理	businessman	office worker
-450	经过	passing by	walking past
+450	经过	walking past	passing by
 451	练	Calligraphy tools	Writing; practice
 452	终于	finishing goal	arriving home
 453	结婚	Wedding	Bride and groom; newlywed
@@ -457,7 +457,7 @@ rank	word	query	fallbacks
 456	遇到	Friends (girls)	Handshake hands; meeting
 457	遇见	Friends meeting	Handshake; reunion
 458	该	Boy waving goodbye	Clock; should
-459	请客	Friends eating	Family eating; restaurant
+459	请客	family dinner	Friends eating
 460	网球	tennis	tennis player
 461	羽毛球	badminton	shuttlecock
 462	网站	website	laptop
@@ -473,12 +473,12 @@ rank	word	query	fallbacks
 472	解决	Puzzle	Solution; key
 473	难	Test paper	Puzzle; thinking
 474	难题	hard puzzle	test paper
-475	难听	bad singer	covering ears
+475	难听	covering ears	bad singer
 476	难看	ugly sweater	mirror
 477	脏	dirty hands	dirty clothes
-478	脚	foot	bare feet
+478	脚	sore foot	foot
 479	脸	washing face	face
-480	腿	Running	Boy running; legs
+480	腿	long legs	Running
 481	身边	friends around	people together
 482	身高	Height measurement	Measure; tall
 483	辆	car	red car
@@ -490,12 +490,12 @@ rank	word	query	fallbacks
 489	站	standing person	standing at door
 490	长	growing child	plant growing
 491	起	sunrise	starting
-492	起飞	Airplane after landing	Airplane; flying
+492	起飞	airplane	airplane flying; Airplane after landing
 493	跳	jumping boy	high jump
 494	高铁	Trains in various colors	Train; subway
 495	页	open book	reading page
 496	老	elderly person	old person
-497	角	Triangle ruler	Corner; angle
+497	角	chinese money	Triangle ruler
 498	遍	Woman reading book	Man reading book; reading again
-499	除了	Boy choosing a snack	Choice; except
+499	除了	group of people	Boy choosing a snack
 500	面前	standing in front	teacher student
