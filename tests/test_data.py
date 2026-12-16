@@ -67,8 +67,19 @@ def test_grammar_notes_are_optional_but_nonempty_when_present(cards):
     assert any(not c.grammar_note_ru for c in cards)
     for c in with_notes:
         assert cyrillic.search(c.grammar_note_ru), (c.rank, c.word)
-        assert "\ufffd" not in c.grammar_note_ru
-        assert "\t" not in c.grammar_note_ru and "\n" not in c.grammar_note_ru
+        assert c.grammar_example and c.grammar_example_pinyin and c.grammar_example_ru
+        assert cyrillic.search(c.grammar_example_ru), (c.rank, c.word)
+        for value in (
+            c.grammar_note_ru,
+            c.grammar_example,
+            c.grammar_example_pinyin,
+            c.grammar_example_ru,
+        ):
+            assert "\ufffd" not in value
+            assert "\t" not in value and "\n" not in value
+    for c in cards:
+        if not c.grammar_note_ru:
+            assert not (c.grammar_example or c.grammar_example_pinyin or c.grammar_example_ru)
 
 
 def test_grammar_notes_cover_key_grammar_cards(cards):
@@ -168,8 +179,19 @@ def test_hsk2_grammar_notes_are_optional_but_nonempty_when_present(hsk2_cards):
     assert any(not c.grammar_note_ru for c in hsk2_cards)
     for c in with_notes:
         assert cyrillic.search(c.grammar_note_ru), (c.rank, c.word)
-        assert "\ufffd" not in c.grammar_note_ru
-        assert "\t" not in c.grammar_note_ru and "\n" not in c.grammar_note_ru
+        assert c.grammar_example and c.grammar_example_pinyin and c.grammar_example_ru
+        assert cyrillic.search(c.grammar_example_ru), (c.rank, c.word)
+        for value in (
+            c.grammar_note_ru,
+            c.grammar_example,
+            c.grammar_example_pinyin,
+            c.grammar_example_ru,
+        ):
+            assert "\ufffd" not in value
+            assert "\t" not in value and "\n" not in value
+    for c in hsk2_cards:
+        if not c.grammar_note_ru:
+            assert not (c.grammar_example or c.grammar_example_pinyin or c.grammar_example_ru)
 
 
 def test_hsk2_grammar_notes_cover_key_grammar_cards(hsk2_cards):
@@ -218,6 +240,19 @@ def test_hsk2_image_manifest_covers_all_cards(hsk2_cards):
         assert entry["title"]
         image_path = DATA_DIR / "images" / expected_name
         assert image_path.exists() and image_path.stat().st_size > 500
+
+
+def test_validation_catches_incomplete_grammar_example(tmp_path):
+    source = DATA_DIR / "cards.tsv"
+    lines = source.read_text(encoding="utf-8").splitlines()
+    header, rows = lines[0], lines[1:]
+    cols = rows[1].split("\t")  # rank 2 吗 has a grammar note
+    cols[-1] = ""
+    rows[1] = "\t".join(cols)
+    bad = tmp_path / "bad_grammar.tsv"
+    bad.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    result = validate(cards_path=bad)
+    assert any("rank 002" in e and "grammar note" in e for e in result["errors"])
 
 
 def test_hsk2_validation_allows_hsk1_words_and_catches_future_hsk2_word(tmp_path):

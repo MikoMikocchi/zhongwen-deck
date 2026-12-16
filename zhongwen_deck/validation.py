@@ -120,6 +120,17 @@ def validate(
         ):
             if not value:
                 errors.append(f"{label}: empty {field_name}")
+        grammar_parts = (
+            card.grammar_note_ru,
+            card.grammar_example,
+            card.grammar_example_pinyin,
+            card.grammar_example_ru,
+        )
+        if any(grammar_parts) and not all(grammar_parts):
+            errors.append(
+                f"{label}: grammar note and its example/pinyin/translation "
+                "must be filled together"
+            )
         if not card.sentence.endswith(PUNCT_ENDINGS):
             errors.append(f"{label}: sentence has no final punctuation: {card.sentence!r}")
         if not card.sentence_ru.endswith((".", "!", "?", "…")):

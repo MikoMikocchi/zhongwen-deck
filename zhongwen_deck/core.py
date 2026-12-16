@@ -45,6 +45,9 @@ class Card:
     sentence_pinyin: str
     sentence_ru: str
     grammar_note_ru: str = ""
+    grammar_example: str = ""
+    grammar_example_pinyin: str = ""
+    grammar_example_ru: str = ""
 
 
 def load_official(path: Path = OFFICIAL_TSV) -> list[OfficialWord]:
@@ -77,6 +80,9 @@ def load_cards(path: Path = CARDS_TSV) -> list[Card]:
             sentence_pinyin=r["sentence_pinyin"].strip(),
             sentence_ru=r["sentence_ru"].strip(),
             grammar_note_ru=r.get("grammar_note_ru", "").strip(),
+            grammar_example=r.get("grammar_example", "").strip(),
+            grammar_example_pinyin=r.get("grammar_example_pinyin", "").strip(),
+            grammar_example_ru=r.get("grammar_example_ru", "").strip(),
         )
         for r in rows
     ]

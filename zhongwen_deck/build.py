@@ -15,6 +15,7 @@ The layout is deliberately minimal:
 
 from __future__ import annotations
 
+import html
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -165,25 +166,58 @@ CSS = """.card {
   padding-bottom: 1px;
 }
 .grammar-note {
-  margin: 18px auto 0;
-  max-width: 540px;
-  padding: 10px 14px;
+  margin: 22px auto 0;
+  max-width: 560px;
+  padding: 14px 18px 16px;
+  border: 1px solid #e3dbf5;
   border-left: 4px solid #6d4fc4;
-  border-radius: 8px;
-  background-color: #f5f2fb;
+  border-radius: 12px;
+  background-color: #f7f4fd;
   text-align: left;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.5;
-  color: #333333;
+  line-height: 1.65;
+  color: #35313f;
 }
 .grammar-label {
-  margin-bottom: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #ebe3fb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6d4fc4;
+  color: #6143b5;
+}
+.grammar-explanation {
+  margin: 0;
+}
+.grammar-example {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background-color: #ffffff;
+  border: 1px solid #e7e0f6;
+}
+.grammar-example-zh {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #2f2a3a;
+}
+.grammar-example-pinyin {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #7b738c;
+}
+.grammar-example-ru {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b4558;
 }
 .audio {
   margin-top: 10px;
@@ -212,12 +246,32 @@ CSS = """.card {
 }
 .card.nightMode .grammar-note,
 .card.night_mode .grammar-note {
-  background-color: #2a2535;
-  color: #e8e8e8;
+  background-color: #292534;
+  border-color: #3d3550;
+  border-left-color: #cba6f7;
+  color: #e8e4f0;
 }
 .card.nightMode .grammar-label,
 .card.night_mode .grammar-label {
-  color: #cba6f7;
+  background-color: #3a3150;
+  color: #d7c3fa;
+}
+.card.nightMode .grammar-example,
+.card.night_mode .grammar-example {
+  background-color: #211e2a;
+  border-color: #3d3550;
+}
+.card.nightMode .grammar-example-zh,
+.card.night_mode .grammar-example-zh {
+  color: #f1ecfa;
+}
+.card.nightMode .grammar-example-pinyin,
+.card.night_mode .grammar-example-pinyin {
+  color: #a59bb7;
+}
+.card.nightMode .grammar-example-ru,
+.card.night_mode .grammar-example-ru {
+  color: #d0c8de;
 }
 """
 
@@ -276,6 +330,24 @@ def image_tag(image_name: str | None) -> str:
     return f'<img class="card-image" src="{image_name}">'
 
 
+def grammar_note_html(card) -> str:
+    """Render the optional grammar explanation with a formatted example."""
+    if not card.grammar_note_ru:
+        return ""
+    parts = [
+        f'<div class="grammar-explanation">{html.escape(card.grammar_note_ru)}</div>'
+    ]
+    if card.grammar_example:
+        parts.append(
+            '<div class="grammar-example">'
+            f'<div class="grammar-example-zh">{html.escape(card.grammar_example)}</div>'
+            f'<div class="grammar-example-pinyin">{html.escape(card.grammar_example_pinyin)}</div>'
+            f'<div class="grammar-example-ru">{html.escape(card.grammar_example_ru)}</div>'
+            "</div>"
+        )
+    return "".join(parts)
+
+
 def make_note_fields(
     card,
     allowed: set[str],
@@ -303,7 +375,7 @@ def make_note_fields(
         sound_tag(audio_names, card.word, tts.WORD_RATE),  # AudioWord
         sound_tag(audio_names, card.sentence, tts.SENTENCE_RATE),  # AudioSentence
         image_tag(image_name),  # Image (back side only)
-        card.grammar_note_ru,  # GrammarNote (hidden when empty via conditional)
+        grammar_note_html(card),  # GrammarNote (hidden when empty via conditional)
     ]
 
 

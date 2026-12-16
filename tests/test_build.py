@@ -173,6 +173,15 @@ def test_css_is_minimal_and_has_highlight(built_package):
     model = next(iter(pkg["models"].values()))
     css = model["css"]
     assert ".hl" in css
+    for selector in (
+        ".grammar-note",
+        ".grammar-label",
+        ".grammar-example",
+        ".grammar-example-zh",
+        ".grammar-example-pinyin",
+        ".grammar-example-ru",
+    ):
+        assert selector in css
     for forbidden in ("url(", "@import", "background-image", "linear-gradient", "radial-gradient", "box-shadow", "animation"):
         assert forbidden not in css.lower()
     # No extra fonts/assets are fetched.
@@ -203,7 +212,7 @@ def test_every_note_contains_highlighted_sentence_and_translations(built_package
             f"[sound:{tts_mod.audio_filename(card.sentence, tts_mod.VOICE, tts_mod.SENTENCE_RATE)}]"
         )
         assert image == f'<img class="card-image" src="zhongwen_{card.rank:04d}.png">'
-        assert grammar_note == card.grammar_note_ru
+        assert grammar_note == build_mod.grammar_note_html(card)
         info = analyze_sentence(card.sentence, card.word, allowed, vocab)
         assert info["unknown"] == []
         hl_texts = re.findall(r'<span class="hl">(.*?)</span>', sentence_html)
@@ -422,7 +431,7 @@ def test_hsk2_notes_fields_highlights_and_duplicate_senses(built_hsk2_package):
             f"[sound:{tts_mod.audio_filename(card.sentence, tts_mod.VOICE, tts_mod.SENTENCE_RATE)}]"
         )
         assert image == f'<img class="card-image" src="zhongwen_hsk2_{card.rank:04d}.png">'
-        assert grammar_note == card.grammar_note_ru
+        assert grammar_note == build_mod.grammar_note_html(card)
         info = analyze_sentence(card.sentence, card.word, allowed, vocab)
         assert info["unknown"] == []
         hl_texts = re.findall(r'<span class="hl">(.*?)</span>', sentence_html)
@@ -438,6 +447,29 @@ def test_hsk2_notes_fields_highlights_and_duplicate_senses(built_hsk2_package):
     assert [c.rank for c in by_word["过"]] == [68, 141]
     mian = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "面")
     assert mian["flds"].split("\x1f")[3] == '杯子在桌子上<span class="hl">面</span>。'
+
+
+def test_grammar_note_html_has_explanation_and_formatted_example(built_hsk2_package):
+    _, out = built_hsk2_package
+    pkg = read_apkg(out)
+    note = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "告诉")
+    grammar = note["flds"].split("\x1f")[11]
+    assert grammar.startswith('<div class="grammar-explanation">')
+    assert '告诉 + кому + что' in grammar
+    assert '<div class="grammar-example">' in grammar
+    assert '<div class="grammar-example-zh">请告诉我你的名字。</div>' in grammar
+    assert '<div class="grammar-example-pinyin">Qǐng gàosu wǒ nǐ de míngzi.</div>' in grammar
+    assert '<div class="grammar-example-ru">Скажите, пожалуйста, своё имя.</div>' in grammar
+    assert grammar.index("grammar-explanation") < grammar.index("grammar-example-zh")
+    assert grammar.index("grammar-example-zh") < grammar.index("grammar-example-pinyin")
+    assert grammar.index("grammar-example-pinyin") < grammar.index("grammar-example-ru")
+
+    da = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "打")
+    da_grammar = da["flds"].split("\x1f")[11]
+    assert '<div class="grammar-example-zh">我打篮球。</div>' in da_grammar
+
+    combined_simple = next(n for n in pkg["notes"] if n["flds"].split("\x1f")[0] == "啊")
+    assert combined_simple["flds"].split("\x1f")[11] == ""
 
 
 def test_hsk2_image_and_audio_media(built_hsk2_package):
