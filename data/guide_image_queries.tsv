@@ -1,0 +1,48 @@
+id	scene	query	fallbacks
+1	header: three languages studied together	learning foreign language	studying foreign language; foreign language
+2	footer: people around the world	people from around the world holding hands	around the world; holding hands
+3	jp phase 0: foreigner studying Japanese	foreigner studying Japanese	studying Japanese; Japanese language school
+4	kr phase 0: kimchi culture	kimchi	Korea food; tteokbokki
+5	zh phase 0: studying Chinese	studying Chinese	Studying Chinese (male)
+6	rail stage 0: schedule and plan	calendar with schedule	schedule template; woman looking at calendar
+7	rail stage 1: overcoming starting friction	office worker struggling with burden	hard work; busy male office worker
+8	rail stage 2: mining the first domain	boy fishing	fishing; child fishing
+9	rail stage 3: starting to speak	man giving speech	student giving speech; English speaking
+10	rail stage 4: moving toward mastery	astronaut	space; rocket
+11	rail stage 5: cultural integration	around the world	world map; holding hands
+12	strategy phase 0: choosing language roles	crossroads	At a crossroads (man)
+13	strategy phase 1: time budget	clock with hands	time; clock
+14	strategy phase 2: focus rotation	woman looking at calendar	calendar with schedule
+15	strategy phase 3: planning output	thinking about the future	thoughtful female office worker
+16	strategy phase 4: mastery goal	man with trophy cup	trophy; gold medal
+17	strategy phase 5: specialization	world map	globe; around the world
+18	jp phase 1: Japan theme	Mount Fuji	woman in kimono
+19	jp phase 2: Japanese sounds phonetics	Japanese sounds	pronunciation
+20	jp phase 4: Japanese culture	woman in kimono	kimono; Shinto shrine
+21	jp phase 5: handwriting kanji	pen calligraphy practice	woman doing calligraphy; calligraphy
+22	kr phase 1: Korean food culture	tteokbokki	Korean rice cakes; kimchi
+23	kr phase 2: K-pop content	idol fan	cute idol fan; K-pop; Korean idol
+24	kr phase 4: Korean culture	Stone bowl bibimbap	bibimbap; kimchi
+25	zh phase 1: panda culture	panda family	panda
+26	zh phase 2: Great Wall domain	Great Wall of China	Great Wall
+27	zh phase 4: Chinese culture	girl in cheongsam	Chinese dress; girl in cheongsam (chinese dress)
+28	synergy phase 0: shared character core	jigsaw puzzle	puzzle; puzzle mismatch
+29	synergy phase 1: confusion warning	confused	question; man wearing question mark hat
+30	synergy phase 2: false friends trap	puzzle mismatch	puzzle mismatch (couple); puzzle
+31	synergy phase 3: interference control	brain	brain cross-section
+32	synergy phase 4: unity of three languages	holding hands	people from around the world holding hands
+33	input phase 1: reading	woman reading book	man reading book; reading book
+34	input phase 2: watching content	watching a movie	man watching a movie; movie
+35	input phase 3: listening	listening to radio	radio; man listening to radio
+36	input phase 4: news and media	news website	newspaper; news
+37	output phase 1: recording yourself	using voice recorder	recording; voice recorder
+38	output phase 2: teacher and tutor	teacher man	teacher; teacher (man)
+39	output phase 3: writing texts	woman writing letter	writing letter; office worker writing
+40	output phase 4: natives and VR	virtual reality	VR; woman wearing a VR headset
+41	output phase 5: job interview	job interview	part-time job interview; one-on-one interview
+42	tools phase 0: electronic dictionary	electronic dictionary	various dictionaries; dictionary
+43	tools phase 1: headphones	headphones	headphones; earphones
+44	tools phase 2: computer	using computer	woman using computer; computer
+45	tools phase 3: podcast and audio	podcast mark	podcast; radio
+46	tools phase 4: video call	video call	video; smartphone
+47	tools phase 5: dictionaries	various dictionaries	dictionary; electronic dictionary

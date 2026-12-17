@@ -108,8 +108,8 @@ def test_build_result_and_zip_entries(built_package):
     result, out = built_package
     assert out.exists() and out.stat().st_size > 0
     assert result.note_count == 300 and result.card_count == 300
-    assert result.deck_name == "中文"
-    assert result.subdeck_name == "中文::HSK1 词汇"
+    assert result.deck_name == "HSK1 词汇"
+    assert result.deck_id == build_mod.DECK_ID
     pkg = read_apkg(out)
     assert {"collection.anki2", "media"} <= set(pkg["entries"])
     assert result.audio_file_count == 600
@@ -120,18 +120,15 @@ def test_build_result_and_zip_entries(built_package):
     assert len(pkg["entries"]) == 2 + 600 + expected_images
 
 
-def test_deck_hierarchy(built_package):
+def test_hsk1_is_single_top_level_deck(built_package):
     _, out = built_package
     pkg = read_apkg(out)
-    names = {d["name"] for d in pkg["decks"].values()}
-    assert "中文" in names
-    assert "中文::HSK1 词汇" in names
-    subdeck = next(d for d in pkg["decks"].values() if d["name"] == "中文::HSK1 词汇")
-    parent = next(d for d in pkg["decks"].values() if d["name"] == "中文")
-    assert subdeck["name"].split("::")[0] == parent["name"]
-    subdeck_id = str(build_mod.SUBDECK_ID)
-    assert str(pkg["decks"][subdeck_id]["name"]) == "中文::HSK1 词汇"
-    assert all(str(c["did"]) == subdeck_id for c in pkg["cards"])
+    deck_id = str(build_mod.DECK_ID)
+    assert set(pkg["decks"]) - {"1"} == {deck_id}
+    deck = pkg["decks"][deck_id]
+    assert deck["name"] == "HSK1 词汇"
+    assert "::" not in deck["name"]
+    assert all(str(c["did"]) == deck_id for c in pkg["cards"])
 
 
 def test_300_notes_and_300_cards_in_n_plus_1_order(built_package):
@@ -278,7 +275,7 @@ def test_plural_men_highlights_only_suffix(built_package):
 def test_build_is_reproducible(tmp_path):
     a = build_mod.build_deck(output_path=tmp_path / "a.apkg")
     b = build_mod.build_deck(output_path=tmp_path / "b.apkg")
-    assert (a.model_id, a.parent_deck_id, a.subdeck_id) == (b.model_id, b.parent_deck_id, b.subdeck_id)
+    assert (a.model_id, a.deck_id) == (b.model_id, b.deck_id)
     pa, pb = read_apkg(a.output_path), read_apkg(b.output_path)
     # Same GUIDs, fields, deck/model definitions and card positions.
     assert [(n["guid"], n["flds"], n["sfld"], n["tags"]) for n in pa["notes"]] == [
@@ -405,13 +402,13 @@ def test_hsk2_build_result_and_ids(built_hsk2_package):
     result, out = built_hsk2_package
     assert out.exists() and out.stat().st_size > 0
     assert result.note_count == 200 and result.card_count == 200
-    assert result.deck_name == "中文"
-    assert result.subdeck_name == "中文::HSK2 词汇"
-    assert result.parent_deck_id == build_mod.PARENT_DECK_ID
-    assert result.subdeck_id == build_mod.HSK2_SUBDECK_ID
+    assert result.deck_name == "HSK2 词汇"
+    assert result.deck_id == build_mod.HSK2_DECK_ID
     assert result.model_id == build_mod.HSK2_MODEL_ID
-    assert result.subdeck_id not in (build_mod.SUBDECK_ID, build_mod.MODEL_ID)
-    assert result.model_id not in (build_mod.SUBDECK_ID, build_mod.MODEL_ID)
+    assert result.deck_id != build_mod.DECK_ID
+    assert result.model_id != build_mod.MODEL_ID
+    assert result.deck_id not in (build_mod.DECK_ID, build_mod.MODEL_ID, build_mod.HSK2_MODEL_ID)
+    assert result.model_id not in (build_mod.DECK_ID, build_mod.MODEL_ID)
     audio_count = expected_hsk2_audio_count()
     assert result.audio_file_count == audio_count
     expected_images = hsk2_unique_images()
@@ -422,14 +419,14 @@ def test_hsk2_build_result_and_ids(built_hsk2_package):
     assert len(pkg["entries"]) == 2 + audio_count + expected_images
 
 
-def test_hsk2_deck_hierarchy_and_tags(built_hsk2_package):
+def test_hsk2_is_single_top_level_deck_and_tags(built_hsk2_package):
     _, out = built_hsk2_package
     pkg = read_apkg(out)
-    names = {d["name"] for d in pkg["decks"].values()}
-    assert {"中文", "中文::HSK2 词汇"} <= names
-    subdeck_id = str(build_mod.HSK2_SUBDECK_ID)
-    assert str(pkg["decks"][subdeck_id]["name"]) == "中文::HSK2 词汇"
-    assert all(str(c["did"]) == subdeck_id for c in pkg["cards"])
+    deck_id = str(build_mod.HSK2_DECK_ID)
+    assert set(pkg["decks"]) - {"1"} == {deck_id}
+    assert pkg["decks"][deck_id]["name"] == "HSK2 词汇"
+    assert "::" not in pkg["decks"][deck_id]["name"]
+    assert all(str(c["did"]) == deck_id for c in pkg["cards"])
     assert len(pkg["notes"]) == 200 and len(pkg["cards"]) == 200
     assert [c["due"] for c in pkg["cards"]] == list(range(1, 201))
     assert len({n["guid"] for n in pkg["notes"]}) == 200
@@ -552,135 +549,37 @@ def test_hsk2_image_and_audio_media(built_hsk2_package):
     assert all(re.fullmatch(r"tts_[0-9a-f]{16}\.mp3", n) for n in audio)
 
 
-@pytest.fixture(scope="module")
-def built_combined_package(tmp_path_factory):
-    out = tmp_path_factory.mktemp("dist_combined") / "zhongwen.apkg"
-    audio_dir = tmp_path_factory.mktemp("audio_combined")
-
-    def fake_generate_audio(jobs, audio_dir=audio_dir, voice=tts_mod.VOICE):
-        audio_dir = Path(audio_dir)
-        audio_dir.mkdir(parents=True, exist_ok=True)
-        result = {}
-        for text, rate in dict.fromkeys(jobs):
-            path = audio_dir / tts_mod.audio_filename(text, voice, rate)
-            path.write_bytes(b"MP3" + text.encode("utf-8"))
-            result[(text, rate)] = path
-        return result
-
-    with mock.patch.object(tts_mod, "generate_audio", side_effect=fake_generate_audio):
-        result = build_mod.build_combined_deck(output_path=out, audio_dir=audio_dir)
-    return result, out
-
-
-def test_combined_package_contains_parent_and_both_subdecks(built_combined_package):
-    result, out = built_combined_package
-    assert out.exists() and out.stat().st_size > 0
-    assert result.deck_name == "中文"
-    assert result.subdeck_names == ("中文::HSK1 词汇", "中文::HSK2 词汇", "中文::HSK3 词汇")
-    assert result.subdeck_ids == (
-        build_mod.SUBDECK_ID,
-        build_mod.HSK2_SUBDECK_ID,
-        build_mod.HSK3_SUBDECK_ID,
+def test_hsk_packages_are_independent_top_level_decks(
+    built_package, built_hsk2_package, built_hsk3_package
+):
+    expected = (
+        (built_package, "HSK1 词汇", build_mod.DECK_ID, build_mod.MODEL_ID, 300),
+        (built_hsk2_package, "HSK2 词汇", build_mod.HSK2_DECK_ID, build_mod.HSK2_MODEL_ID, 200),
+        (built_hsk3_package, "HSK3 词汇", build_mod.HSK3_DECK_ID, build_mod.HSK3_MODEL_ID, 500),
     )
-    assert result.model_ids == (build_mod.MODEL_ID, build_mod.HSK2_MODEL_ID, build_mod.HSK3_MODEL_ID)
-    assert result.parent_deck_id == build_mod.PARENT_DECK_ID
-    assert result.note_count == 1000 and result.card_count == 1000
-    expected_images = unique_image_count(
-        (
-            build_mod.images.IMAGES_JSON,
-            build_mod.images.HSK2_IMAGES_JSON,
-            build_mod.images.HSK3_IMAGES_JSON,
-        )
-    )
-    assert result.image_file_count == expected_images
+    deck_names, deck_ids, model_ids = set(), set(), set()
+    for (result, out), name, deck_id, model_id, count in expected:
+        assert result.deck_name == name
+        assert result.deck_id == deck_id
+        assert result.model_id == model_id
+        assert result.note_count == result.card_count == count
+        deck_names.add(name)
+        deck_ids.add(deck_id)
+        model_ids.add(model_id)
 
-    pkg = read_apkg(out)
-    decks = pkg["decks"]
-    names = {d["name"] for d in decks.values()}
-    assert {"中文", "中文::HSK1 词汇", "中文::HSK2 词汇", "中文::HSK3 词汇"} <= names
-    # The parent exists once and both subdecks are nested under it by name.
-    parent_ids = [d["id"] for d in decks.values() if d["name"] == "中文"]
-    assert len(parent_ids) == 1
-    assert parent_ids[0] == build_mod.PARENT_DECK_ID
-    assert decks[str(build_mod.SUBDECK_ID)]["name"] == "中文::HSK1 词汇"
-    assert decks[str(build_mod.HSK2_SUBDECK_ID)]["name"] == "中文::HSK2 词汇"
-    assert decks[str(build_mod.HSK3_SUBDECK_ID)]["name"] == "中文::HSK3 词汇"
+        pkg = read_apkg(out)
+        assert set(pkg["decks"]) - {"1"} == {str(deck_id)}
+        deck = pkg["decks"][str(deck_id)]
+        assert deck["name"] == name
+        assert "::" not in deck["name"]
+        assert set(pkg["models"]) == {str(model_id)}
+        assert len(pkg["notes"]) == len(pkg["cards"]) == count
+        assert all(str(c["did"]) == str(deck_id) for c in pkg["cards"])
+        assert all(str(n["mid"]) == str(model_id) for n in pkg["notes"])
 
-    assert len(pkg["notes"]) == 1000 and len(pkg["cards"]) == 1000
-    assert len({n["guid"] for n in pkg["notes"]}) == 1000
-    assert len(pkg["models"]) == 3
-    assert set(pkg["models"]) == {
-        str(build_mod.MODEL_ID),
-        str(build_mod.HSK2_MODEL_ID),
-        str(build_mod.HSK3_MODEL_ID),
-    }
-
-    did_counts = {}
-    for card in pkg["cards"]:
-        did_counts[str(card["did"])] = did_counts.get(str(card["did"]), 0) + 1
-    assert did_counts == {
-        str(build_mod.SUBDECK_ID): 300,
-        str(build_mod.HSK2_SUBDECK_ID): 200,
-        str(build_mod.HSK3_SUBDECK_ID): 500,
-    }
-
-    mid_counts = {}
-    for note in pkg["notes"]:
-        mid_counts[str(note["mid"])] = mid_counts.get(str(note["mid"]), 0) + 1
-    assert mid_counts == {
-        str(build_mod.MODEL_ID): 300,
-        str(build_mod.HSK2_MODEL_ID): 200,
-        str(build_mod.HSK3_MODEL_ID): 500,
-    }
-
-
-def test_combined_package_media_is_shared_and_deduplicated(built_combined_package):
-    result, out = built_combined_package
-    cards1 = load_cards()
-    cards2 = load_cards(HSK2_CARDS_TSV)
-    cards3 = load_cards(HSK3_CARDS_TSV)
-    audio_names = {
-        tts_mod.audio_filename(text, tts_mod.VOICE, rate)
-        for cards in (cards1, cards2, cards3)
-        for text, rate in (
-            [(c.word, tts_mod.WORD_RATE) for c in cards]
-            + [(c.sentence, tts_mod.SENTENCE_RATE) for c in cards]
-        )
-    }
-    assert result.audio_file_count == len(audio_names)
-    expected_images = unique_image_count(
-        (
-            build_mod.images.IMAGES_JSON,
-            build_mod.images.HSK2_IMAGES_JSON,
-            build_mod.images.HSK3_IMAGES_JSON,
-        )
-    )
-    with zipfile.ZipFile(out) as zf:
-        pkg_media = json.loads(zf.read("media").decode("utf-8"))
-        names = set(pkg_media.values())
-        assert len(names) == len(audio_names) + expected_images
-        for zip_name in pkg_media:
-            assert len(zf.read(zip_name)) > 0
-    images = {n for n in names if n.endswith(".png")}
-    assert len(images) == expected_images
-    assert images <= (
-        {f"zhongwen_{i:04d}.png" for i in range(1, 301)}
-        | {f"zhongwen_hsk2_{i:04d}.png" for i in range(1, 201)}
-        | {f"zhongwen_hsk3_{i:04d}.png" for i in range(1, 501)}
-    )
-    assert {n for n in names if n.endswith(".mp3")} == audio_names
-    # Every card still shows the same illustration bytes as its own source.
-    pkg = read_apkg(out)
-    prefix_by_mid = {
-        str(build_mod.MODEL_ID): "zhongwen_",
-        str(build_mod.HSK2_MODEL_ID): "zhongwen_hsk2_",
-        str(build_mod.HSK3_MODEL_ID): "zhongwen_hsk3_",
-    }
-    for note in pkg["notes"]:
-        fields = note["flds"].split("\x1f")
-        assert_image_matches_source(
-            fields[10], f"{prefix_by_mid[str(note['mid'])]}{int(fields[7]):04d}.png"
-        )
+    assert len(deck_names) == len(deck_ids) == len(model_ids) == 3
+    assert "中文" not in deck_names
+    assert not (deck_ids & model_ids)
 
 
 def test_hsk2_build_refuses_invalid_cards(tmp_path):
@@ -732,15 +631,19 @@ def test_hsk3_build_result_and_ids(built_hsk3_package):
     result, out = built_hsk3_package
     assert out.exists() and out.stat().st_size > 0
     assert result.note_count == 500 and result.card_count == 500
-    assert result.deck_name == "中文"
-    assert result.subdeck_name == "中文::HSK3 词汇"
-    assert result.parent_deck_id == build_mod.PARENT_DECK_ID
-    assert result.subdeck_id == build_mod.HSK3_SUBDECK_ID
+    assert result.deck_name == "HSK3 词汇"
+    assert result.deck_id == build_mod.HSK3_DECK_ID
     assert result.model_id == build_mod.HSK3_MODEL_ID
-    assert result.subdeck_id not in (
-        build_mod.SUBDECK_ID,
+    assert result.deck_id not in (
+        build_mod.DECK_ID,
         build_mod.MODEL_ID,
-        build_mod.HSK2_SUBDECK_ID,
+        build_mod.HSK2_DECK_ID,
+        build_mod.HSK2_MODEL_ID,
+    )
+    assert result.model_id not in (
+        build_mod.DECK_ID,
+        build_mod.MODEL_ID,
+        build_mod.HSK2_DECK_ID,
         build_mod.HSK2_MODEL_ID,
     )
     audio_count = expected_hsk3_audio_count()
@@ -753,14 +656,14 @@ def test_hsk3_build_result_and_ids(built_hsk3_package):
     assert len(pkg["entries"]) == 2 + audio_count + expected_images
 
 
-def test_hsk3_deck_hierarchy_and_tags(built_hsk3_package):
+def test_hsk3_is_single_top_level_deck_and_tags(built_hsk3_package):
     _, out = built_hsk3_package
     pkg = read_apkg(out)
-    names = {d["name"] for d in pkg["decks"].values()}
-    assert {"中文", "中文::HSK3 词汇"} <= names
-    subdeck_id = str(build_mod.HSK3_SUBDECK_ID)
-    assert str(pkg["decks"][subdeck_id]["name"]) == "中文::HSK3 词汇"
-    assert all(str(c["did"]) == subdeck_id for c in pkg["cards"])
+    deck_id = str(build_mod.HSK3_DECK_ID)
+    assert set(pkg["decks"]) - {"1"} == {deck_id}
+    assert pkg["decks"][deck_id]["name"] == "HSK3 词汇"
+    assert "::" not in pkg["decks"][deck_id]["name"]
+    assert all(str(c["did"]) == deck_id for c in pkg["cards"])
     assert len(pkg["notes"]) == 500 and len(pkg["cards"]) == 500
     assert [c["due"] for c in pkg["cards"]] == list(range(1, 501))
     assert len({n["guid"] for n in pkg["notes"]}) == 500

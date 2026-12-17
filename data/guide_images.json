@@ -1,0 +1,331 @@
+{
+  "1": {
+    "word": "header: three languages studied together",
+    "query": "learning foreign language",
+    "file": "guide_0001.png",
+    "title": "Man learning foreign language",
+    "title_ja": "外国語を学ぶ人のイラスト（男性）"
+  },
+  "2": {
+    "word": "footer: people around the world",
+    "query": "people from around the world holding hands",
+    "file": "guide_0002.png",
+    "title": "People from around the world holding hands",
+    "title_ja": "手をつないだ世界の人々のイラスト"
+  },
+  "3": {
+    "word": "jp phase 0: foreigner studying Japanese",
+    "query": "foreigner studying Japanese",
+    "file": "guide_0003.png",
+    "title": "Foreigner studying Japanese",
+    "title_ja": "日本語を勉強する外国人のイラスト"
+  },
+  "4": {
+    "word": "kr phase 0: kimchi culture",
+    "query": "kimchi",
+    "file": "guide_0004.png",
+    "title": "Kimchi",
+    "title_ja": "キムチのイラスト"
+  },
+  "5": {
+    "word": "zh phase 0: studying Chinese",
+    "query": "studying Chinese",
+    "file": "guide_0005.png",
+    "title": "Studying Chinese (male)",
+    "title_ja": "中国語を勉強する人のイラスト（男性）"
+  },
+  "6": {
+    "word": "rail stage 0: schedule and plan",
+    "query": "calendar with schedule",
+    "file": "guide_0006.png",
+    "title": "Calendar with schedule",
+    "title_ja": "スケジュールが書かれたカレンダーのイラスト"
+  },
+  "7": {
+    "word": "rail stage 1: overcoming starting friction",
+    "query": "office worker struggling with burden",
+    "file": "guide_0007.png",
+    "title": "Office worker struggling with burden",
+    "title_ja": "重いものに苦しむ人のイラスト（会社員）"
+  },
+  "8": {
+    "word": "rail stage 2: mining the first domain",
+    "query": "boy fishing",
+    "file": "guide_0008.png",
+    "title": "Boy fishing",
+    "title_ja": "魚釣り・フィッシングをしている男の子のイラスト"
+  },
+  "9": {
+    "word": "rail stage 3: starting to speak",
+    "query": "man giving speech",
+    "file": "guide_0009.png",
+    "title": "Man giving speech",
+    "title_ja": "スピーチをしている男性のイラスト"
+  },
+  "10": {
+    "word": "rail stage 4: moving toward mastery",
+    "query": "astronaut",
+    "file": "guide_0010.png",
+    "title": "Astronaut",
+    "title_ja": "宇宙飛行士のイラスト"
+  },
+  "11": {
+    "word": "rail stage 5: cultural integration",
+    "query": "around the world",
+    "file": "guide_0011.png",
+    "title": "Around the world",
+    "title_ja": "地球一周のイラスト"
+  },
+  "12": {
+    "word": "strategy phase 0: choosing language roles",
+    "query": "crossroads",
+    "file": "guide_0012.png",
+    "title": "At a crossroads (man)",
+    "title_ja": "分かれ道に立つ人のイラスト（男性）"
+  },
+  "13": {
+    "word": "strategy phase 1: time budget",
+    "query": "clock with hands",
+    "file": "guide_0013.png",
+    "title": "Clock with hands",
+    "title_ja": "時計のイラスト 「30分毎の時間・長針・短針」"
+  },
+  "14": {
+    "word": "strategy phase 2: focus rotation",
+    "query": "woman looking at calendar",
+    "file": "guide_0014.png",
+    "title": "Woman looking at calendar",
+    "title_ja": "カレンダーを見る人のイラスト（女性）"
+  },
+  "15": {
+    "word": "strategy phase 3: planning output",
+    "query": "thinking about the future",
+    "file": "guide_0015.png",
+    "title": "Man thinking about the future",
+    "title_ja": "将来のことを考える人のイラスト（男性）"
+  },
+  "16": {
+    "word": "strategy phase 4: mastery goal",
+    "query": "man with trophy cup",
+    "file": "guide_0016.png",
+    "title": "Man with trophy cup",
+    "title_ja": "優勝カップを持つ人のイラスト（男性）"
+  },
+  "17": {
+    "word": "strategy phase 5: specialization",
+    "query": "world map",
+    "file": "guide_0017.png",
+    "title": "World map",
+    "title_ja": "世界地図のイラスト"
+  },
+  "18": {
+    "word": "jp phase 1: Japan theme",
+    "query": "Mount Fuji",
+    "file": "guide_0018.png",
+    "title": "Mount Fuji",
+    "title_ja": "富士山のイラスト"
+  },
+  "19": {
+    "word": "jp phase 2: Japanese sounds phonetics",
+    "query": "Japanese sounds",
+    "file": "guide_0019.png",
+    "title": "Mouth shapes for Japanese sounds (あ・い・う・え・お・ん)",
+    "title_ja": "日本語の母音を発音する口の形のイラスト"
+  },
+  "20": {
+    "word": "jp phase 4: Japanese culture",
+    "query": "woman in kimono",
+    "file": "guide_0020.png",
+    "title": "Woman in kimono",
+    "title_ja": "和服を着た女性のイラスト"
+  },
+  "21": {
+    "word": "jp phase 5: handwriting kanji",
+    "query": "pen calligraphy practice",
+    "file": "guide_0021.png",
+    "title": "Pen calligraphy practice",
+    "title_ja": "ペン習字のイラスト"
+  },
+  "22": {
+    "word": "kr phase 1: Korean food culture",
+    "query": "tteokbokki",
+    "file": "guide_0022.png",
+    "title": "Tteokbokki (Korean rice cakes)",
+    "title_ja": "トッポギのイラスト"
+  },
+  "23": {
+    "word": "kr phase 2: K-pop content",
+    "query": "idol fan",
+    "file": "guide_0023.png",
+    "title": "Female idol fan",
+    "title_ja": "アイドルファンの女性のイラスト"
+  },
+  "24": {
+    "word": "kr phase 4: Korean culture",
+    "query": "Stone bowl bibimbap",
+    "file": "guide_0024.png",
+    "title": "Stone bowl bibimbap",
+    "title_ja": "石焼ビビンバのイラスト"
+  },
+  "25": {
+    "word": "zh phase 1: panda culture",
+    "query": "panda family",
+    "file": "guide_0025.png",
+    "title": "Panda family",
+    "title_ja": "パンダの親子のイラスト"
+  },
+  "26": {
+    "word": "zh phase 2: Great Wall domain",
+    "query": "Great Wall of China",
+    "file": "guide_0026.png",
+    "title": "Great Wall of China",
+    "title_ja": "万里の長城のイラスト"
+  },
+  "27": {
+    "word": "zh phase 4: Chinese culture",
+    "query": "girl in cheongsam",
+    "file": "guide_0027.png",
+    "title": "Girl in cheongsam (chinese dress)",
+    "title_ja": "チャイナドレスを着た中国の女の子のイラスト"
+  },
+  "28": {
+    "word": "synergy phase 0: shared character core",
+    "query": "jigsaw puzzle",
+    "file": "guide_0028.png",
+    "title": "Jigsaw puzzle",
+    "title_ja": "ジグソーパズルのイラスト"
+  },
+  "29": {
+    "word": "synergy phase 1: confusion warning",
+    "query": "confused",
+    "file": "guide_0029.png",
+    "title": "Confused (male)",
+    "title_ja": "混乱する人のイラスト（男性）"
+  },
+  "30": {
+    "word": "synergy phase 2: false friends trap",
+    "query": "puzzle mismatch",
+    "file": "guide_0030.png",
+    "title": "Puzzle mismatch (couple)",
+    "title_ja": "パズルが組み合わさらない人たちのイラスト"
+  },
+  "31": {
+    "word": "synergy phase 3: interference control",
+    "query": "brain",
+    "file": "guide_0031.png",
+    "title": "Brain",
+    "title_ja": "脳のイラスト"
+  },
+  "32": {
+    "word": "synergy phase 4: unity of three languages",
+    "query": "holding hands",
+    "file": "guide_0032.png",
+    "title": "Holding hands",
+    "title_ja": "つないだ手のイラスト"
+  },
+  "33": {
+    "word": "input phase 1: reading",
+    "query": "woman reading book",
+    "file": "guide_0033.png",
+    "title": "Woman reading book",
+    "title_ja": "本を読む女性のイラスト"
+  },
+  "34": {
+    "word": "input phase 2: watching content",
+    "query": "watching a movie",
+    "file": "guide_0034.png",
+    "title": "Man watching a movie",
+    "title_ja": "映画を見ている人のイラスト（男性）"
+  },
+  "35": {
+    "word": "input phase 3: listening",
+    "query": "listening to radio",
+    "file": "guide_0035.png",
+    "title": "Man listening to radio",
+    "title_ja": "ラジオを聴く人のイラスト（男性）"
+  },
+  "36": {
+    "word": "input phase 4: news and media",
+    "query": "news website",
+    "file": "guide_0036.png",
+    "title": "News website",
+    "title_ja": "ニュースサイトのイラスト"
+  },
+  "37": {
+    "word": "output phase 1: recording yourself",
+    "query": "using voice recorder",
+    "file": "guide_0037.png",
+    "title": "Using voice recorder",
+    "title_ja": "ボイスレコーダーを使う人のイラスト"
+  },
+  "38": {
+    "word": "output phase 2: teacher and tutor",
+    "query": "teacher man",
+    "file": "guide_0038.png",
+    "title": "Teacher (man)",
+    "title_ja": "先生のイラスト（男性）"
+  },
+  "39": {
+    "word": "output phase 3: writing texts",
+    "query": "woman writing letter",
+    "file": "guide_0039.png",
+    "title": "Woman writing letter",
+    "title_ja": "手紙を書いている女性のイラスト"
+  },
+  "40": {
+    "word": "output phase 4: natives and VR",
+    "query": "virtual reality",
+    "file": "guide_0040.png",
+    "title": "Virtual reality",
+    "title_ja": "バーチャルリアリティのイラスト"
+  },
+  "41": {
+    "word": "output phase 5: job interview",
+    "query": "job interview",
+    "file": "guide_0041.png",
+    "title": "Part-time job interview (man)",
+    "title_ja": "バイトの面接のイラスト（男性）"
+  },
+  "42": {
+    "word": "tools phase 0: electronic dictionary",
+    "query": "electronic dictionary",
+    "file": "guide_0042.png",
+    "title": "Electronic dictionary",
+    "title_ja": "電子辞書のイラスト"
+  },
+  "43": {
+    "word": "tools phase 1: headphones",
+    "query": "headphones",
+    "file": "guide_0043.png",
+    "title": "Headphones",
+    "title_ja": "ヘッドホンのイラスト"
+  },
+  "44": {
+    "word": "tools phase 2: computer",
+    "query": "using computer",
+    "file": "guide_0044.png",
+    "title": "Man using computer",
+    "title_ja": "パソコンを使う男性のイラスト"
+  },
+  "45": {
+    "word": "tools phase 3: podcast and audio",
+    "query": "podcast mark",
+    "file": "guide_0045.png",
+    "title": "Podcast mark",
+    "title_ja": "ポッドキャストのマーク"
+  },
+  "46": {
+    "word": "tools phase 4: video call",
+    "query": "video call",
+    "file": "guide_0046.png",
+    "title": "Video call",
+    "title_ja": "ビデオ通話のイラスト"
+  },
+  "47": {
+    "word": "tools phase 5: dictionaries",
+    "query": "various dictionaries",
+    "file": "guide_0047.png",
+    "title": "Various dictionaries",
+    "title_ja": "いろいろな辞典・辞書のイラスト"
+  }
+}

@@ -42,12 +42,10 @@ from .validation import EXPECTED_COUNT, HSK2_EXPECTED_COUNT, HSK3_EXPECTED_COUNT
 # --- Stable identifiers ----------------------------------------------------
 # Never reuse these IDs for a different note type / deck, otherwise Anki would
 # treat the package as an update of an unrelated deck.
-DECK_NAME = "中文"
-SUBDECK_NAME = "中文::HSK1 词汇"
-PARENT_DECK_ID = 2026070100300
-SUBDECK_ID = 2026070100301
+# Each HSK level is its own independent top-level deck with separate IDs.
+DECK_NAME = "HSK1 词汇"
+DECK_ID = 2026070100301
 MODEL_ID = 2026070100302
-
 MODEL_NAME = "中文 HSK1 (HSK 3.0, 300 слов)"
 TEMPLATE_NAME = "Карточка"
 DEFAULT_OUTPUT = ROOT / "dist" / "中文-HSK1词汇.apkg"
@@ -58,23 +56,20 @@ DECK_DESCRIPTION = (
     "слово и слова с меньшим рангом."
 )
 
-# HSK 2 is a separate subdeck with its own model/IDs, but shares the parent 中文.
-HSK2_SUBDECK_NAME = "中文::HSK2 词汇"
-HSK2_SUBDECK_ID = 2026070100311
+HSK2_DECK_NAME = "HSK2 词汇"
+HSK2_DECK_ID = 2026070100311
 HSK2_MODEL_ID = 2026070100312
 HSK2_MODEL_NAME = "中文 HSK2 (HSK 3.0, 200 слов)"
 HSK2_DEFAULT_OUTPUT = ROOT / "dist" / "中文-HSK2词汇.apkg"
 HSK2_GUID_SEED = "zhongwen-hsk2-2025"
 HSK2_TAGS = ("HSK2", "HSK3.0")
-# HSK 3 follows the same pattern: its own subdeck, model and IDs under 中文.
-HSK3_SUBDECK_NAME = "中文::HSK3 词汇"
-HSK3_SUBDECK_ID = 2026070100321
+HSK3_DECK_NAME = "HSK3 词汇"
+HSK3_DECK_ID = 2026070100321
 HSK3_MODEL_ID = 2026070100322
 HSK3_MODEL_NAME = "中文 HSK3 (HSK 3.0, 500 слов)"
 HSK3_DEFAULT_OUTPUT = ROOT / "dist" / "中文-HSK3词汇.apkg"
 HSK3_GUID_SEED = "zhongwen-hsk3-2025"
 HSK3_TAGS = ("HSK3", "HSK3.0")
-COMBINED_OUTPUT = ROOT / "dist" / "中文.apkg"
 HSK2_DECK_DESCRIPTION = (
     "Официальный список HSK 2 (издание 2025-11, вступило в силу 2026-07-01): "
     "200 новых слов (строки 301–500 официального списка). Порядок карточек — "
@@ -311,12 +306,10 @@ CSS = """.card {
 class BuildResult:
     output_path: Path
     deck_name: str
-    subdeck_name: str
     note_count: int
     card_count: int
     model_id: int
-    parent_deck_id: int
-    subdeck_id: int
+    deck_id: int
     audio_file_count: int
     image_file_count: int = 0
 
@@ -338,21 +331,9 @@ def create_model() -> genanki.Model:
     return _create_model(MODEL_ID, MODEL_NAME)
 
 
-def _create_decks(
-    parent_deck_id: int,
-    deck_name: str,
-    subdeck_id: int,
-    subdeck_name: str,
-    description: str,
-) -> tuple[genanki.Deck, genanki.Deck]:
-    parent = genanki.Deck(parent_deck_id, deck_name)
-    subdeck = genanki.Deck(subdeck_id, subdeck_name, description=description)
-    return parent, subdeck
-
-
-def create_decks() -> tuple[genanki.Deck, genanki.Deck]:
-    """Return the empty parent deck 中文 and the card-holding subdeck."""
-    return _create_decks(PARENT_DECK_ID, DECK_NAME, SUBDECK_ID, SUBDECK_NAME, DECK_DESCRIPTION)
+def create_deck() -> genanki.Deck:
+    """Return the empty top-level HSK1 deck."""
+    return genanki.Deck(DECK_ID, DECK_NAME, description=DECK_DESCRIPTION)
 
 
 def image_tag(image_name: str | None) -> str:
@@ -434,28 +415,12 @@ def sound_tag(audio_names: dict[tuple[str, str], str] | None, text: str, rate: s
 
 
 @dataclass(frozen=True)
-class CombinedBuildResult:
-    output_path: Path
-    deck_name: str
-    subdeck_names: tuple[str, ...]
-    note_count: int
-    card_count: int
-    model_ids: tuple[int, ...]
-    parent_deck_id: int
-    subdeck_ids: tuple[int, ...]
-    audio_file_count: int
-    image_file_count: int
-
-
-@dataclass(frozen=True)
 class _DeckConfig:
     cards_path: Path
     official_path: Path
     output_path: Path
     deck_name: str
-    subdeck_name: str
-    parent_deck_id: int
-    subdeck_id: int
+    deck_id: int
     model_id: int
     model_name: str
     deck_description: str
@@ -553,9 +518,7 @@ def _prepare_level(
                 image_files.add(canonical)
 
     model = _create_model(config.model_id, config.model_name)
-    subdeck = genanki.Deck(
-        config.subdeck_id, config.subdeck_name, description=config.deck_description
-    )
+    deck = genanki.Deck(config.deck_id, config.deck_name, description=config.deck_description)
 
     allowed: set[str] = set(base_words)
     for card in cards:
@@ -571,9 +534,9 @@ def _prepare_level(
             guid=guid,
             due=card.rank,
         )
-        subdeck.add_note(note)
+        deck.add_note(note)
 
-    return model, subdeck, len(cards), audio_files, image_files
+    return model, deck, len(cards), audio_files, image_files
 
 
 def _build(config: _DeckConfig, run_validation: bool, audio: bool, audio_dir: Path,
@@ -584,7 +547,7 @@ def _build(config: _DeckConfig, run_validation: bool, audio: bool, audio_dir: Pa
         image_map = _dedupe_images(
             _collect_image_paths((config.images_manifest,), images_dir)
         )
-    _model, subdeck, card_count, audio_files, image_files = _prepare_level(
+    _model, deck, card_count, audio_files, image_files = _prepare_level(
         config,
         run_validation=run_validation,
         audio=audio,
@@ -593,9 +556,8 @@ def _build(config: _DeckConfig, run_validation: bool, audio: bool, audio_dir: Pa
         images_dir=images_dir,
         image_map=image_map,
     )
-    parent = genanki.Deck(config.parent_deck_id, config.deck_name)
 
-    package = genanki.Package([parent, subdeck])
+    package = genanki.Package([deck])
     package.media_files = [str(p) for p in sorted(audio_files | image_files)]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     package.write_to_file(str(output_path))
@@ -603,12 +565,10 @@ def _build(config: _DeckConfig, run_validation: bool, audio: bool, audio_dir: Pa
     return BuildResult(
         output_path=output_path,
         deck_name=config.deck_name,
-        subdeck_name=config.subdeck_name,
         note_count=card_count,
         card_count=card_count,
         model_id=config.model_id,
-        parent_deck_id=config.parent_deck_id,
-        subdeck_id=config.subdeck_id,
+        deck_id=config.deck_id,
         audio_file_count=len(audio_files),
         image_file_count=len(image_files),
     )
@@ -625,9 +585,7 @@ def _hsk1_config(
         official_path=official_path,
         output_path=output_path,
         deck_name=DECK_NAME,
-        subdeck_name=SUBDECK_NAME,
-        parent_deck_id=PARENT_DECK_ID,
-        subdeck_id=SUBDECK_ID,
+        deck_id=DECK_ID,
         model_id=MODEL_ID,
         model_name=MODEL_NAME,
         deck_description=DECK_DESCRIPTION,
@@ -649,10 +607,8 @@ def _hsk2_config(
         cards_path=cards_path,
         official_path=official_path,
         output_path=output_path,
-        deck_name=DECK_NAME,
-        subdeck_name=HSK2_SUBDECK_NAME,
-        parent_deck_id=PARENT_DECK_ID,
-        subdeck_id=HSK2_SUBDECK_ID,
+        deck_name=HSK2_DECK_NAME,
+        deck_id=HSK2_DECK_ID,
         model_id=HSK2_MODEL_ID,
         model_name=HSK2_MODEL_NAME,
         deck_description=HSK2_DECK_DESCRIPTION,
@@ -676,10 +632,8 @@ def _hsk3_config(
         cards_path=cards_path,
         official_path=official_path,
         output_path=output_path,
-        deck_name=DECK_NAME,
-        subdeck_name=HSK3_SUBDECK_NAME,
-        parent_deck_id=PARENT_DECK_ID,
-        subdeck_id=HSK3_SUBDECK_ID,
+        deck_name=HSK3_DECK_NAME,
+        deck_id=HSK3_DECK_ID,
         model_id=HSK3_MODEL_ID,
         model_name=HSK3_MODEL_NAME,
         deck_description=HSK3_DECK_DESCRIPTION,
@@ -759,91 +713,4 @@ def build_hsk3_deck(
         audio_dir=audio_dir,
         images_enabled=images_enabled,
         images_dir=images_dir,
-    )
-
-
-def build_combined_deck(
-    output_path: Path = COMBINED_OUTPUT,
-    run_validation: bool = True,
-    audio: bool = True,
-    audio_dir: Path = tts.AUDIO_DIR,
-    images_enabled: bool = True,
-    images_dir: Path = images.IMAGES_DIR,
-    hsk1_cards_path: Path = CARDS_TSV,
-    hsk1_official_path: Path = OFFICIAL_TSV,
-    hsk1_images_manifest: Path = images.IMAGES_JSON,
-    hsk2_cards_path: Path = HSK2_CARDS_TSV,
-    hsk2_official_path: Path = HSK2_OFFICIAL_TSV,
-    hsk2_images_manifest: Path = images.HSK2_IMAGES_JSON,
-    hsk3_cards_path: Path = HSK3_CARDS_TSV,
-    hsk3_official_path: Path = HSK3_OFFICIAL_TSV,
-    hsk3_images_manifest: Path = images.HSK3_IMAGES_JSON,
-) -> CombinedBuildResult:
-    """Build one ``.apkg`` with parent 中文 and all HSK subdecks.
-
-    Raises ValueError if validation fails, so a broken deck is never written.
-    """
-    output_path = Path(output_path)
-    configs = (
-        _hsk1_config(
-            hsk1_cards_path, hsk1_official_path, output_path, hsk1_images_manifest
-        ),
-        _hsk2_config(
-            hsk2_cards_path, hsk2_official_path, output_path, hsk2_images_manifest
-        ),
-        _hsk3_config(
-            hsk3_cards_path, hsk3_official_path, output_path, hsk3_images_manifest
-        ),
-    )
-
-    parent = genanki.Deck(PARENT_DECK_ID, DECK_NAME)
-    subdecks: list[genanki.Deck] = []
-    model_ids: list[int] = []
-    subdeck_ids: list[int] = []
-    subdeck_names: list[str] = []
-    audio_files: set[Path] = set()
-    image_files: set[Path] = set()
-    total_notes = 0
-    image_map = None
-    if images_enabled:
-        image_map = _dedupe_images(
-            _collect_image_paths(
-                tuple(config.images_manifest for config in configs), images_dir
-            )
-        )
-
-    for config in configs:
-        model, subdeck, card_count, level_audio, level_images = _prepare_level(
-            config,
-            run_validation=run_validation,
-            audio=audio,
-            audio_dir=audio_dir,
-            images_enabled=images_enabled,
-            images_dir=images_dir,
-            image_map=image_map,
-        )
-        model_ids.append(config.model_id)
-        subdeck_ids.append(config.subdeck_id)
-        subdeck_names.append(config.subdeck_name)
-        audio_files |= level_audio
-        image_files |= level_images
-        total_notes += card_count
-        subdecks.append(subdeck)
-
-    package = genanki.Package([parent, *subdecks])
-    package.media_files = [str(p) for p in sorted(audio_files | image_files)]
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    package.write_to_file(str(output_path))
-
-    return CombinedBuildResult(
-        output_path=output_path,
-        deck_name=DECK_NAME,
-        subdeck_names=tuple(subdeck_names),
-        note_count=total_notes,
-        card_count=total_notes,
-        model_ids=tuple(model_ids),
-        parent_deck_id=PARENT_DECK_ID,
-        subdeck_ids=tuple(subdeck_ids),
-        audio_file_count=len(audio_files),
-        image_file_count=len(image_files),
     )

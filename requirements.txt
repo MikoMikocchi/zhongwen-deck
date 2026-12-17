@@ -4,3 +4,4 @@ edge-tts>=7
 soundfile>=0.13
 pypinyin>=0.53
 pytest>=8
+resvg-py>=0.5
